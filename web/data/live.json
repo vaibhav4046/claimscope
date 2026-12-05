@@ -1,0 +1,224 @@
+{
+  "builtAt": "2026-12-05T08:48:19Z",
+  "sanctions": {
+    "ukAsOf": "2026-12-02",
+    "ofacAsOf": "2026-12-01",
+    "ukEntries": 6475,
+    "ofacEntries": 19630,
+    "ukDesignatedLast90Days": 148,
+    "recentUk": [
+      {
+        "id": "UK:RUS3828",
+        "name": "JOINT STOCK COMPANY GAZPROM SPACE SYSTEMS",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3827",
+        "name": "LIMITED LIABILITY COMPANY ENTERPRISE ELTEX",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3826",
+        "name": "JOINT STOCK COMPANY \"VREMYA-CH\"",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3825",
+        "name": "JOINT STOCK COMPANY FAB RASSVET",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3824",
+        "name": "LIMITED LIABILITY COMPANY HOLDING INTELLIGENT COMPUTER SYSTEMS",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3823",
+        "name": "LIMITED LIABILITY COMPANY 5S GROUP",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3822",
+        "name": "BUREAU 1440 LIMITED LIABILITY COMPANY",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3821",
+        "name": "ERSTVAK LOGISTIK LIMITED LIABILITY COMPANY",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3820",
+        "name": "MAUNDER MASCHINEN LIMITED LIABILITY COMPANY",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3819",
+        "name": "LIMITED LIABILITY COMPANY ERSTVAK",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3818",
+        "name": "MAISON DU COMMERCE DU TOGO",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3817",
+        "name": "JOINT STOCK COMPANY GEOFIZIKA COSMOS",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3816",
+        "name": "JOINT STOCK COMPANY URALREDMET",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3815",
+        "name": "Maksim Vladimirovich FILCHENKOV",
+        "type": "person",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3814",
+        "name": "LIMITED LIABILITY COMPANY RESEARCH AND PRODUCTION ENTERPRISE UNIVERSAL PRIBOR",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3813",
+        "name": "LIMITED LIABILITY COMPANY ENGINEERING COMPANY WISE-TECH",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:RUS3812",
+        "name": "LIMITED LIABILITY COMPANY CNC PLUS",
+        "type": "organisation",
+        "designatedOn": "2026-12-02",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:LIB0080",
+        "name": "IMO 8027705",
+        "type": "vessel",
+        "designatedOn": "2026-11-24",
+        "regime": "Libya"
+      },
+      {
+        "id": "UK:GHR0217",
+        "name": "Abdulkarim Amiruddin Hussein AL-HOUTHI",
+        "type": "person",
+        "designatedOn": "2026-11-24",
+        "regime": "Global Human Rights and International Humanitarian Law"
+      },
+      {
+        "id": "UK:GHR0216",
+        "name": "Abdul Hakim AL KHAIWANI",
+        "type": "person",
+        "designatedOn": "2026-11-24",
+        "regime": "Global Human Rights and International Humanitarian Law"
+      },
+      {
+        "id": "UK:GHR0215",
+        "name": "Mohamed MOUFLEH",
+        "type": "person",
+        "designatedOn": "2026-11-24",
+        "regime": "Global Human Rights and International Humanitarian Law"
+      },
+      {
+        "id": "UK:GHR0214",
+        "name": "Sarim Al-Din MUFADDAL",
+        "type": "person",
+        "designatedOn": "2026-11-24",
+        "regime": "Global Human Rights and International Humanitarian Law"
+      },
+      {
+        "id": "UK:MYA0090",
+        "name": "Kyaw Swar OO",
+        "type": "person",
+        "designatedOn": "2026-11-23",
+        "regime": "Myanmar"
+      },
+      {
+        "id": "UK:MYA0089",
+        "name": "Kyaw SOE",
+        "type": "person",
+        "designatedOn": "2026-11-23",
+        "regime": "Myanmar"
+      },
+      {
+        "id": "UK:MYA0088",
+        "name": "Myo Min TUN",
+        "type": "person",
+        "designatedOn": "2026-11-23",
+        "regime": "Myanmar"
+      }
+    ],
+    "byRegimeLast90Days": [
+      {
+        "regime": "Russia",
+        "count": 106
+      },
+      {
+        "regime": "Sudan",
+        "count": 15
+      },
+      {
+        "regime": "Global Human Rights and International Humanitarian Law",
+        "count": 14
+      },
+      {
+        "regime": "Global Human Rights",
+        "count": 5
+      },
+      {
+        "regime": "Myanmar",
+        "count": 4
+      },
+      {
+        "regime": "Iran",
+        "count": 2
+      },
+      {
+        "regime": "Counter-Terrorism (International)",
+        "count": 1
+      },
+      {
+        "regime": "Libya",
+        "count": 1
+      }
+    ]
+  },
+  "collisions": {
+    "latestYearInData": 2024
+  }
+}

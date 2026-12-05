@@ -1,0 +1,5975 @@
+{
+ "indexVersion": "2026-12-02+2026-12-01+125e9d5e02",
+ "normaliser": [
+  {
+   "input": "Dr. Владимир Путин",
+   "output": "vladimir putin"
+  },
+  {
+   "input": "ΑΛΕΞΑΝΔΡΟΣ Παπαδόπουλος",
+   "output": "alexandros papadopoylos"
+  },
+  {
+   "input": "Mr. John O'Brien-Smith",
+   "output": "john obrien smith"
+  },
+  {
+   "input": "  multiple   spaces  ",
+   "output": "multiple spaces"
+  },
+  {
+   "input": "MÜLLER, Hans-Jürgen",
+   "output": "muller hans jurgen"
+  },
+  {
+   "input": "Søren Ångström",
+   "output": "soren angstrom"
+  },
+  {
+   "input": "Łukasz Żółć",
+   "output": "lukasz zolc"
+  },
+  {
+   "input": "Đorđe Đokić",
+   "output": "dorde dokic"
+  },
+  {
+   "input": "Ünal Çağlar",
+   "output": "unal caglar"
+  },
+  {
+   "input": "ｆｕｌｌｗｉｄｔｈ Ｎａｍｅ",
+   "output": "fullwidth name"
+  },
+  {
+   "input": "ﬁancé",
+   "output": "fiance"
+  },
+  {
+   "input": "Straße",
+   "output": "strasse"
+  },
+  {
+   "input": "O’Neil",
+   "output": "oneil"
+  },
+  {
+   "input": "Ma`ruf",
+   "output": "maruf"
+  },
+  {
+   "input": "Sheikh Mohammed bin Rashid",
+   "output": "mohammed bin rashid"
+  },
+  {
+   "input": "Prof. Dr. Ayatollah",
+   "output": "prof dr ayatollah"
+  },
+  {
+   "input": "Mr",
+   "output": "mr"
+  },
+  {
+   "input": "...",
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "   ",
+   "output": ""
+  },
+  {
+   "input": "12345",
+   "output": "12345"
+  },
+  {
+   "input": "Юрий Ёлкин Йорк",
+   "output": "yuriy yolkin york"
+  },
+  {
+   "input": "Київ Їжак Ґанок",
+   "output": "kiyiv yizhak ganok"
+  },
+  {
+   "input": "Мілан Ђорђевић",
+   "output": "milan djordjevic"
+  },
+  {
+   "input": "Қайрат Нұрғалиев",
+   "output": "qayrat nurghaliev"
+  },
+  {
+   "input": "Ω Ψ Φ",
+   "output": "o ps f"
+  },
+  {
+   "input": "ά έ ή ί ό ύ ώ ΐ ΰ",
+   "output": "a e i i o y o i y"
+  },
+  {
+   "input": "李小龍",
+   "output": "李小龍"
+  },
+  {
+   "input": "محمد الأحمد",
+   "output": "محمد الاحمد"
+  },
+  {
+   "input": "Smith & Sons Ltd.",
+   "output": "smith sons ltd"
+  },
+  {
+   "input": "A.B.C. Trading Co.",
+   "output": "a b c trading co"
+  },
+  {
+   "input": "JOSÉ María",
+   "output": "jose maria"
+  },
+  {
+   "input": "Nguyễn Văn Thành",
+   "output": "nguyen van thanh"
+  },
+  {
+   "input": "Mc Donald",
+   "output": "mc donald"
+  },
+  {
+   "input": "d'Artagnan",
+   "output": "dartagnan"
+  },
+  {
+   "input": "naïve café",
+   "output": "naive cafe"
+  },
+  {
+   "input": "İstanbul",
+   "output": "istanbul"
+  },
+  {
+   "input": "Ǆ ǆ ǅ",
+   "output": "dz dz dz"
+  },
+  {
+   "input": "Ælfred Œdipus",
+   "output": "aelfred oedipus"
+  },
+  {
+   "input": "Þór Ðorn",
+   "output": "thor dorn"
+  },
+  {
+   "input": "ıı Ħalil Ŋ",
+   "output": "ii halil ng"
+  },
+  {
+   "input": "Haji Mullah General",
+   "output": "haji mullah general"
+  },
+  {
+   "input": "col. maj. gen. smith",
+   "output": "smith"
+  },
+  {
+   "input": "Al-Qaida (AQ)",
+   "output": "al qaida aq"
+  },
+  {
+   "input": "x/y\\z|w",
+   "output": "x y z w"
+  },
+  {
+   "input": "tab\tname\nline",
+   "output": "tab name line"
+  },
+  {
+   "input": "ABC123 Corp-9",
+   "output": "abc123 corp 9"
+  },
+  {
+   "input": "ĳ ǈ ǌ",
+   "output": "ij lj nj"
+  },
+  {
+   "input": "Σίσυφος ὁ Κορίνθιος",
+   "output": "sisyfos ο korinthios"
+  },
+  {
+   "input": "Ъ Ь ъ ь",
+   "output": ""
+  },
+  {
+   "input": "Ѣ Ѳ Ѵ",
+   "output": "ѣ ѳ ѵ"
+  },
+  {
+   "input": "Ñame",
+   "output": "name"
+  },
+  {
+   "input": "MVM AMICI TRADING LLC",
+   "output": "mvm amici trading llc"
+  },
+  {
+   "input": "Graham William PHILLIPS",
+   "output": "graham william phillips"
+  },
+  {
+   "input": "Vladimir Ivanovich YAKUNIN",
+   "output": "vladimir ivanovich yakunin"
+  },
+  {
+   "input": "LIMITED LIABILITY COMPANY YATEK INVEST",
+   "output": "limited liability company yatek invest"
+  },
+  {
+   "input": "Vahid QAYUMI",
+   "output": "vahid qayumi"
+  },
+  {
+   "input": "SADASHIVA OVERSEAS LIMITED",
+   "output": "sadashiva overseas limited"
+  },
+  {
+   "input": "Hosein HEMSI",
+   "output": "hosein hemsi"
+  },
+  {
+   "input": "Mark John TAYLOR",
+   "output": "mark john taylor"
+  },
+  {
+   "input": "Jinaau NASEEM",
+   "output": "jinaau naseem"
+  },
+  {
+   "input": "NUVETRRO SHIPPING INC",
+   "output": "nuvetrro shipping inc"
+  },
+  {
+   "input": "El Jazireh",
+   "output": "el jazireh"
+  },
+  {
+   "input": "MANTA",
+   "output": "manta"
+  },
+  {
+   "input": "SHAHID SAYYADE SHIRAZI INDUSTRIES",
+   "output": "shahid sayyade shirazi industries"
+  },
+  {
+   "input": "OOO YUPEL",
+   "output": "ooo yupel"
+  },
+  {
+   "input": "CHIP SPACE ELECTRONICS CO., LIMITED",
+   "output": "chip space electronics co limited"
+  },
+  {
+   "input": "Malaquias GIL RODRIGUEZ",
+   "output": "malaquias gil rodriguez"
+  },
+  {
+   "input": "ENERGOTRADE PLUS DMCC",
+   "output": "energotrade plus dmcc"
+  },
+  {
+   "input": "Ali Mohamad DAOUN",
+   "output": "ali mohamad daoun"
+  },
+  {
+   "input": "CN BREEZE LIMITED",
+   "output": "cn breeze limited"
+  },
+  {
+   "input": "Khosro MOKHTARI",
+   "output": "khosro mokhtari"
+  },
+  {
+   "input": "JSC VAD",
+   "output": "jsc vad"
+  },
+  {
+   "input": "Mohsen KHANDAN",
+   "output": "mohsen khandan"
+  },
+  {
+   "input": "Job LAREDO DON JUAN",
+   "output": "job laredo don juan"
+  },
+  {
+   "input": "Ali Hamoud",
+   "output": "ali hamoud"
+  },
+  {
+   "input": "Shavendra SILVA",
+   "output": "shavendra silva"
+  },
+  {
+   "input": "Osman MEHMEDAGIC",
+   "output": "osman mehmedagic"
+  },
+  {
+   "input": "Rima Akberdinovna BATALOVA",
+   "output": "rima akberdinovna batalova"
+  },
+  {
+   "input": "Yuliya Nikolayevna DROZHZHINA",
+   "output": "yuliya nikolayevna drozhzhina"
+  },
+  {
+   "input": "SHENZHEN HUASHENG INDUSTRY CO LTD",
+   "output": "shenzhen huasheng industry co ltd"
+  },
+  {
+   "input": "MOON IMP AND EXP CO., LIMITED",
+   "output": "moon imp and exp co limited"
+  },
+  {
+   "input": "Gholamreza BAGHBANI",
+   "output": "gholamreza baghbani"
+  },
+  {
+   "input": "DOMINION TVERSKAYA YAROSLAVSKAYA LLC",
+   "output": "dominion tverskaya yaroslavskaya llc"
+  },
+  {
+   "input": "JOINT STOCK COMPANY LOMO",
+   "output": "joint stock company lomo"
+  },
+  {
+   "input": "APUS",
+   "output": "apus"
+  },
+  {
+   "input": "JOINT STOCK COMPANY SCIENTIFIC PRODUCTION ASSOCIATION ORION",
+   "output": "joint stock company scientific production association orion"
+  },
+  {
+   "input": "SEA HERMES",
+   "output": "sea hermes"
+  },
+  {
+   "input": "KAPITAN GOTSKY",
+   "output": "kapitan gotsky"
+  },
+  {
+   "input": "Pye Phyo TAY ZA",
+   "output": "pye phyo tay za"
+  },
+  {
+   "input": "LIMITED LIABILITY COMPANY PERM OIL MACHINE COMPANY",
+   "output": "limited liability company perm oil machine company"
+  },
+  {
+   "input": "Waseem Badia Al-ASAD",
+   "output": "waseem badia al asad"
+  },
+  {
+   "input": "Gilbert Hernan de Los Angeles BELL FERNANDEZ",
+   "output": "gilbert hernan de los angeles bell fernandez"
+  },
+  {
+   "input": "HASSAN DAHIR AWEYS",
+   "output": "hassan dahir aweys"
+  },
+  {
+   "input": "Azzam Abdullah Zureik Al-Maulid AL-SUBHI",
+   "output": "azzam abdullah zureik al maulid al subhi"
+  },
+  {
+   "input": "ARAB CHINA TRADING COMPANY",
+   "output": "arab china trading company"
+  },
+  {
+   "input": "Werner Dario MOLINA MONTEJO",
+   "output": "werner dario molina montejo"
+  },
+  {
+   "input": "SKADI",
+   "output": "skadi"
+  },
+  {
+   "input": "Elena Anatolievna TRIKULYA",
+   "output": "elena anatolievna trikulya"
+  },
+  {
+   "input": "Andrei Veniaminovich YARIN",
+   "output": "andrei veniaminovich yarin"
+  },
+  {
+   "input": "Aleksei Vladimirovich SINITSYN",
+   "output": "aleksei vladimirovich sinitsyn"
+  },
+  {
+   "input": "SHANGHAI FUTURE SHIP MANAGEMENT CO LTD",
+   "output": "shanghai future ship management co ltd"
+  },
+  {
+   "input": "Vladimir Nikolaevich ANYUROV",
+   "output": "vladimir nikolaevich anyurov"
+  },
+  {
+   "input": "UNIMATIK MSK",
+   "output": "unimatik msk"
+  },
+  {
+   "input": "JOINT STOCK COMPANY SCIENTIFIC AND PRODUCTION ASSOCIATION PRIBOR NAMED AFTER S S GOLEMBIOVSKY",
+   "output": "joint stock company scientific and production association pribor named after s s golembiovsky"
+  },
+  {
+   "input": "NATIONWIDE SHIPPING LTD",
+   "output": "nationwide shipping ltd"
+  },
+  {
+   "input": "SIMA SHIPPING COMPANY LIMITED",
+   "output": "sima shipping company limited"
+  },
+  {
+   "input": "Olga Fedorovna KOVITIDI",
+   "output": "olga fedorovna kovitidi"
+  },
+  {
+   "input": "SWORD RIVER LIMITED",
+   "output": "sword river limited"
+  },
+  {
+   "input": "Elena Moiseevna TSUNAEVA",
+   "output": "elena moiseevna tsunaeva"
+  },
+  {
+   "input": "SOUTH-EAST MOVEMENT",
+   "output": "south east movement"
+  },
+  {
+   "input": "Ch'o'l-Chae KO",
+   "output": "chol chae ko"
+  },
+  {
+   "input": "Rose VESCIO",
+   "output": "rose vescio"
+  },
+  {
+   "input": "OBSHCHESTVO S OGRANICHENNOY OTVETSTVENNOSTYU 1M",
+   "output": "obshchestvo s ogranichennoy otvetstvennostyu 1m"
+  },
+  {
+   "input": "YINKE HK ELECTRONICS COMPANY LIMITED",
+   "output": "yinke hk electronics company limited"
+  },
+  {
+   "input": "OOO VMK",
+   "output": "ooo vmk"
+  },
+  {
+   "input": "Victor Petrovich VODOLATSKY",
+   "output": "victor petrovich vodolatsky"
+  },
+  {
+   "input": "Pavel Vladimirovich SIMIGIN",
+   "output": "pavel vladimirovich simigin"
+  },
+  {
+   "input": "LIMITED LIABILITY COMPANY AFORRA PROPERTY",
+   "output": "limited liability company aforra property"
+  },
+  {
+   "input": "FC AKHMAT GROZNY",
+   "output": "fc akhmat grozny"
+  },
+  {
+   "input": "THINH CUONG COMPANY LIMITED",
+   "output": "thinh cuong company limited"
+  },
+  {
+   "input": "Andrey Sergeyevich PUCHKOV",
+   "output": "andrey sergeyevich puchkov"
+  },
+  {
+   "input": "FANI OIL TRADING FZE",
+   "output": "fani oil trading fze"
+  },
+  {
+   "input": "Ali Akbar Salehi",
+   "output": "ali akbar salehi"
+  },
+  {
+   "input": "Euclides CORREA SALAS",
+   "output": "euclides correa salas"
+  },
+  {
+   "input": "MIKAM HOLDINGS LIMITED",
+   "output": "mikam holdings limited"
+  },
+  {
+   "input": "Vladimir Evgenievich MOSHKIN",
+   "output": "vladimir evgenievich moshkin"
+  },
+  {
+   "input": "KONGM",
+   "output": "kongm"
+  },
+  {
+   "input": "Azizjon Makhmudovich MAMASHOYEV",
+   "output": "azizjon makhmudovich mamashoyev"
+  },
+  {
+   "input": "PRIME TANKERS LLC",
+   "output": "prime tankers llc"
+  },
+  {
+   "input": "LILIANA ESQUENAZI M. & CIA. S. C. S.",
+   "output": "liliana esquenazi m cia s c s"
+  },
+  {
+   "input": "JOINT STOCK COMPANY ADMIRALTY SHIPYARDS",
+   "output": "joint stock company admiralty shipyards"
+  },
+  {
+   "input": "Sergey Ivanovich KAZANKOV",
+   "output": "sergey ivanovich kazankov"
+  },
+  {
+   "input": "Mohammad Jafar Montazeri",
+   "output": "mohammad jafar montazeri"
+  },
+  {
+   "input": "State Unitary Enterprise of the Crimean Republic 'Crimean Sea Ports'",
+   "output": "state unitary enterprise of the crimean republic crimean sea ports"
+  },
+  {
+   "input": "Alexey Aleksandrovich MORDASHOV",
+   "output": "alexey aleksandrovich mordashov"
+  },
+  {
+   "input": "Muwaffaq Mustafa Muhammad AL-KARMUSH",
+   "output": "muwaffaq mustafa muhammad al karmush"
+  },
+  {
+   "input": "MUSTAD LIMITED",
+   "output": "mustad limited"
+  },
+  {
+   "input": "Hassan Mofakhami SHAHRESTANI",
+   "output": "hassan mofakhami shahrestani"
+  },
+  {
+   "input": "Kirill Alexandrovich Dmitriev",
+   "output": "kirill alexandrovich dmitriev"
+  },
+  {
+   "input": "ANDAMAN SKIES",
+   "output": "andaman skies"
+  },
+  {
+   "input": "AO 'INSTITUTE GIPROSTROYMOST-SAINT-PETERSBURG'",
+   "output": "ao institute giprostroymost saint petersburg"
+  },
+  {
+   "input": "REPUESTOS EL NATO Y CIA LTDA.",
+   "output": "repuestos el nato y cia ltda"
+  },
+  {
+   "input": "Arturo MEZA CAZARES",
+   "output": "arturo meza cazares"
+  },
+  {
+   "input": "DOTONE AIRLINES COMPANY",
+   "output": "dotone airlines company"
+  },
+  {
+   "input": "Mohammadreza Khedmati VALADZAGHARD",
+   "output": "mohammadreza khedmati valadzaghard"
+  },
+  {
+   "input": "Ilya Iosifovich KLEBANOV",
+   "output": "ilya iosifovich klebanov"
+  },
+  {
+   "input": "So-called 'Lugansk People's Republic'",
+   "output": "so called lugansk peoples republic"
+  },
+  {
+   "input": "ELLA MEDIA SERVICES LLC",
+   "output": "ella media services llc"
+  },
+  {
+   "input": "Andres LAREDO ESTRADA",
+   "output": "andres laredo estrada"
+  },
+  {
+   "input": "German Prokopiv",
+   "output": "german prokopiv"
+  },
+  {
+   "input": "LIMITED LIABILITY COMPANY API FAKTORI",
+   "output": "limited liability company api faktori"
+  },
+  {
+   "input": "Joel Alexandro SALAZAR BALLESTEROS",
+   "output": "joel alexandro salazar ballesteros"
+  },
+  {
+   "input": "PORT OLYA-3",
+   "output": "port olya 3"
+  },
+  {
+   "input": "Konstantin Vasilyevich MALEVANYY",
+   "output": "konstantin vasilyevich malevanyy"
+  },
+  {
+   "input": "DENA AIRWAYS",
+   "output": "dena airways"
+  },
+  {
+   "input": "OBSHESTVO S OGRANICHENNOY OTVETSTVENNOSTYU NOVA PROEKT",
+   "output": "obshestvo s ogranichennoy otvetstvennostyu nova proekt"
+  },
+  {
+   "input": "EMPRESA SIDERURGICA JOSE MARTI",
+   "output": "empresa siderurgica jose marti"
+  },
+  {
+   "input": "ZION TRADE LIMITED FZE",
+   "output": "zion trade limited fze"
+  },
+  {
+   "input": "VVN BUILDCON PRIVATE LIMITED",
+   "output": "vvn buildcon private limited"
+  },
+  {
+   "input": "G M C G SHIPPING L.L.C",
+   "output": "g m c g shipping l l c"
+  },
+  {
+   "input": "RIO NAPO",
+   "output": "rio napo"
+  },
+  {
+   "input": "SEA CITRINE VI",
+   "output": "sea citrine vi"
+  },
+  {
+   "input": "Viktor Georgievich MARTYNOV",
+   "output": "viktor georgievich martynov"
+  },
+  {
+   "input": "LEOPARD",
+   "output": "leopard"
+  },
+  {
+   "input": "Boris Romanovich Rotenberg",
+   "output": "boris romanovich rotenberg"
+  },
+  {
+   "input": "TAWAFUK LTD",
+   "output": "tawafuk ltd"
+  },
+  {
+   "input": "BHARDWAJ HUMAN SMUGGLING ORGANIZATION",
+   "output": "bhardwaj human smuggling organization"
+  },
+  {
+   "input": "WINDFEL PROPERTIES LIMITED",
+   "output": "windfel properties limited"
+  },
+  {
+   "input": "Ahmad FATHI",
+   "output": "ahmad fathi"
+  },
+  {
+   "input": "ROCKOIL TRADING LIMITED",
+   "output": "rockoil trading limited"
+  },
+  {
+   "input": "HATTI",
+   "output": "hatti"
+  }
+ ],
+ "pairs": [
+  {
+   "a": "Mohammed Ali",
+   "b": "Ali Mohammed",
+   "jaroWinkler": 1.0,
+   "coverage": 1.0,
+   "trigram": 0.8461538461538463,
+   "nameScore": 0.9846153846153846
+  },
+  {
+   "a": "V Putin",
+   "b": "Vladimir Putin",
+   "jaroWinkler": 0.95,
+   "coverage": 0.5,
+   "trigram": 0.5477225575051661,
+   "nameScore": 0.7747722557505166
+  },
+  {
+   "a": "",
+   "b": "x",
+   "jaroWinkler": 0.0,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.0
+  },
+  {
+   "a": "Konstantin DENISOV Ivanovich",
+   "b": "Konstantin Ivanovich DENISOV",
+   "jaroWinkler": 1.0,
+   "coverage": 1.0,
+   "trigram": 0.9310344827586208,
+   "nameScore": 0.993103448275862
+  },
+  {
+   "a": "924TH STATE CENTER FOR UAV AVIvATION",
+   "b": "924TH STATE CENTER FOR UAV AVIATION",
+   "jaroWinkler": 0.995679012345679,
+   "coverage": 0.8333333333333334,
+   "trigram": 0.9315942613970246,
+   "nameScore": 0.9405668335471098
+  },
+  {
+   "a": "RUSSIAN MOVEMENT",
+   "b": "RUSSIAN IMPERIAL MOVEMENT",
+   "jaroWinkler": 0.6666666666666666,
+   "coverage": 0.8,
+   "trigram": 0.7610423906471906,
+   "nameScore": 0.716104239064719
+  },
+  {
+   "a": "Kemen URANGA",
+   "b": "Kemen URANGA ARTOLA",
+   "jaroWinkler": 0.6666666666666666,
+   "coverage": 0.8,
+   "trigram": 0.806225774829855,
+   "nameScore": 0.7206225774829854
+  },
+  {
+   "a": "KHOUZESTN PETROCHEMICAL COMPANY",
+   "b": "KHOUZESTAN PETROCHEMICAL COMPANY",
+   "jaroWinkler": 0.9933333333333333,
+   "coverage": 0.6666666666666666,
+   "trigram": 0.9231861823449954,
+   "nameScore": 0.8883186182344995
+  },
+  {
+   "a": "Anatolii PECHATNIKOV",
+   "b": "Anatolii Yuryevich PECHATNIKOV",
+   "jaroWinkler": 0.6666666666666666,
+   "coverage": 0.8,
+   "trigram": 0.7838618016696206,
+   "nameScore": 0.718386180166962
+  },
+  {
+   "a": "Ulemek LUKOVIC",
+   "b": "Milorad Ulemek LUKOVIC",
+   "jaroWinkler": 0.6666666666666666,
+   "coverage": 0.8,
+   "trigram": 0.7537346628814318,
+   "nameScore": 0.715373466288143
+  },
+  {
+   "a": "PULISHINmG HOUSE SPORT LTD",
+   "b": "PUBLISHING HOUSE SPORT LTD",
+   "jaroWinkler": 0.9866666666666666,
+   "coverage": 0.75,
+   "trigram": 0.8148148148148148,
+   "nameScore": 0.8984814814814814
+  },
+  {
+   "a": "Ma'ad IBRAHIM MUHAMMAD RASHID",
+   "b": "Ma'ad Ibrahim Muhammad Rashid AL-ATILI",
+   "jaroWinkler": 0.6666666666666666,
+   "coverage": 0.8,
+   "trigram": 0.8803408430829505,
+   "nameScore": 0.728034084308295
+  },
+  {
+   "a": "Amwar Ismael",
+   "b": "Amar Ismael",
+   "jaroWinkler": 0.9733333333333333,
+   "coverage": 0.5,
+   "trigram": 0.8006407690254358,
+   "nameScore": 0.8140640769025436
+  },
+  {
+   "a": "Motlaq AL-MARRANI",
+   "b": "Motlaq Amer AL-MARRANI",
+   "jaroWinkler": 0.75,
+   "coverage": 0.8571428571428571,
+   "trigram": 0.884651736929383,
+   "nameScore": 0.7956080308357953
+  },
+  {
+   "a": "Aleksej Petrovich SOSONNYJ",
+   "b": "Aleksey Petrovich SOSONNYY",
+   "jaroWinkler": 0.9642857142857143,
+   "coverage": 0.3333333333333333,
+   "trigram": 0.8148148148148148,
+   "nameScore": 0.76005291005291
+  },
+  {
+   "a": "Sergey Vladimirovich KOSTENOK",
+   "b": "Siarhei Uladzimiravich KASTSIANOK",
+   "jaroWinkler": 0.7750488400488401,
+   "coverage": 0.0,
+   "trigram": 0.3042903097250923,
+   "nameScore": 0.49545833500181324
+  },
+  {
+   "a": "M R Ashtiani",
+   "b": "Mohammad Reza Ashtiani",
+   "jaroWinkler": 0.9333333333333332,
+   "coverage": 0.3333333333333333,
+   "trigram": 0.5204834387696163,
+   "nameScore": 0.7120483438769616
+  },
+  {
+   "a": "amysi kasadha",
+   "b": "Amisi KASADHA",
+   "jaroWinkler": 0.9466666666666667,
+   "coverage": 0.5,
+   "trigram": 0.7857142857142857,
+   "nameScore": 0.7965714285714285
+  },
+  {
+   "a": "Alena DMUKHAYLA",
+   "b": "Alena Mikalaeuna DMUKHAYLA",
+   "jaroWinkler": 0.6666666666666666,
+   "coverage": 0.8,
+   "trigram": 0.7892051872524705,
+   "nameScore": 0.718920518725247
+  },
+  {
+   "a": "MORETTI Walter",
+   "b": "Walter MORETTI",
+   "jaroWinkler": 1.0,
+   "coverage": 1.0,
+   "trigram": 0.8666666666666666,
+   "nameScore": 0.9866666666666666
+  },
+  {
+   "a": "MOHAMED BEN BELGACEM BEN ABDALLAH AL-AOUADI",
+   "b": "MOHAMED BEN BELGACEM BEN ABDALLAH AL-AOUADI",
+   "jaroWinkler": 1.0,
+   "coverage": 1.0,
+   "trigram": 1.0,
+   "nameScore": 0.9999999999999999
+  },
+  {
+   "a": "seiyed morteza bahtiari",
+   "b": "Seyyed Morteza Bakhtiari",
+   "jaroWinkler": 0.9604938271604938,
+   "coverage": 0.3333333333333333,
+   "trigram": 0.7756717518813397,
+   "nameScore": 0.7538634714844302
+  },
+  {
+   "a": "Tatiana Viktorovna BUrSKAYiA",
+   "b": "Tatiana Viktorovna BUTSKAYA",
+   "jaroWinkler": 0.9691358024691358,
+   "coverage": 0.6666666666666666,
+   "trigram": 0.8197822947299412,
+   "nameScore": 0.8634597109544756
+  },
+  {
+   "a": "POLINEX GEyERAL TRADING LLC",
+   "b": "POLINEX GENERAL TRADING LLC",
+   "jaroWinkler": 0.75,
+   "coverage": 0.8571428571428571,
+   "trigram": 0.8028965419920906,
+   "nameScore": 0.7874325113420662
+  },
+  {
+   "a": "KEtLY SHIPTRADE LIMITED",
+   "b": "KEELY SHIPTRADE LIMITED",
+   "jaroWinkler": 0.9644444444444445,
+   "coverage": 0.6666666666666666,
+   "trigram": 0.8750000000000001,
+   "nameScore": 0.8661666666666666
+  },
+  {
+   "a": "kemen uranga artola",
+   "b": "Kemen URANGA ARTOLA",
+   "jaroWinkler": 1.0,
+   "coverage": 1.0,
+   "trigram": 0.9999999999999998,
+   "nameScore": 0.9999999999999999
+  },
+  {
+   "a": "Haji ASHRAF",
+   "b": "Haji Muhammad ASHRAF",
+   "jaroWinkler": 0.5,
+   "coverage": 0.6666666666666666,
+   "trigram": 0.5669467095138409,
+   "nameScore": 0.556694670951384
+  },
+  {
+   "a": "Segrei Vyacheslavovich uMERZLYAKOV",
+   "b": "Sergei Vyacheslavovich MERZLYAKOV",
+   "jaroWinkler": 0.9750841750841751,
+   "coverage": 0.3333333333333333,
+   "trigram": 0.8116794499134277,
+   "nameScore": 0.7662184500418479
+  },
+  {
+   "a": "O M MORGAN",
+   "b": "Oscar MURILLO MORGAN",
+   "jaroWinkler": 0.9333333333333332,
+   "coverage": 0.3333333333333333,
+   "trigram": 0.5263613559678152,
+   "nameScore": 0.7126361355967814
+  },
+  {
+   "a": "ja hiong ku",
+   "b": "Ja Hyong KU",
+   "jaroWinkler": 0.96,
+   "coverage": 0.6666666666666666,
+   "trigram": 0.7500000000000001,
+   "nameScore": 0.851
+  },
+  {
+   "a": "Abdulvahhab KOCAK",
+   "b": "Abdulvahap KOCAK",
+   "jaroWinkler": 0.9718181818181819,
+   "coverage": 0.5,
+   "trigram": 0.7431605356175384,
+   "nameScore": 0.807406962652663
+  },
+  {
+   "a": "ana cristina arcé borboa",
+   "b": "Ana Cristina ARCE BORBOA",
+   "jaroWinkler": 1.0,
+   "coverage": 1.0,
+   "trigram": 1.0,
+   "nameScore": 0.9999999999999999
+  },
+  {
+   "a": "J Carlos DUGARTE PADRON",
+   "b": "Juan Carlos DUGARTE PADRON",
+   "jaroWinkler": 0.975,
+   "coverage": 0.75,
+   "trigram": 0.8642416214502248,
+   "nameScore": 0.8964241621450224
+  },
+  {
+   "a": "Lotfi Ben Abdul Hamid Ben A RIHANI",
+   "b": "Lotfi Ben Abdul Hamid Ben Ali RIHANI",
+   "jaroWinkler": 0.9857142857142858,
+   "coverage": 0.8333333333333334,
+   "trigram": 0.9320589306096471,
+   "nameScore": 0.9346344644895361
+  },
+  {
+   "a": "Enrique JIMENEZ TAPIA",
+   "b": "Oscar Enrique JIMENEZ TAPIA",
+   "jaroWinkler": 0.75,
+   "coverage": 0.8571428571428571,
+   "trigram": 0.8461141122266493,
+   "nameScore": 0.791754268365522
+  },
+  {
+   "a": "K99 CULTUE AND MEDIA CO LTD",
+   "b": "K99 CULTURE AND MEDIA CO LTD",
+   "jaroWinkler": 0.9952380952380953,
+   "coverage": 0.8333333333333334,
+   "trigram": 0.9124211282466754,
+   "nameScore": 0.9383849699675246
+  },
+  {
+   "a": "kamel ben muldy ben hassan hamraoui",
+   "b": "Kamel Ben Mouldi Ben Hassan HAMRAOUI",
+   "jaroWinkler": 0.9733333333333333,
+   "coverage": 0.8,
+   "trigram": 0.8817714069196475,
+   "nameScore": 0.9121771406919648
+  },
+  {
+   "a": "PLAZA LOS",
+   "b": "PLAZA LOS TULES",
+   "jaroWinkler": 0.6666666666666666,
+   "coverage": 0.8,
+   "trigram": 0.7905694150420948,
+   "nameScore": 0.7190569415042094
+  },
+  {
+   "a": "JSC CETNRAL RESEARCH INSTITUTE OF AUTOMATION AND HYDRAULICS",
+   "b": "JSC CENTRAL RESEARCH INSTITUTE OF AUTOMATION AND HYDRAULICS",
+   "jaroWinkler": 0.9952380952380953,
+   "coverage": 0.875,
+   "trigram": 0.9333333333333332,
+   "nameScore": 0.9529761904761904
+  },
+  {
+   "a": "Gordon Biel",
+   "b": "Gordon Koang Biel",
+   "jaroWinkler": 0.6666666666666666,
+   "coverage": 0.8,
+   "trigram": 0.7484551991837489,
+   "nameScore": 0.7148455199183747
+  },
+  {
+   "a": "Y. MOHAMMAD RAHIMI",
+   "b": "YAR MOHAMMAD RAHIMI",
+   "jaroWinkler": 0.9666666666666667,
+   "coverage": 0.6666666666666666,
+   "trigram": 0.8432740427115678,
+   "nameScore": 0.8643274042711567
+  },
+  {
+   "a": "T. LUBANGA",
+   "b": "THOMAS LUBANGA",
+   "jaroWinkler": 0.95,
+   "coverage": 0.5,
+   "trigram": 0.6531972647421808,
+   "nameScore": 0.785319726474218
+  },
+  {
+   "a": "GELERI, Zeyneddin",
+   "b": "Zeyneddin GELERI",
+   "jaroWinkler": 1.0,
+   "coverage": 1.0,
+   "trigram": 0.8823529411764706,
+   "nameScore": 0.988235294117647
+  },
+  {
+   "a": "Aleksey Krivoruchko",
+   "b": "Walter OCHOA GUISAO",
+   "jaroWinkler": 0.38263588263588266,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.22958152958152958
+  },
+  {
+   "a": "Marek Kapoor",
+   "b": "Gibran BASSIL",
+   "jaroWinkler": 0.44999999999999996,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.26999999999999996
+  },
+  {
+   "a": "chun-ryöng cho",
+   "b": "Cipriano MENDOZA CONTRERAS",
+   "jaroWinkler": 0.5360670194003527,
+   "coverage": 0.0,
+   "trigram": 0.04667600280093366,
+   "nameScore": 0.326307811920305
+  },
+  {
+   "a": "Bethan Lewandowski",
+   "b": "RAHAB ENGINEERING INSTITUTE",
+   "jaroWinkler": 0.36430976430976436,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.2185858585858586
+  },
+  {
+   "a": "Alexei Krivoruchko",
+   "b": "Claudia Aide BRIONES RUIZ",
+   "jaroWinkler": 0.29455266955266957,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.17673160173160174
+  },
+  {
+   "a": "Abubakar Ahmed",
+   "b": "OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU FAM KHOLDING",
+   "jaroWinkler": 0.1823653198653198,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.10941919191919189
+  },
+  {
+   "a": "Holly Mitchell",
+   "b": "TORDAN INDUSTRY LIMITED",
+   "jaroWinkler": 0.35423280423280423,
+   "coverage": 0.0,
+   "trigram": 0.05270462766947299,
+   "nameScore": 0.21781014530662982
+  },
+  {
+   "a": "Oliver Raimondas Novak",
+   "b": "INFORMAL ANARCHIST FEDERATION/INTERNATIONAL REVOLUTIONARY FRONT",
+   "jaroWinkler": 0.32610398860398865,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.19566239316239317
+  },
+  {
+   "a": "Jose LEON",
+   "b": "Christodoulos Georgiou VASSILIADES",
+   "jaroWinkler": 0.3434343434343434,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.20606060606060606
+  },
+  {
+   "a": "Al-Goney DAGALO Hamdan",
+   "b": "HASSAN DRUG TRAFFICKING ORGANIZATION",
+   "jaroWinkler": 0.6172979797979797,
+   "coverage": 0.0,
+   "trigram": 0.06855911701910611,
+   "nameScore": 0.37723469958069844
+  },
+  {
+   "a": "ANIKA INC.",
+   "b": "PARITOSH SHIPPING INC.",
+   "jaroWinkler": 0.5166666666666666,
+   "coverage": 0.4,
+   "trigram": 0.2022599587389726,
+   "nameScore": 0.4502259958738972
+  },
+  {
+   "a": "AKRAM TURKI HISHAN",
+   "b": "Samara Metallurgical Plant",
+   "jaroWinkler": 0.6730769230769232,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.4038461538461539
+  },
+  {
+   "a": "Andres Martin E. CASTANEDA",
+   "b": "EP-MNX",
+   "jaroWinkler": 0.35,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.21
+  },
+  {
+   "a": "Marek Macdonald",
+   "b": "Mansur Ahmad Al-Sa'adi",
+   "jaroWinkler": 0.2944444444444444,
+   "coverage": 0.0,
+   "trigram": 0.15075567228888181,
+   "nameScore": 0.1917422338955548
+  },
+  {
+   "a": "A. REZVANI",
+   "b": "Bassam Tou'ma",
+   "jaroWinkler": 0.584920634920635,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.35095238095238096
+  },
+  {
+   "a": "Megan Brown",
+   "b": "WANGFU COMMERCE LIMITED",
+   "jaroWinkler": 0.3435185185185185,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.2061111111111111
+  },
+  {
+   "a": "Kim Yong Chol",
+   "b": "XING AO ENERGY PTE. LTD.",
+   "jaroWinkler": 0.25,
+   "coverage": 0.0,
+   "trigram": 0.05572782125753529,
+   "nameScore": 0.1555727821257535
+  },
+  {
+   "a": "Ioana Georgia Walker",
+   "b": "INNODRIVE LIMITED LIABILITY COMPANY",
+   "jaroWinkler": 0.45079365079365075,
+   "coverage": 0.0,
+   "trigram": 0.03539961627023944,
+   "nameScore": 0.2740161521032144
+  },
+  {
+   "a": "Tamsin Morris",
+   "b": "AL-QASIUN",
+   "jaroWinkler": 0.38888888888888884,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.23333333333333328
+  },
+  {
+   "a": "Piotr H Wilson",
+   "b": "RAMAK DEVELOPMENT AND HUMANITARIAN PROJECTS LLC",
+   "jaroWinkler": 0.3623737373737374,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.21742424242424244
+  },
+  {
+   "a": "CYRUS OFFSHORE",
+   "b": "Ali KALVAND",
+   "jaroWinkler": 0.0,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.0
+  },
+  {
+   "a": "Henry Charlie Probert",
+   "b": "GRUPO CINJAB, S.A. DE C.V.",
+   "jaroWinkler": 0.2897959183673469,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.17387755102040814
+  },
+  {
+   "a": "PROFU LIMITED",
+   "b": "Marina Aleksandrovna Mordashova",
+   "jaroWinkler": 0.33622303622303623,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.20173382173382173
+  },
+  {
+   "a": "Daisy Chidi Bennett",
+   "b": "Khalifa Ghwell",
+   "jaroWinkler": 0.33915343915343915,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.20349206349206347
+  },
+  {
+   "a": "Oscar Murphy",
+   "b": "COMERCIALIZADORA COPADO, S.A. DE C.V.",
+   "jaroWinkler": 0.17420634920634923,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.10452380952380953
+  },
+  {
+   "a": "Georgia Eleanor Wilson",
+   "b": "Mehrdada Akhlaghi KETABACHI",
+   "jaroWinkler": 0.5114638447971781,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.30687830687830686
+  },
+  {
+   "a": "Alireza Derakhshan",
+   "b": "Vahid SOLEIMANI",
+   "jaroWinkler": 0.5554232804232804,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.3332539682539682
+  },
+  {
+   "a": "Joshua Reid",
+   "b": "ASCOTEC STEEL TRADING GMBH",
+   "jaroWinkler": 0.2718253968253968,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.16309523809523807
+  },
+  {
+   "a": "Alice Fraser",
+   "b": "Arben HYSA",
+   "jaroWinkler": 0.5222222222222221,
+   "coverage": 0.0,
+   "trigram": 0.08362420100070908,
+   "nameScore": 0.32169575343340423
+  },
+  {
+   "a": "Samuel Bailey",
+   "b": "Igor Yuryevich KASTYUKEVICH",
+   "jaroWinkler": 0.35185185185185186,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.2111111111111111
+  },
+  {
+   "a": "Mohammed Sabir Ahmad HAMSHO",
+   "b": "ELEHSSAN",
+   "jaroWinkler": 0.13749999999999998,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.08249999999999999
+  },
+  {
+   "a": "Hannah Adeyemi",
+   "b": "LIMITED LIABILITY COMPANY VLADIKAVKAZ TECHNOLOGIKAL CENTER BASPIK",
+   "jaroWinkler": 0.15183229468943754,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.09109937681366252
+  },
+  {
+   "a": "CAMPESTRES ULTRA, S.A.P.I. DE C.V.",
+   "b": "LIMITED LIABILITY COMPANY PUMORI NORTHWEST",
+   "jaroWinkler": 0.40570252792475014,
+   "coverage": 0.0,
+   "trigram": 0.02635231383473649,
+   "nameScore": 0.24605674813832373
+  },
+  {
+   "a": "Kim Won-Hong",
+   "b": "LOWELL LIMITED",
+   "jaroWinkler": 0.38359788359788355,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.23015873015873012
+  },
+  {
+   "a": "Holly Mensah",
+   "b": "Malual Dhal MUORWEL",
+   "jaroWinkler": 0.3962962962962962,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.2377777777777777
+  },
+  {
+   "a": "Abu Luqman",
+   "b": "MELLAT EXCHANGE COMPANY",
+   "jaroWinkler": 0.2142857142857143,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.1285714285714286
+  },
+  {
+   "a": "Rukan Razuqi abd al-Gahfur AL-MAJID",
+   "b": "ACCENTURE BUILDING MATERIALS",
+   "jaroWinkler": 0.2706349206349206,
+   "coverage": 0.0,
+   "trigram": 0.029361010975735173,
+   "nameScore": 0.1653170534785259
+  },
+  {
+   "a": "Rosie Isla Moore",
+   "b": "LIMITED LIABILITY COMPANY RESEARCH AND DEVELOPMENT CENTER ECOPROMSERTIFIKA",
+   "jaroWinkler": 0.22284226190476192,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.13370535714285714
+  },
+  {
+   "a": "Isaac Turner",
+   "b": "BETTLE",
+   "jaroWinkler": 0.27777777777777773,
+   "coverage": 0.0,
+   "trigram": 0.0,
+   "nameScore": 0.16666666666666663
+  },
+  {
+   "a": "mOar Awadh OMAR",
+   "b": "MOREXPRESS, S.A. DE C.V.",
+   "jaroWinkler": 0.2638888888888889,
+   "coverage": 0.0,
+   "trigram": 0.10050378152592121,
+   "nameScore": 0.16838371148592546
+  }
+ ],
+ "screens": [
+  {
+   "request": {
+    "name": "Vladimir Putin"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9999999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:35096",
+      "list": "OFAC",
+      "primaryName": "Vladimir Vladimirovich PUTIN",
+      "matchedName": "Vladimir PUTIN",
+      "matchedKind": "alias",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35096"
+     },
+     {
+      "entryId": "UK:RUS0251",
+      "list": "UK",
+      "primaryName": "Vladimir Vladimirovich PUTIN",
+      "matchedName": "Vladimir Putin",
+      "matchedKind": "alias",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-02-25",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:23243",
+      "list": "OFAC",
+      "primaryName": "Vladimir Anatolyevich TYURIN",
+      "matchedName": "Vladimir TURIN",
+      "matchedKind": "alias",
+      "score": 0.7366666666666667,
+      "reasons": {
+       "nameScore": 0.7366666666666667,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "TCO"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23243"
+     },
+     {
+      "entryId": "UK:RUS0066",
+      "list": "UK",
+      "primaryName": "Vladimir Antyufeyev",
+      "matchedName": "Vladimir Antiufeev",
+      "matchedKind": "alias",
+      "score": 0.7027558434427628,
+      "reasons": {
+       "nameScore": 0.7027558434427628,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:39476",
+      "list": "OFAC",
+      "primaryName": "Vladimir PLAHOTNIUC",
+      "matchedName": "Vladimir PLAHOTNIUC",
+      "matchedKind": "primary",
+      "score": 0.7027350269189625,
+      "reasons": {
+       "nameScore": 0.7027350269189625,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "GLOMAG"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39476"
+     },
+     {
+      "entryId": "UK:GAC0030",
+      "list": "UK",
+      "primaryName": "Vladimir Plahotniuc",
+      "matchedName": "Vladimir Plahotniuc",
+      "matchedKind": "primary",
+      "score": 0.7027350269189625,
+      "reasons": {
+       "nameScore": 0.7027350269189625,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Global Anti-Corruption"
+      ],
+      "designatedOn": "2022-12-08",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:RUS2199",
+      "list": "UK",
+      "primaryName": "Vladimir Tikhonov",
+      "matchedName": "Vladimir Tikhonov",
+      "matchedKind": "primary",
+      "score": 0.7022722557505165,
+      "reasons": {
+       "nameScore": 0.7022722557505165,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "vessel",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2024-09-11",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Putin Vladimir Vladimirovich",
+    "dobYear": 1952
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9953488372093022,
+    "matches": [
+     {
+      "entryId": "OFAC:35096",
+      "list": "OFAC",
+      "primaryName": "Vladimir Vladimirovich PUTIN",
+      "matchedName": "Vladimir Vladimirovich PUTIN",
+      "matchedKind": "primary",
+      "score": 0.9953488372093022,
+      "reasons": {
+       "nameScore": 0.9953488372093022,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35096"
+     },
+     {
+      "entryId": "UK:RUS0251",
+      "list": "UK",
+      "primaryName": "Vladimir Vladimirovich PUTIN",
+      "matchedName": "Vladimir Vladimirovich PUTIN",
+      "matchedKind": "primary",
+      "score": 0.9953488372093022,
+      "reasons": {
+       "nameScore": 0.9953488372093022,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-02-25",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:RUS0745",
+      "list": "UK",
+      "primaryName": "Vladimir Vladimirovich KULAZHIN",
+      "matchedName": "КУЛАЖИН Владимир Владимирович",
+      "matchedKind": "original_script",
+      "score": 0.8171084792451913,
+      "reasons": {
+       "nameScore": 0.8171084792451913,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-15",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Vladmir Putni",
+    "dobYear": 1952,
+    "country": "RU"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.6920344717693834,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "V. Putin"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.7747722557505166,
+    "matches": [
+     {
+      "entryId": "OFAC:35096",
+      "list": "OFAC",
+      "primaryName": "Vladimir Vladimirovich PUTIN",
+      "matchedName": "Vladimir PUTIN",
+      "matchedKind": "alias",
+      "score": 0.7747722557505166,
+      "reasons": {
+       "nameScore": 0.7747722557505166,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35096"
+     },
+     {
+      "entryId": "UK:RUS0251",
+      "list": "UK",
+      "primaryName": "Vladimir Vladimirovich PUTIN",
+      "matchedName": "Vladimir Putin",
+      "matchedKind": "alias",
+      "score": 0.7747722557505166,
+      "reasons": {
+       "nameScore": 0.7747722557505166,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-02-25",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Владимир Путин",
+    "country": "ru"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 1.0,
+    "matches": [
+     {
+      "entryId": "OFAC:35096",
+      "list": "OFAC",
+      "primaryName": "Vladimir Vladimirovich PUTIN",
+      "matchedName": "Vladimir PUTIN",
+      "matchedKind": "alias",
+      "score": 1.0,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35096"
+     },
+     {
+      "entryId": "UK:RUS0251",
+      "list": "UK",
+      "primaryName": "Vladimir Vladimirovich PUTIN",
+      "matchedName": "Vladimir Putin",
+      "matchedKind": "alias",
+      "score": 1.0,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-02-25",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:23243",
+      "list": "OFAC",
+      "primaryName": "Vladimir Anatolyevich TYURIN",
+      "matchedName": "Vladimir TURIN",
+      "matchedKind": "alias",
+      "score": 0.7966666666666666,
+      "reasons": {
+       "nameScore": 0.7366666666666667,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "TCO"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23243"
+     },
+     {
+      "entryId": "UK:RUS0066",
+      "list": "UK",
+      "primaryName": "Vladimir Antyufeyev",
+      "matchedName": "Vladimir Antiufeev",
+      "matchedKind": "alias",
+      "score": 0.7627558434427628,
+      "reasons": {
+       "nameScore": 0.7027558434427628,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:GAC0030",
+      "list": "UK",
+      "primaryName": "Vladimir Plahotniuc",
+      "matchedName": "Vladimir Plahotniuc",
+      "matchedKind": "primary",
+      "score": 0.7627350269189626,
+      "reasons": {
+       "nameScore": 0.7027350269189625,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Global Anti-Corruption"
+      ],
+      "designatedOn": "2022-12-08",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:32851",
+      "list": "OFAC",
+      "primaryName": "Vladimir Alexandrovich PANYAEV",
+      "matchedName": "Vladimir PANYAEV",
+      "matchedKind": "alias",
+      "score": 0.7411938576799435,
+      "reasons": {
+       "nameScore": 0.6811938576799434,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD",
+       "MAGNIT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=32851"
+     },
+     {
+      "entryId": "UK:CHW0019",
+      "list": "UK",
+      "primaryName": "Vladimir Panyaev",
+      "matchedName": "Vladimir Panyaev",
+      "matchedKind": "primary",
+      "score": 0.7411938576799435,
+      "reasons": {
+       "nameScore": 0.6811938576799434,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Chemical Weapons"
+      ],
+      "designatedOn": "2021-08-20",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:34596",
+      "list": "OFAC",
+      "primaryName": "Vladimir Sergeevich KIRIYENKO",
+      "matchedName": "Vladimir KIRIYENKO",
+      "matchedKind": "alias",
+      "score": 0.7255336212205405,
+      "reasons": {
+       "nameScore": 0.6655336212205405,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34596"
+     },
+     {
+      "entryId": "OFAC:35124",
+      "list": "OFAC",
+      "primaryName": "Vladimir Ilich MAKSIMENKO",
+      "matchedName": "Vladimir MAXIMENKO",
+      "matchedKind": "alias",
+      "score": 0.7255336212205405,
+      "reasons": {
+       "nameScore": 0.6655336212205405,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "ELECTION-EO13848"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35124"
+     },
+     {
+      "entryId": "UK:RUS1104",
+      "list": "UK",
+      "primaryName": "Vladimir Ilich MAKSIMENKO",
+      "matchedName": "Vladimir MAXIMENKO",
+      "matchedKind": "alias",
+      "score": 0.7255336212205405,
+      "reasons": {
+       "nameScore": 0.6655336212205405,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "John Smith"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.6560064627956129,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Mohammed Ali"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9846153846153846,
+    "matches": [
+     {
+      "entryId": "UK:CAF0011",
+      "list": "UK",
+      "primaryName": "ALI KONY",
+      "matchedName": "Ali Mohammed",
+      "matchedKind": "alias",
+      "score": 0.9846153846153846,
+      "reasons": {
+       "nameScore": 0.9846153846153846,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Central African Republic"
+      ],
+      "designatedOn": "2016-08-23",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:15831",
+      "list": "OFAC",
+      "primaryName": "Malang WAZIR",
+      "matchedName": "Wali MOHAMMED",
+      "matchedKind": "alias",
+      "score": 0.7991249316661101,
+      "reasons": {
+       "nameScore": 0.7991249316661101,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15831"
+     },
+     {
+      "entryId": "OFAC:6928",
+      "list": "OFAC",
+      "primaryName": "Khalid Shaikh MOHAMMED",
+      "matchedName": "Khalid Shaikh MOHAMMED",
+      "matchedKind": "primary",
+      "score": 0.7624037720753384,
+      "reasons": {
+       "nameScore": 0.7624037720753384,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=6928"
+     },
+     {
+      "entryId": "UK:CTI0011",
+      "list": "UK",
+      "primaryName": "Khalid Sheikh Mohammed",
+      "matchedName": "Khalid Sheikh Mohammed",
+      "matchedKind": "primary",
+      "score": 0.7624037720753384,
+      "reasons": {
+       "nameScore": 0.7624037720753384,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Counter-Terrorism (International)"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:6916",
+      "list": "OFAC",
+      "primaryName": "Ahmed Mohammed Hamed ALI",
+      "matchedName": "Hamed ALI",
+      "matchedKind": "alias",
+      "score": 0.753894061351492,
+      "reasons": {
+       "nameScore": 0.753894061351492,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=6916"
+     },
+     {
+      "entryId": "OFAC:15581",
+      "list": "OFAC",
+      "primaryName": "Mohammed QASIM",
+      "matchedName": "Mohammed QASIM",
+      "matchedKind": "primary",
+      "score": 0.7211170053302156,
+      "reasons": {
+       "nameScore": 0.7211170053302156,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15581"
+     },
+     {
+      "entryId": "UK:SYR0154",
+      "list": "UK",
+      "primaryName": "Mohammed Jabir",
+      "matchedName": "Mohammed Jabir",
+      "matchedKind": "primary",
+      "score": 0.7211170053302156,
+      "reasons": {
+       "nameScore": 0.7211170053302156,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Syria"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:IRN0058",
+      "list": "UK",
+      "primaryName": "Mohammad Ali Jafari",
+      "matchedName": "Mohammed-Ali Jafari",
+      "matchedKind": "alias",
+      "score": 0.7206225774829854,
+      "reasons": {
+       "nameScore": 0.7206225774829854,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Iran"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:20359",
+      "list": "OFAC",
+      "primaryName": "Mohamed ABRINI",
+      "matchedName": "Mohammed ABRINI",
+      "matchedKind": "alias",
+      "score": 0.7193375245281536,
+      "reasons": {
+       "nameScore": 0.7193375245281536,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=20359"
+     },
+     {
+      "entryId": "OFAC:57613",
+      "list": "OFAC",
+      "primaryName": "Mohammed Ali TOLIBOV",
+      "matchedName": "Mohammed Ali TOLIBOV",
+      "matchedKind": "primary",
+      "score": 0.7186795792469443,
+      "reasons": {
+       "nameScore": 0.7186795792469443,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD",
+       "IFSR",
+       "IRAN-CON-ARMS-EO"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57613"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Mohammed Ali",
+    "dobYear": 1990,
+    "country": "GB"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8346153846153845,
+    "matches": [
+     {
+      "entryId": "UK:CAF0011",
+      "list": "UK",
+      "primaryName": "ALI KONY",
+      "matchedName": "Ali Mohammed",
+      "matchedKind": "alias",
+      "score": 0.8346153846153845,
+      "reasons": {
+       "nameScore": 0.9846153846153846,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Central African Republic"
+      ],
+      "designatedOn": "2016-08-23",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Abid Khan",
+    "dobYear": 1982,
+    "country": "PK"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 1.0,
+    "matches": [
+     {
+      "entryId": "OFAC:16517",
+      "list": "OFAC",
+      "primaryName": "Saidullah JAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 1.0,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": true,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16517"
+     },
+     {
+      "entryId": "OFAC:30165",
+      "list": "OFAC",
+      "primaryName": "Abid Ali KHAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 0.9099999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "TCO"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30165"
+     },
+     {
+      "entryId": "UK:AFG0136",
+      "list": "UK",
+      "primaryName": "SAIDULLAH JAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": true,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "Afghanistan"
+      ],
+      "designatedOn": "2014-07-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Abid Khan",
+    "dobYear": 1990
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:16517",
+      "list": "OFAC",
+      "primaryName": "Saidullah JAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16517"
+     },
+     {
+      "entryId": "OFAC:30165",
+      "list": "OFAC",
+      "primaryName": "Abid Ali KHAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "TCO"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30165"
+     },
+     {
+      "entryId": "UK:AFG0136",
+      "list": "UK",
+      "primaryName": "SAIDULLAH JAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Afghanistan"
+      ],
+      "designatedOn": "2014-07-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Abid Khan",
+    "country": "GB"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:16517",
+      "list": "OFAC",
+      "primaryName": "Saidullah JAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16517"
+     },
+     {
+      "entryId": "OFAC:30165",
+      "list": "OFAC",
+      "primaryName": "Abid Ali KHAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "TCO"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30165"
+     },
+     {
+      "entryId": "UK:AFG0136",
+      "list": "UK",
+      "primaryName": "SAIDULLAH JAN",
+      "matchedName": "Abid KHAN",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "Afghanistan"
+      ],
+      "designatedOn": "2014-07-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:17367",
+      "list": "OFAC",
+      "primaryName": "Khan SAID",
+      "matchedName": "Khan SAID",
+      "matchedKind": "primary",
+      "score": 0.75,
+      "reasons": {
+       "nameScore": 0.75,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17367"
+     },
+     {
+      "entryId": "OFAC:15419",
+      "list": "OFAC",
+      "primaryName": "Abdullah MUNTAZIR",
+      "matchedName": "Abdullah KHAN",
+      "matchedKind": "alias",
+      "score": 0.7307092552837109,
+      "reasons": {
+       "nameScore": 0.7307092552837109,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15419"
+     },
+     {
+      "entryId": "UK:RUS1359",
+      "list": "UK",
+      "primaryName": "Anzhelika Khan",
+      "matchedName": "Angelika Khan",
+      "matchedKind": "alias",
+      "score": 0.7272577127364259,
+      "reasons": {
+       "nameScore": 0.6672577127364259,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-04-21",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:12940",
+      "list": "OFAC",
+      "primaryName": "Mali KHAN",
+      "matchedName": "Madi KHAN",
+      "matchedKind": "alias",
+      "score": 0.7066666666666668,
+      "reasons": {
+       "nameScore": 0.7066666666666668,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12940"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Dr. Ayman al-Zawahiri",
+    "type": "person"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 1.0,
+    "matches": [
+     {
+      "entryId": "OFAC:2676",
+      "list": "OFAC",
+      "primaryName": "Dr. Ayman AL ZAWAHIRI",
+      "matchedName": "Dr. Ayman AL ZAWAHIRI",
+      "matchedKind": "primary",
+      "score": 1.0,
+      "reasons": {
+       "nameScore": 1.0,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=2676"
+     },
+     {
+      "entryId": "UK:AQD0126",
+      "list": "UK",
+      "primaryName": "AIMAN MUHAMMED RABI AL-ZAWAHIRI",
+      "matchedName": "Al Zawahiri Ayman",
+      "matchedKind": "alias",
+      "score": 0.9944444444444444,
+      "reasons": {
+       "nameScore": 0.9944444444444444,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Isil (Da'esh) and Al-Qaeda (United Nations)"
+      ],
+      "designatedOn": "2001-01-25",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Ayman al-Zawahiri",
+    "type": "organisation"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.5565904090728317,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "..."
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.0,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Mr"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.5358198889747161,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Al Aqsa Foundation",
+    "type": "organisation"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9999999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:7637",
+      "list": "OFAC",
+      "primaryName": "AL-AQSA FOUNDATION",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "primary",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7637"
+     },
+     {
+      "entryId": "OFAC:7638",
+      "list": "OFAC",
+      "primaryName": "AL-AQSA E.V.",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "alias",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7638"
+     },
+     {
+      "entryId": "OFAC:7639",
+      "list": "OFAC",
+      "primaryName": "STICHTING AL-AQSA",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "alias",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7639"
+     },
+     {
+      "entryId": "OFAC:7640",
+      "list": "OFAC",
+      "primaryName": "FORENINGEN AL-AQSA",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "alias",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7640"
+     },
+     {
+      "entryId": "OFAC:7641",
+      "list": "OFAC",
+      "primaryName": "AL-AQSA",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "alias",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7641"
+     },
+     {
+      "entryId": "OFAC:7642",
+      "list": "OFAC",
+      "primaryName": "AQSSA SOCIETY YEMEN",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "alias",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7642"
+     },
+     {
+      "entryId": "OFAC:7643",
+      "list": "OFAC",
+      "primaryName": "AL-AQSA FOUNDATION",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "primary",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7643"
+     },
+     {
+      "entryId": "OFAC:7644",
+      "list": "OFAC",
+      "primaryName": "AL-AQSA FOUNDATION",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "primary",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7644"
+     },
+     {
+      "entryId": "OFAC:7645",
+      "list": "OFAC",
+      "primaryName": "AL-AQSA FOUNDATION",
+      "matchedName": "AL-AQSA FOUNDATION",
+      "matchedKind": "primary",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7645"
+     },
+     {
+      "entryId": "OFAC:15493",
+      "list": "OFAC",
+      "primaryName": "AL-QUDS INTERNATIONAL FOUNDATION",
+      "matchedName": "AL-QUDS FOUNDATION",
+      "matchedKind": "alias",
+      "score": 0.8017543859649122,
+      "reasons": {
+       "nameScore": 0.8017543859649122,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15493"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Kim Chol Yong"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9857142857142857,
+    "matches": [
+     {
+      "entryId": "UK:DPR0241",
+      "list": "UK",
+      "primaryName": "KIM YONG CHOL",
+      "matchedName": "KIM YONG CHOL",
+      "matchedKind": "primary",
+      "score": 0.9857142857142857,
+      "reasons": {
+       "nameScore": 0.9857142857142857,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:12211",
+      "list": "OFAC",
+      "primaryName": "Yong Chol KIM",
+      "matchedName": "Yong Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.9785714285714284,
+      "reasons": {
+       "nameScore": 0.9785714285714284,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12211"
+     },
+     {
+      "entryId": "OFAC:17614",
+      "list": "OFAC",
+      "primaryName": "Yong Chol KIM",
+      "matchedName": "Yong Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.9785714285714284,
+      "reasons": {
+       "nameScore": 0.9785714285714284,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK2"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17614"
+     },
+     {
+      "entryId": "UK:DPR0044",
+      "list": "UK",
+      "primaryName": "Yong Chol Kim",
+      "matchedName": "Yong Chol Kim",
+      "matchedKind": "primary",
+      "score": 0.9785714285714284,
+      "reasons": {
+       "nameScore": 0.9785714285714284,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:40205",
+      "list": "OFAC",
+      "primaryName": "Myong Chol KIM",
+      "matchedName": "Myong Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.8556732226009021,
+      "reasons": {
+       "nameScore": 0.8556732226009021,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK3"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40205"
+     },
+     {
+      "entryId": "UK:DPR0023",
+      "list": "UK",
+      "primaryName": "Pyong Chol Kim",
+      "matchedName": "Pyong Chol Kim",
+      "matchedKind": "primary",
+      "score": 0.8556732226009021,
+      "reasons": {
+       "nameScore": 0.8556732226009021,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:DPR0237",
+      "list": "UK",
+      "primaryName": "KIM SONG CHOL",
+      "matchedName": "KIM SONG CHOL",
+      "matchedKind": "primary",
+      "score": 0.838095238095238,
+      "reasons": {
+       "nameScore": 0.838095238095238,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-11-30",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:DPR0238",
+      "list": "UK",
+      "primaryName": "KIM TONG CHOL",
+      "matchedName": "KIM TONG CHOL",
+      "matchedKind": "primary",
+      "score": 0.838095238095238,
+      "reasons": {
+       "nameScore": 0.838095238095238,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2017-12-22",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:19531",
+      "list": "OFAC",
+      "primaryName": "Song Chol KIM",
+      "matchedName": "Song Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.8309523809523809,
+      "reasons": {
+       "nameScore": 0.8309523809523809,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=19531"
+     },
+     {
+      "entryId": "OFAC:22702",
+      "list": "OFAC",
+      "primaryName": "Tong-chol KIM",
+      "matchedName": "Tong-chol KIM",
+      "matchedKind": "primary",
+      "score": 0.8309523809523809,
+      "reasons": {
+       "nameScore": 0.8309523809523809,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK3"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22702"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "MS KOoNSULT 2016 EOOD",
+    "country": "BG",
+    "type": "organisation"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9452588053074322,
+    "matches": [
+     {
+      "entryId": "OFAC:40794",
+      "list": "OFAC",
+      "primaryName": "MS KONSULT 2016 EOOD",
+      "matchedName": "MS KONSULT 2016 EOOD",
+      "matchedKind": "primary",
+      "score": 0.9452588053074322,
+      "reasons": {
+       "nameScore": 0.8852588053074322,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "GLOMAG"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40794"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Claudia Axde BRIONES RUIZ",
+    "dobYear": 1981,
+    "country": "MX"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9509615384615384,
+    "matches": [
+     {
+      "entryId": "OFAC:17871",
+      "list": "OFAC",
+      "primaryName": "Claudia Aide BRIONES RUIZ",
+      "matchedName": "Claudia Aide BRIONES RUIZ",
+      "matchedKind": "primary",
+      "score": 0.9509615384615384,
+      "reasons": {
+       "nameScore": 0.8909615384615385,
+       "dobMatch": true,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "SDNTK"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17871"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Aleksey GUREYEV",
+    "dobYear": 1984,
+    "country": "TR"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.7708683386892301,
+    "matches": [
+     {
+      "entryId": "OFAC:50961",
+      "list": "OFAC",
+      "primaryName": "Aleksey Viktorovich GUREYEV",
+      "matchedName": "Aleksey Viktorovich GUREYEV",
+      "matchedKind": "primary",
+      "score": 0.7708683386892301,
+      "reasons": {
+       "nameScore": 0.71086833868923,
+       "dobMatch": true,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50961"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "neffa electronics joint stock compani",
+    "country": "RU"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.8976837766728833,
+    "matches": [
+     {
+      "entryId": "OFAC:43287",
+      "list": "OFAC",
+      "primaryName": "NEVA ELECTRONICS JOINT STOCK COMPANY",
+      "matchedName": "NEVA ELECTRONICS JOINT STOCK COMPANY",
+      "matchedKind": "primary",
+      "score": 0.8976837766728833,
+      "reasons": {
+       "nameScore": 0.8376837766728834,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43287"
+     },
+     {
+      "entryId": "OFAC:46659",
+      "list": "OFAC",
+      "primaryName": "OPEN JOINT STOCK COMPANY RIKOR ELECTRONICS",
+      "matchedName": "JOINT STOCK COMPANY RIKOR ELECTRONICS",
+      "matchedKind": "alias",
+      "score": 0.7868270676691729,
+      "reasons": {
+       "nameScore": 0.7268270676691729,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46659"
+     },
+     {
+      "entryId": "OFAC:17143",
+      "list": "OFAC",
+      "primaryName": "PUBLIC JOINT STOCK COMPANY GAZPROM NEFT",
+      "matchedName": "GAZPROM NEFT JOINT STOCK COMPANY",
+      "matchedKind": "alias",
+      "score": 0.747298492843022,
+      "reasons": {
+       "nameScore": 0.6872984928430219,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "UKRAINE-EO13662",
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17143"
+     },
+     {
+      "entryId": "OFAC:51225",
+      "list": "OFAC",
+      "primaryName": "ROSATOM MICROELECTRONICS JOINT STOCK COMPANY",
+      "matchedName": "ROSATOM MICROELECTRONICS JOINT STOCK COMPANY",
+      "matchedKind": "primary",
+      "score": 0.743886441352259,
+      "reasons": {
+       "nameScore": 0.6838864413522591,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51225"
+     },
+     {
+      "entryId": "OFAC:47945",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY ELEKTRONNAYA MOSKVA",
+      "matchedName": "JOINT STOCK COMPANY ELEKTRONNAYA MOSKVA",
+      "matchedKind": "primary",
+      "score": 0.7398249024455095,
+      "reasons": {
+       "nameScore": 0.6798249024455095,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47945"
+     },
+     {
+      "entryId": "OFAC:18770",
+      "list": "OFAC",
+      "primaryName": "OPEN JOINT STOCK COMPANY RUSSIAN ELECTRONICS",
+      "matchedName": "OPEN JOINT STOCK COMPANY RUSSIAN ELECTRONICS",
+      "matchedKind": "primary",
+      "score": 0.7339665279323457,
+      "reasons": {
+       "nameScore": 0.6739665279323457,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "UKRAINE-EO13662",
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=18770"
+     },
+     {
+      "entryId": "OFAC:49223",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY NOVAYA ERA",
+      "matchedName": "JOINT STOCK COMPANY NOVAYA ERA",
+      "matchedKind": "primary",
+      "score": 0.72886007362291,
+      "reasons": {
+       "nameScore": 0.6688600736229101,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49223"
+     },
+     {
+      "entryId": "OFAC:46731",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY NEW TOWERS",
+      "matchedName": "JOINT STOCK COMPANY NEW TOWERS",
+      "matchedKind": "primary",
+      "score": 0.7258297705926071,
+      "reasons": {
+       "nameScore": 0.6658297705926072,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46731"
+     },
+     {
+      "entryId": "OFAC:44088",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY URALELEKTROMED",
+      "matchedName": "OPEN JOINT STOCK COMPANY URALELECTROMED",
+      "matchedKind": "alias",
+      "score": 0.7215976405335147,
+      "reasons": {
+       "nameScore": 0.6615976405335147,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44088"
+     },
+     {
+      "entryId": "OFAC:40476",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY TERRA TECH",
+      "matchedName": "JOINT STOCK COMPANY TERRA TECH",
+      "matchedKind": "primary",
+      "score": 0.7207251267702317,
+      "reasons": {
+       "nameScore": 0.6607251267702317,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40476"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Vaisly Ivanovich PISKAREV",
+    "type": "person"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.8757264957264957,
+    "matches": [
+     {
+      "entryId": "OFAC:37358",
+      "list": "OFAC",
+      "primaryName": "Vasily Ivanovich PISKAREV",
+      "matchedName": "Vasily Ivanovich PISKAREV",
+      "matchedKind": "primary",
+      "score": 0.8757264957264957,
+      "reasons": {
+       "nameScore": 0.8757264957264957,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37358"
+     },
+     {
+      "entryId": "UK:RUS0490",
+      "list": "UK",
+      "primaryName": "Vasily Ivanovich PISKAREV",
+      "matchedName": "Vasily Ivanovich PISKAREV",
+      "matchedKind": "primary",
+      "score": 0.8757264957264957,
+      "reasons": {
+       "nameScore": 0.8757264957264957,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-11",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Artyom V. TUROV",
+    "dobYear": 1984,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8495665592999934,
+    "matches": [
+     {
+      "entryId": "OFAC:35504",
+      "list": "OFAC",
+      "primaryName": "Artyom Viktorovich TUROV",
+      "matchedName": "Artyom Viktorovich TUROV",
+      "matchedKind": "primary",
+      "score": 0.8495665592999934,
+      "reasons": {
+       "nameScore": 0.8495665592999934,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35504"
+     },
+     {
+      "entryId": "UK:RUS0512",
+      "list": "UK",
+      "primaryName": "Artyom Viktorovich TUROV",
+      "matchedName": "Artyom Viktorovich TUROV",
+      "matchedKind": "primary",
+      "score": 0.8495665592999934,
+      "reasons": {
+       "nameScore": 0.8495665592999934,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-11",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "MARISELA CARRERA YLLADES",
+    "dobYear": 1968
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9999999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:9395",
+      "list": "OFAC",
+      "primaryName": "Marisela CARRERA YLLADES",
+      "matchedName": "Marisela CARRERA YLLADES",
+      "matchedKind": "primary",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDNTK"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=9395"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "A Yuryevich NAZAROV"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.8560638829255665,
+    "matches": [
+     {
+      "entryId": "UK:RUS1799",
+      "list": "UK",
+      "primaryName": "Aleksandr Yuryevich NAZAROV",
+      "matchedName": "Aleksandr Yuryevich NAZAROV",
+      "matchedKind": "primary",
+      "score": 0.8560638829255665,
+      "reasons": {
+       "nameScore": 0.8560638829255665,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2023-02-23",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:37869",
+      "list": "OFAC",
+      "primaryName": "Aleksander Yuryevich NAZAROV",
+      "matchedName": "Aleksander Yuryevich NAZAROV",
+      "matchedKind": "primary",
+      "score": 0.8547409318683659,
+      "reasons": {
+       "nameScore": 0.8547409318683659,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37869"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Dmitrii Vladimirovich",
+    "dobYear": 1977,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.7204399666539842,
+    "matches": [
+     {
+      "entryId": "UK:RUS0045",
+      "list": "UK",
+      "primaryName": "Dmitrii Vladimirovich Ovsyannikov",
+      "matchedName": "Dmitrii Vladimirovich Ovsyannikov",
+      "matchedKind": "primary",
+      "score": 0.7204399666539842,
+      "reasons": {
+       "nameScore": 0.7204399666539842,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "mohàmmad zamani",
+    "country": "IR"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 1.0,
+    "matches": [
+     {
+      "entryId": "UK:IRN0264",
+      "list": "UK",
+      "primaryName": "Mohammad Zamani",
+      "matchedName": "Mohammad Zamani",
+      "matchedKind": "primary",
+      "score": 1.0,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Iran"
+      ],
+      "designatedOn": "2026-02-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:57947",
+      "list": "OFAC",
+      "primaryName": "Mohammad DARBANI",
+      "matchedName": "Mohammad DARBANI",
+      "matchedKind": "primary",
+      "score": 0.8005068206945154,
+      "reasons": {
+       "nameScore": 0.7405068206945155,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "IRAN-EO13902"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57947"
+     },
+     {
+      "entryId": "OFAC:46888",
+      "list": "OFAC",
+      "primaryName": "Mohammad Mahdi Khanpour ARDESTANI",
+      "matchedName": "Mohammad KHANI",
+      "matchedKind": "alias",
+      "score": 0.7910046946804694,
+      "reasons": {
+       "nameScore": 0.7310046946804694,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "IRAN-HR"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46888"
+     },
+     {
+      "entryId": "OFAC:15557",
+      "list": "OFAC",
+      "primaryName": "Mohammad MINA'I",
+      "matchedName": "Mohammad MINA'I",
+      "matchedKind": "primary",
+      "score": 0.789761416859778,
+      "reasons": {
+       "nameScore": 0.7297614168597779,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "SDGT",
+       "IRGC",
+       "IFSR"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15557"
+     },
+     {
+      "entryId": "OFAC:40602",
+      "list": "OFAC",
+      "primaryName": "Mohammad Nazar AZIMI",
+      "matchedName": "Mohammad AZIMI",
+      "matchedKind": "alias",
+      "score": 0.789761416859778,
+      "reasons": {
+       "nameScore": 0.7297614168597779,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "IRGC",
+       "IRAN-HR",
+       "CAATSA - IRAN"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40602"
+     },
+     {
+      "entryId": "OFAC:54158",
+      "list": "OFAC",
+      "primaryName": "Mohammad REZAI",
+      "matchedName": "Mohammad REZAI",
+      "matchedKind": "primary",
+      "score": 0.7780947501931113,
+      "reasons": {
+       "nameScore": 0.7180947501931113,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD",
+       "IFSR"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=54158"
+     },
+     {
+      "entryId": "OFAC:33256",
+      "list": "OFAC",
+      "primaryName": "Mohammad Reza KAZEMI",
+      "matchedName": "Mohammad KAZEMI",
+      "matchedKind": "alias",
+      "score": 0.7745833333333332,
+      "reasons": {
+       "nameScore": 0.7145833333333332,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "SDGT",
+       "IFSR"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=33256"
+     },
+     {
+      "entryId": "OFAC:34141",
+      "list": "OFAC",
+      "primaryName": "Mohammad KARAMI",
+      "matchedName": "Mohammad KARAMI",
+      "matchedKind": "primary",
+      "score": 0.7745833333333332,
+      "reasons": {
+       "nameScore": 0.7145833333333332,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "CAATSA - IRAN"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34141"
+     },
+     {
+      "entryId": "OFAC:39656",
+      "list": "OFAC",
+      "primaryName": "Mohammad KAZEMI",
+      "matchedName": "Mohammad KAZEMI",
+      "matchedKind": "primary",
+      "score": 0.7745833333333332,
+      "reasons": {
+       "nameScore": 0.7145833333333332,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "IRGC",
+       "IFSR",
+       "IRAN-HR",
+       "HOSTAGES-EO14078"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39656"
+     },
+     {
+      "entryId": "UK:IRN0136",
+      "list": "UK",
+      "primaryName": "Mohammad KARAMI",
+      "matchedName": "Mohammad KARAMI",
+      "matchedKind": "primary",
+      "score": 0.7745833333333332,
+      "reasons": {
+       "nameScore": 0.7145833333333332,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Iran"
+      ],
+      "designatedOn": "2023-02-20",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "leonid yakowlevich simanoffsky",
+    "dobYear": 1949
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.7561536457486198,
+    "matches": [
+     {
+      "entryId": "UK:RUS0638",
+      "list": "UK",
+      "primaryName": "Leonid Yakovlevich SIMANOVSKY",
+      "matchedName": "Leonid Yakovlevich SIMANOVSKY",
+      "matchedKind": "primary",
+      "score": 0.7561536457486198,
+      "reasons": {
+       "nameScore": 0.7561536457486198,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-11",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:35524",
+      "list": "OFAC",
+      "primaryName": "Leonid Jakovlevitch SIMANOVSKIY",
+      "matchedName": "Leonid Jakovlevitch SIMANOVSKIY",
+      "matchedKind": "primary",
+      "score": 0.7032343132343403,
+      "reasons": {
+       "nameScore": 0.7032343132343403,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35524"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "ODEH, Ahmed Sharif Abdallah"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9925925925925925,
+    "matches": [
+     {
+      "entryId": "OFAC:37476",
+      "list": "OFAC",
+      "primaryName": "Ahmed Sharif Abdallah ODEH",
+      "matchedName": "Ahmed Sharif Abdallah ODEH",
+      "matchedKind": "primary",
+      "score": 0.9925925925925925,
+      "reasons": {
+       "nameScore": 0.9925925925925925,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37476"
+     },
+     {
+      "entryId": "UK:CTI0064",
+      "list": "UK",
+      "primaryName": "Ahmed Sharif Abdallah Odeh",
+      "matchedName": "Ahmed Sharif Abdallah Odeh",
+      "matchedKind": "primary",
+      "score": 0.9925925925925925,
+      "reasons": {
+       "nameScore": 0.9925925925925925,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Counter-Terrorism (International)"
+      ],
+      "designatedOn": "2024-01-22",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "I D INDUSTRIES"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.7167366514613579,
+    "matches": [
+     {
+      "entryId": "OFAC:23261",
+      "list": "OFAC",
+      "primaryName": "INTERNATIONAL DIAMOND INDUSTRIES",
+      "matchedName": "INTERNATIONAL DIAMOND INDUSTRIES",
+      "matchedKind": "primary",
+      "score": 0.7167366514613579,
+      "reasons": {
+       "nameScore": 0.7167366514613579,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "GLOMAG"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23261"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Oleg ROMANENKO",
+    "country": "UA",
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:41032",
+      "list": "OFAC",
+      "primaryName": "Oleg Evgenievich ROMANENKO",
+      "matchedName": "Oleg ROMANENKO",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41032"
+     },
+     {
+      "entryId": "UK:RUS1885",
+      "list": "UK",
+      "primaryName": "Oleg Evgenievich ROMANENKO",
+      "matchedName": "олег евгеньевич романенко",
+      "matchedKind": "original_script",
+      "score": 0.7708917556958566,
+      "reasons": {
+       "nameScore": 0.7108917556958566,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2023-05-18",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "RUSICH GROUP MILITARY",
+    "type": "organisation"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9909090909090909,
+    "matches": [
+     {
+      "entryId": "UK:RUS2042",
+      "list": "UK",
+      "primaryName": "RUSICH MILITARY GROUP",
+      "matchedName": "RUSICH MILITARY GROUP",
+      "matchedKind": "primary",
+      "score": 0.9909090909090909,
+      "reasons": {
+       "nameScore": 0.9909090909090909,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2023-12-06",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "O. R. C. & C. COMPANY",
+    "type": "organisation"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.5591609664451249,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Asadollah  SEIFI",
+    "dobYear": 1965,
+    "country": "IR",
+    "type": "person"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 1.0,
+    "matches": [
+     {
+      "entryId": "OFAC:26539",
+      "list": "OFAC",
+      "primaryName": "Asadollah SEIFI",
+      "matchedName": "Asadollah SEIFI",
+      "matchedKind": "primary",
+      "score": 1.0,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": true,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "SDGT",
+       "IFSR"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26539"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Mohamad Al-Barasha",
+    "dobYear": 1955,
+    "type": "person"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9999999999999999,
+    "matches": [
+     {
+      "entryId": "UK:SYR0372",
+      "list": "UK",
+      "primaryName": "Mohamad Fayez Barcha",
+      "matchedName": "Mohamad Al-Barasha",
+      "matchedKind": "alias",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Syria"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "mazin gamaréldin mohamed fadlalla",
+    "type": "person"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9999999999999999,
+    "matches": [
+     {
+      "entryId": "UK:SUD0052",
+      "list": "UK",
+      "primaryName": "Mazin Gamareldin Mohamed FADLALLA",
+      "matchedName": "Mazin Gamareldin Mohamed FADLALLA",
+      "matchedKind": "primary",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Sudan"
+      ],
+      "designatedOn": "2026-07-16",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "S. Vladimirovich DOKUCHAEV",
+    "country": "RU"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9245363944411615,
+    "matches": [
+     {
+      "entryId": "OFAC:46848",
+      "list": "OFAC",
+      "primaryName": "Sergey Vladimirovich DOKUCHAEV",
+      "matchedName": "Sergey Vladimirovich DOKUCHAEV",
+      "matchedKind": "primary",
+      "score": 0.9245363944411615,
+      "reasons": {
+       "nameScore": 0.8645363944411616,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46848"
+     },
+     {
+      "entryId": "OFAC:35462",
+      "list": "OFAC",
+      "primaryName": "Sergey Vladimirovich KABYSHEV",
+      "matchedName": "Sergey Vladimirovich KABYSHEV",
+      "matchedKind": "primary",
+      "score": 0.7233382451825872,
+      "reasons": {
+       "nameScore": 0.6633382451825871,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35462"
+     },
+     {
+      "entryId": "UK:RUS0403",
+      "list": "UK",
+      "primaryName": "Sergey Vladimirovich KABYSHEV",
+      "matchedName": "Sergey Vladimirovich KABYSHEV",
+      "matchedKind": "primary",
+      "score": 0.7233382451825872,
+      "reasons": {
+       "nameScore": 0.6633382451825871,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-11",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:RUS0699",
+      "list": "UK",
+      "primaryName": "Sergey Vladimirovich DRONOV",
+      "matchedName": "Sergey Vladimirovich DRONOV",
+      "matchedKind": "primary",
+      "score": 0.7178159209718049,
+      "reasons": {
+       "nameScore": 0.6578159209718049,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-15",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:RUS1387",
+      "list": "UK",
+      "primaryName": "Sergey Vladimirovich MIKHAILOV",
+      "matchedName": "Sergey Vladimirovich MIKHAILOV",
+      "matchedKind": "primary",
+      "score": 0.7152388226832702,
+      "reasons": {
+       "nameScore": 0.6552388226832702,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-05-04",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:35650",
+      "list": "OFAC",
+      "primaryName": "Sergey Vladimirovich KOLUNOV",
+      "matchedName": "Sergey Vladimirovich KOLUNOV",
+      "matchedKind": "primary",
+      "score": 0.7087098605759137,
+      "reasons": {
+       "nameScore": 0.6487098605759137,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35650"
+     },
+     {
+      "entryId": "UK:RUS0556",
+      "list": "UK",
+      "primaryName": "Sergey Vladimirovich KOLUNOV",
+      "matchedName": "Sergey Vladimirovich KOLUNOV",
+      "matchedKind": "primary",
+      "score": 0.7087098605759137,
+      "reasons": {
+       "nameScore": 0.6487098605759137,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-11",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:RUS2008",
+      "list": "UK",
+      "primaryName": "Vladislav Vladimirovich Sviblov",
+      "matchedName": "Vladislav Vladimirovich Sviblov",
+      "matchedKind": "primary",
+      "score": 0.7038258733115246,
+      "reasons": {
+       "nameScore": 0.6438258733115246,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2023-11-08",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:35571",
+      "list": "OFAC",
+      "primaryName": "Sergey Vladimirovich BURLAKOV",
+      "matchedName": "Sergey Vladimirovich BURLAKOV",
+      "matchedKind": "primary",
+      "score": 0.7030910041457232,
+      "reasons": {
+       "nameScore": 0.6430910041457232,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35571"
+     },
+     {
+      "entryId": "UK:RUS0545",
+      "list": "UK",
+      "primaryName": "Sergei Vladimirovich BURLAKOV",
+      "matchedName": "Sergei Vladimirovich BURLAKOV",
+      "matchedKind": "primary",
+      "score": 0.7030910041457232,
+      "reasons": {
+       "nameScore": 0.6430910041457232,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-03-11",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Mohammad KARIMIAN"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.791544011451988,
+    "matches": [
+     {
+      "entryId": "OFAC:34141",
+      "list": "OFAC",
+      "primaryName": "Mohammad KARAMI",
+      "matchedName": "Mohammad KARAMI",
+      "matchedKind": "primary",
+      "score": 0.791544011451988,
+      "reasons": {
+       "nameScore": 0.791544011451988,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "CAATSA - IRAN"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34141"
+     },
+     {
+      "entryId": "UK:IRN0136",
+      "list": "UK",
+      "primaryName": "Mohammad KARAMI",
+      "matchedName": "Mohammad KARAMI",
+      "matchedKind": "primary",
+      "score": 0.791544011451988,
+      "reasons": {
+       "nameScore": 0.791544011451988,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Iran"
+      ],
+      "designatedOn": "2023-02-20",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:40602",
+      "list": "OFAC",
+      "primaryName": "Mohammad Nazar AZIMI",
+      "matchedName": "Mohammad AZIMI",
+      "matchedKind": "alias",
+      "score": 0.7408580619450184,
+      "reasons": {
+       "nameScore": 0.7408580619450184,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "IRGC",
+       "IRAN-HR",
+       "CAATSA - IRAN"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40602"
+     },
+     {
+      "entryId": "OFAC:20359",
+      "list": "OFAC",
+      "primaryName": "Mohamed ABRINI",
+      "matchedName": "Mohammad ABRINI",
+      "matchedKind": "alias",
+      "score": 0.7288663419223244,
+      "reasons": {
+       "nameScore": 0.7288663419223244,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=20359"
+     },
+     {
+      "entryId": "UK:IRN0052",
+      "list": "UK",
+      "primaryName": "Mohammad Moghisseh",
+      "matchedName": "Mohammad Nasserian",
+      "matchedKind": "alias",
+      "score": 0.7275367433035018,
+      "reasons": {
+       "nameScore": 0.7275367433035018,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Iran"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:36026",
+      "list": "OFAC",
+      "primaryName": "Mohammad Sadegh KARIMIAN",
+      "matchedName": "Mohammad Sadegh KARIMIAN",
+      "matchedKind": "primary",
+      "score": 0.7201387685344753,
+      "reasons": {
+       "nameScore": 0.7201387685344753,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT",
+       "IFSR"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36026"
+     },
+     {
+      "entryId": "UK:AFG0015",
+      "list": "UK",
+      "primaryName": "MOHAMMAD NAIM BARICH KHUDAIDAD",
+      "matchedName": "Mohammad Naim",
+      "matchedKind": "alias",
+      "score": 0.7191946709513841,
+      "reasons": {
+       "nameScore": 0.7191946709513841,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Afghanistan"
+      ],
+      "designatedOn": "2001-02-23",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:57947",
+      "list": "OFAC",
+      "primaryName": "Mohammad DARBANI",
+      "matchedName": "Mohammad DARBANI",
+      "matchedKind": "primary",
+      "score": 0.7153781469713241,
+      "reasons": {
+       "nameScore": 0.7153781469713241,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "IRAN-EO13902"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57947"
+     },
+     {
+      "entryId": "OFAC:26543",
+      "list": "OFAC",
+      "primaryName": "Reza EBRAHIMI",
+      "matchedName": "Mohammad EBRAHIMI",
+      "matchedKind": "alias",
+      "score": 0.7105555555555555,
+      "reasons": {
+       "nameScore": 0.7105555555555555,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD",
+       "IFSR"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26543"
+     },
+     {
+      "entryId": "OFAC:57814",
+      "list": "OFAC",
+      "primaryName": "Seyed Mohammad AGHAMIR MOHAMMAD ALI",
+      "matchedName": "Mohammad KHARRAZI",
+      "matchedKind": "alias",
+      "score": 0.7105555555555555,
+      "reasons": {
+       "nameScore": 0.7105555555555555,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57814"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "aleksei mikhailovich zhigulin",
+    "dobYear": 1979,
+    "type": "person"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9999999999999999,
+    "matches": [
+     {
+      "entryId": "UK:RUS1220",
+      "list": "UK",
+      "primaryName": "Aleksei Mikhailovich ZHIGULIN",
+      "matchedName": "Aleksei Mikhailovich ZHIGULIN",
+      "matchedKind": "primary",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": true,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2022-04-13",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "limitéd liability company rn tuapse oil refinery"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9999999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:53698",
+      "list": "OFAC",
+      "primaryName": "LIMITED LIABILITY COMPANY RN TUAPSE OIL REFINERY",
+      "matchedName": "LIMITED LIABILITY COMPANY RN TUAPSE OIL REFINERY",
+      "matchedKind": "primary",
+      "score": 0.9999999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=53698"
+     },
+     {
+      "entryId": "UK:RUS2685",
+      "list": "UK",
+      "primaryName": "Limited Liability Company responsibility of \"Reestr-RN\"",
+      "matchedName": "Limited Liability Company responsibility of \"Reestr-RN\"",
+      "matchedKind": "primary",
+      "score": 0.7373164986733343,
+      "reasons": {
+       "nameScore": 0.7373164986733343,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "organisation",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2025-05-20",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "joint stok company zawod kulakova",
+    "country": "RU"
+   },
+   "result": {
+    "decision": "hit",
+    "topScore": 0.9056668001696051,
+    "matches": [
+     {
+      "entryId": "OFAC:35887",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY ZAVOD KULAKOVA",
+      "matchedName": "JOINT STOCK COMPANY ZAVOD KULAKOVA",
+      "matchedKind": "primary",
+      "score": 0.9056668001696051,
+      "reasons": {
+       "nameScore": 0.845666800169605,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35887"
+     },
+     {
+      "entryId": "OFAC:46656",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY ZAVOD KORPUSOV",
+      "matchedName": "JOINT STOCK COMPANY ZAVOD KORPUSOV",
+      "matchedKind": "primary",
+      "score": 0.7824759587435071,
+      "reasons": {
+       "nameScore": 0.722475958743507,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46656"
+     },
+     {
+      "entryId": "OFAC:46571",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY ZAVOD CHUVASHKABEL",
+      "matchedName": "JOINT STOCK COMPANY ZAVOD CHUVASHKABEL",
+      "matchedKind": "primary",
+      "score": 0.7701901703047755,
+      "reasons": {
+       "nameScore": 0.7101901703047756,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46571"
+     },
+     {
+      "entryId": "OFAC:51187",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY KOLOMENSKY ZAVOD",
+      "matchedName": "JOINT STOCK COMPANY KOLOMENSKY ZAVOD",
+      "matchedKind": "primary",
+      "score": 0.7639883874434601,
+      "reasons": {
+       "nameScore": 0.70398838744346,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51187"
+     },
+     {
+      "entryId": "OFAC:47598",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY NEVSKY ZAVOD",
+      "matchedName": "JOINT STOCK COMPANY NEVSKY ZAVOD",
+      "matchedKind": "primary",
+      "score": 0.7529748100693199,
+      "reasons": {
+       "nameScore": 0.6929748100693198,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47598"
+     },
+     {
+      "entryId": "OFAC:41002",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY VOTKINSKIY ZAVOD",
+      "matchedName": "JOINT STOCK COMPANY VOTKINSKIY ZAVOD",
+      "matchedKind": "primary",
+      "score": 0.7516550541101268,
+      "reasons": {
+       "nameScore": 0.6916550541101267,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41002"
+     },
+     {
+      "entryId": "OFAC:35889",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY DAGDIZEL PLANT",
+      "matchedName": "JOINT STOCK COMPANY ZAVOD DAGDIZEL",
+      "matchedKind": "alias",
+      "score": 0.7495771035652448,
+      "reasons": {
+       "nameScore": 0.6895771035652448,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35889"
+     },
+     {
+      "entryId": "OFAC:48483",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY INTEGRAL ZAPAD",
+      "matchedName": "JOINT STOCK COMPANY INTEGRAL ZAPAD",
+      "matchedKind": "primary",
+      "score": 0.732368968071287,
+      "reasons": {
+       "nameScore": 0.672368968071287,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48483"
+     },
+     {
+      "entryId": "OFAC:49479",
+      "list": "OFAC",
+      "primaryName": "JOINT STOCK COMPANY ZOLOTO SELIGDARA",
+      "matchedName": "JOINT STOCK COMPANY ZOLOTO SELIGDARA",
+      "matchedKind": "primary",
+      "score": 0.7228162153657807,
+      "reasons": {
+       "nameScore": 0.6628162153657806,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "RUSSIA-EO14024"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49479"
+     },
+     {
+      "entryId": "UK:RUS2941",
+      "list": "UK",
+      "primaryName": "JSC ZAVOD REKOND",
+      "matchedName": "Joint Stock Company \"Rekond Plant\"",
+      "matchedKind": "alias",
+      "score": 0.7219127265420537,
+      "reasons": {
+       "nameScore": 0.6619127265420537,
+       "dobMatch": null,
+       "countryMatch": true
+      },
+      "type": "organisation",
+      "programs": [
+       "Russia"
+      ],
+      "designatedOn": "2025-09-12",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Kim Hyok Chol",
+    "country": "RO",
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "UK:DPR0239",
+      "list": "UK",
+      "primaryName": "KIM TONG MY'ONG",
+      "matchedName": "Kim Hyok Chol",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:11648",
+      "list": "OFAC",
+      "primaryName": "Tong-Myo'ng KIM",
+      "matchedName": "HYOK CHOL KIM",
+      "matchedKind": "alias",
+      "score": 0.8357142857142856,
+      "reasons": {
+       "nameScore": 0.9857142857142857,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11648"
+     },
+     {
+      "entryId": "OFAC:22995",
+      "list": "OFAC",
+      "primaryName": "Hyok Chol KIM",
+      "matchedName": "Hyok Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.8357142857142856,
+      "reasons": {
+       "nameScore": 0.9857142857142857,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "DPRK4"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22995"
+     },
+     {
+      "entryId": "UK:DPR0241",
+      "list": "UK",
+      "primaryName": "KIM YONG CHOL",
+      "matchedName": "KIM YONG CHOL",
+      "matchedKind": "primary",
+      "score": 0.7904761904761904,
+      "reasons": {
+       "nameScore": 0.7904761904761904,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:12211",
+      "list": "OFAC",
+      "primaryName": "Yong Chol KIM",
+      "matchedName": "Yong Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.7833333333333333,
+      "reasons": {
+       "nameScore": 0.7833333333333333,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12211"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Hyok Chol Kim",
+    "country": "PL",
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:11648",
+      "list": "OFAC",
+      "primaryName": "Tong-Myo'ng KIM",
+      "matchedName": "HYOK CHOL KIM",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11648"
+     },
+     {
+      "entryId": "OFAC:22995",
+      "list": "OFAC",
+      "primaryName": "Hyok Chol KIM",
+      "matchedName": "Hyok Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "DPRK4"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22995"
+     },
+     {
+      "entryId": "UK:DPR0239",
+      "list": "UK",
+      "primaryName": "KIM TONG MY'ONG",
+      "matchedName": "Kim Hyok Chol",
+      "matchedKind": "alias",
+      "score": 0.8357142857142856,
+      "reasons": {
+       "nameScore": 0.9857142857142857,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:12211",
+      "list": "OFAC",
+      "primaryName": "Yong Chol KIM",
+      "matchedName": "Yong Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.7904761904761904,
+      "reasons": {
+       "nameScore": 0.7904761904761904,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12211"
+     },
+     {
+      "entryId": "UK:DPR0241",
+      "list": "UK",
+      "primaryName": "KIM YONG CHOL",
+      "matchedName": "KIM YONG CHOL",
+      "matchedKind": "primary",
+      "score": 0.7833333333333333,
+      "reasons": {
+       "nameScore": 0.7833333333333333,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Un Song Ri",
+    "dobYear": 1991,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:23013",
+      "list": "OFAC",
+      "primaryName": "U'n-so'ng RI",
+      "matchedName": "U'n-so'ng RI",
+      "matchedKind": "primary",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK4"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23013"
+     },
+     {
+      "entryId": "UK:DPR0269",
+      "list": "UK",
+      "primaryName": "RI U'N SO'NG",
+      "matchedName": "RI U'N SO'NG",
+      "matchedKind": "primary",
+      "score": 0.8318181818181817,
+      "reasons": {
+       "nameScore": 0.9818181818181817,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2017-12-22",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:24997",
+      "list": "OFAC",
+      "primaryName": "Song Un RI",
+      "matchedName": "Song Un RI",
+      "matchedKind": "primary",
+      "score": 0.8227272727272726,
+      "reasons": {
+       "nameScore": 0.9727272727272727,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK2"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24997"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Aweys Hassan Dahir",
+    "dobYear": 2001,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "UK:SOM0003",
+      "list": "UK",
+      "primaryName": "HASSAN DAHIR AWEYS",
+      "matchedName": "Aweys Hassan DAHIR",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Somalia"
+      ],
+      "designatedOn": "2010-04-12",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:7006",
+      "list": "OFAC",
+      "primaryName": "Hassan Dahir AWEYS",
+      "matchedName": "Hassan Dahir AWEYS",
+      "matchedKind": "primary",
+      "score": 0.8394736842105261,
+      "reasons": {
+       "nameScore": 0.9894736842105262,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT",
+       "SOMALIA"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7006"
+     },
+     {
+      "entryId": "UK:AQD0194",
+      "list": "UK",
+      "primaryName": "HASSAN DAHIR AWEYS",
+      "matchedName": "HASSAN DAHIR AWEYS",
+      "matchedKind": "primary",
+      "score": 0.8394736842105261,
+      "reasons": {
+       "nameScore": 0.9894736842105262,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Isil (Da'esh) and Al-Qaeda (United Nations)"
+      ],
+      "designatedOn": "2001-11-09",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Hassan Dahir Awes",
+    "dobYear": 1945,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.85,
+    "matches": [
+     {
+      "entryId": "OFAC:7006",
+      "list": "OFAC",
+      "primaryName": "Hassan Dahir AWEYS",
+      "matchedName": "Shaykh Hassan Dahir AWES",
+      "matchedKind": "alias",
+      "score": 0.85,
+      "reasons": {
+       "nameScore": 1.0,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT",
+       "SOMALIA"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=7006"
+     },
+     {
+      "entryId": "UK:AQD0194",
+      "list": "UK",
+      "primaryName": "HASSAN DAHIR AWEYS",
+      "matchedName": "Hassan Dahir Awes",
+      "matchedKind": "alias",
+      "score": 0.85,
+      "reasons": {
+       "nameScore": 1.0,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Isil (Da'esh) and Al-Qaeda (United Nations)"
+      ],
+      "designatedOn": "2001-11-09",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:SOM0003",
+      "list": "UK",
+      "primaryName": "HASSAN DAHIR AWEYS",
+      "matchedName": "Shaykh Hassan Dahir AWES",
+      "matchedKind": "alias",
+      "score": 0.85,
+      "reasons": {
+       "nameScore": 1.0,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Somalia"
+      ],
+      "designatedOn": "2010-04-12",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Abdul Samad",
+    "dobYear": 1992,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.85,
+    "matches": [
+     {
+      "entryId": "OFAC:12403",
+      "list": "OFAC",
+      "primaryName": "Mati UR-REHMAN",
+      "matchedName": "Abdul SAMAD",
+      "matchedKind": "alias",
+      "score": 0.85,
+      "reasons": {
+       "nameScore": 1.0,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12403"
+     },
+     {
+      "entryId": "OFAC:13099",
+      "list": "OFAC",
+      "primaryName": "Abdul Samad ACHEKZAI",
+      "matchedName": "Abdul SAMAD",
+      "matchedKind": "alias",
+      "score": 0.85,
+      "reasons": {
+       "nameScore": 1.0,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13099"
+     },
+     {
+      "entryId": "UK:AQD0224",
+      "list": "UK",
+      "primaryName": "Mati Ur-Rehman ALI MUHAMMAD",
+      "matchedName": "Abdul Samad",
+      "matchedKind": "alias",
+      "score": 0.85,
+      "reasons": {
+       "nameScore": 1.0,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Isil (Da'esh) and Al-Qaeda (United Nations)"
+      ],
+      "designatedOn": "2011-08-22",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Wei Zhang",
+    "dobYear": 1962,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:45391",
+      "list": "OFAC",
+      "primaryName": "Wei ZHANG",
+      "matchedName": "Wei ZHANG",
+      "matchedKind": "primary",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "ILLICIT-DRUGS-EO14059"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45391"
+     },
+     {
+      "entryId": "UK:GHR0099",
+      "list": "UK",
+      "primaryName": "Wei ZHAO",
+      "matchedName": "Wei Zhang",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Global Human Rights"
+      ],
+      "designatedOn": "2023-12-07",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:23647",
+      "list": "OFAC",
+      "primaryName": "Zhao WEI",
+      "matchedName": "Zhang WEI",
+      "matchedKind": "alias",
+      "score": 0.8299999999999998,
+      "reasons": {
+       "nameScore": 0.9799999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "TCO"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23647"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Hyok Chol Kim",
+    "country": "IN",
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:11648",
+      "list": "OFAC",
+      "primaryName": "Tong-Myo'ng KIM",
+      "matchedName": "HYOK CHOL KIM",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11648"
+     },
+     {
+      "entryId": "OFAC:22995",
+      "list": "OFAC",
+      "primaryName": "Hyok Chol KIM",
+      "matchedName": "Hyok Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "DPRK4"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22995"
+     },
+     {
+      "entryId": "UK:DPR0239",
+      "list": "UK",
+      "primaryName": "KIM TONG MY'ONG",
+      "matchedName": "Kim Hyok Chol",
+      "matchedKind": "alias",
+      "score": 0.8357142857142856,
+      "reasons": {
+       "nameScore": 0.9857142857142857,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:12211",
+      "list": "OFAC",
+      "primaryName": "Yong Chol KIM",
+      "matchedName": "Yong Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.7904761904761904,
+      "reasons": {
+       "nameScore": 0.7904761904761904,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12211"
+     },
+     {
+      "entryId": "UK:DPR0241",
+      "list": "UK",
+      "primaryName": "KIM YONG CHOL",
+      "matchedName": "KIM YONG CHOL",
+      "matchedKind": "primary",
+      "score": 0.7833333333333333,
+      "reasons": {
+       "nameScore": 0.7833333333333333,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Viktor Aliaksandravich Lukashenka",
+    "dobYear": 1987,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:9797",
+      "list": "OFAC",
+      "primaryName": "Viktar Aliaksandravich LUKASHENKA",
+      "matchedName": "Viktor Aliaksandravich LUKASHENKA",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "BELARUS"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=9797"
+     },
+     {
+      "entryId": "UK:BEL0047",
+      "list": "UK",
+      "primaryName": "Viktor Aliaksandravich Lukashenko",
+      "matchedName": "Viktor Aliaksandravich Lukashenka",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Republic of Belarus"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:GHR0051",
+      "list": "UK",
+      "primaryName": "Viktor Aliaksandravich LUKASHENKO",
+      "matchedName": "Viktor Aliaksandravich Lukashenka",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Global Human Rights"
+      ],
+      "designatedOn": "2020-09-29",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Kim Hyok Chol",
+    "country": "IE",
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "UK:DPR0239",
+      "list": "UK",
+      "primaryName": "KIM TONG MY'ONG",
+      "matchedName": "Kim Hyok Chol",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:11648",
+      "list": "OFAC",
+      "primaryName": "Tong-Myo'ng KIM",
+      "matchedName": "HYOK CHOL KIM",
+      "matchedKind": "alias",
+      "score": 0.8357142857142856,
+      "reasons": {
+       "nameScore": 0.9857142857142857,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "NPWMD"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11648"
+     },
+     {
+      "entryId": "OFAC:22995",
+      "list": "OFAC",
+      "primaryName": "Hyok Chol KIM",
+      "matchedName": "Hyok Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.8357142857142856,
+      "reasons": {
+       "nameScore": 0.9857142857142857,
+       "dobMatch": null,
+       "countryMatch": false
+      },
+      "type": "person",
+      "programs": [
+       "DPRK4"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22995"
+     },
+     {
+      "entryId": "UK:DPR0241",
+      "list": "UK",
+      "primaryName": "KIM YONG CHOL",
+      "matchedName": "KIM YONG CHOL",
+      "matchedKind": "primary",
+      "score": 0.7904761904761904,
+      "reasons": {
+       "nameScore": 0.7904761904761904,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Democratic People's Republic of Korea"
+      ],
+      "designatedOn": "2016-03-02",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "OFAC:12211",
+      "list": "OFAC",
+      "primaryName": "Yong Chol KIM",
+      "matchedName": "Yong Chol KIM",
+      "matchedKind": "primary",
+      "score": 0.7833333333333333,
+      "reasons": {
+       "nameScore": 0.7833333333333333,
+       "dobMatch": null,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "DPRK"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12211"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Viktor Aliaksandravich Lukashenko",
+    "dobYear": 1991,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:9797",
+      "list": "OFAC",
+      "primaryName": "Viktar Aliaksandravich LUKASHENKA",
+      "matchedName": "Viktor Aliaksandravich LUKASHENKO",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "BELARUS"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=9797"
+     },
+     {
+      "entryId": "UK:BEL0047",
+      "list": "UK",
+      "primaryName": "Viktor Aliaksandravich Lukashenko",
+      "matchedName": "Viktor Aliaksandravich Lukashenko",
+      "matchedKind": "primary",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Republic of Belarus"
+      ],
+      "designatedOn": "2020-12-31",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     },
+     {
+      "entryId": "UK:GHR0051",
+      "list": "UK",
+      "primaryName": "Viktor Aliaksandravich LUKASHENKO",
+      "matchedName": "Viktor Aliaksandravich LUKASHENKO",
+      "matchedKind": "primary",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Global Human Rights"
+      ],
+      "designatedOn": "2020-09-29",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Alireza Derakhshan",
+    "dobYear": 2001,
+    "type": "person"
+   },
+   "result": {
+    "decision": "review",
+    "topScore": 0.8499999999999999,
+    "matches": [
+     {
+      "entryId": "OFAC:54784",
+      "list": "OFAC",
+      "primaryName": "Alireza DERAKHSHAN",
+      "matchedName": "Alireza DERAKHSHAN",
+      "matchedKind": "primary",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "IRAN-EO13902"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=54784"
+     },
+     {
+      "entryId": "OFAC:55484",
+      "list": "OFAC",
+      "primaryName": "Alireza DERAKHSHAN",
+      "matchedName": "Alireza DERAKHSHAN",
+      "matchedKind": "primary",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "SDGT",
+       "IFSR"
+      ],
+      "designatedOn": null,
+      "sourceUrl": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55484"
+     },
+     {
+      "entryId": "UK:GIM0027",
+      "list": "UK",
+      "primaryName": "Ali DERAKHSHAN",
+      "matchedName": "Alireza DERAKHSHAN",
+      "matchedKind": "alias",
+      "score": 0.8499999999999999,
+      "reasons": {
+       "nameScore": 0.9999999999999999,
+       "dobMatch": false,
+       "countryMatch": null
+      },
+      "type": "person",
+      "programs": [
+       "Global Irregular Migration and Trafficking in Persons"
+      ],
+      "designatedOn": "2025-10-22",
+      "sourceUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
+     }
+    ],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Alexander Imogen Pritchard",
+    "type": "person"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.5999999999999999,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Charlotte Harrison",
+    "dobYear": 1964,
+    "country": "FR"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.4378734714837137,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Katarzyna Finlay Harris",
+    "dobYear": 1958,
+    "type": "person"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.39537037037037026,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Ross Dylan Lloyd"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.42755018863900845,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Charlie Whitlock",
+    "dobYear": 2001,
+    "country": "IN"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.5275530433204654,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Lily Howells",
+    "dobYear": 1954,
+    "country": "IN"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.5620173672946043,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Harry W Evans",
+    "dobYear": 1978
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.4135673222600902,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Anika Amelia Pemberton",
+    "dobYear": 1981
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.4475727243679341,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Leo Pugh",
+    "dobYear": 1973,
+    "country": "PK",
+    "type": "person"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.41500000000000004,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Bethan Pugh",
+    "type": "person"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.4665597568159757,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Aarav Imogen Reid",
+    "country": "LT"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.2702089605244499,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  },
+  {
+   "request": {
+    "name": "Finlay Prendergast"
+   },
+   "result": {
+    "decision": "clear",
+    "topScore": 0.4043012174657657,
+    "matches": [],
+    "thresholds": {
+     "review": 0.6987499999999958,
+     "hit": 0.8512499999999925
+    }
+   }
+  }
+ ]
+}
