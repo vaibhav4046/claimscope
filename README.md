@@ -199,7 +199,7 @@ cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && node ../scripts/ch
 cd dotnet && dotnet test && dotnet format --verify-no-changes
 ```
 
-Current state of those checks: 626 Python tests, 1,514 web tests and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README.
+Current state of those checks: 626 Python tests, 1,516 web tests and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README.
 
 ## Deploy
 

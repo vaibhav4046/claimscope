@@ -101,6 +101,9 @@ const DEFECTS: readonly Defect[] = [
   ["negative split feature", (b) => (b.trees[1].splitFeature[0] = -1), /tree 1: node 0 splits on feature -1/],
   ["internal child past the last node", (b) => (b.trees[0].leftChild[0] = 2), /tree 0: node 0 points at internal node 2 of 2/],
   ["leaf child past the last leaf", (b) => (b.trees[0].rightChild[0] = -4), /tree 0: node 0 points at leaf 3 of 3/],
+  // `~` converts to int32 first, so these used to wrap onto a valid or negative leaf and pass.
+  ["leaf child just below int32", (b) => (b.trees[0].rightChild[0] = -2147483649), /tree 0: node 0 points at leaf 2147483648 of 3/],
+  ["leaf child that wraps onto leaf 0", (b) => (b.trees[0].rightChild[0] = -4294967296), /tree 0: node 0 points at leaf 4294967295 of 3/],
   ["child pointing back at the root", (b) => (b.trees[0].leftChild[1] = 0), /internal node 0 is reached twice/],
   ["node that is its own child", (b) => (b.trees[0].leftChild[1] = 1), /internal node 1 is reached twice/],
   ["subtree with two parents", (b) => (b.trees[1].leftChild[0] = 1), /internal node 1 is reached twice/],

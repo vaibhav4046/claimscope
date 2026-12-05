@@ -70,7 +70,8 @@ function checkShape(tree: Tree, featureCount: number, where: string): void {
         nodesReached += 1;
         pending.push(child);
       } else {
-        const leaf = ~child;
+        // Not ~child: `~` converts to int32 first, so a child below -2^31 wraps onto a valid leaf.
+        const leaf = -child - 1;
         if (leaf >= leafCount) fail(where, `node ${node} points at leaf ${leaf} of ${leafCount}`);
         if (seenLeaf[leaf] === 1) fail(where, `leaf ${leaf} is reached twice`);
         seenLeaf[leaf] = 1;
