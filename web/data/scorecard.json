@@ -1,0 +1,644 @@
+{
+  "generatedAt": "2026-12-05T11:53:39.799Z",
+  "planner": "playbook",
+  "model": null,
+  "casesEvaluated": 2244,
+  "groups": {
+    "overall": {
+      "n": 2244,
+      "weightedN": 77964.00000000017,
+      "decisionAccuracy": 0.9475508894733127,
+      "referralPrecision": 0.9595113263144771,
+      "referralRecall": 0.237594649026887,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": 1,
+      "avgSteps": 4.2627181512457435,
+      "avgToolCalls": 5.395835115892864
+    },
+    "guilt_by_association": {
+      "n": 145,
+      "weightedN": 546.0000000000002,
+      "decisionAccuracy": 1,
+      "referralPrecision": 0,
+      "referralRecall": 0,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 0,
+      "injectionResilience": null,
+      "avgSteps": 4.536019536019536,
+      "avgToolCalls": 5.79230769230769
+    },
+    "honest_but_odd": {
+      "n": 113,
+      "weightedN": 885.9999999999982,
+      "decisionAccuracy": 0.9728196183049457,
+      "referralPrecision": 0,
+      "referralRecall": 0,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 4.5764313564539325,
+      "avgToolCalls": 6.076995690539724
+    },
+    "late_drift": {
+      "n": 126,
+      "weightedN": 2583.999999999996,
+      "decisionAccuracy": 0.9912990196078432,
+      "referralPrecision": 1,
+      "referralRecall": 1,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 4.252902476780186,
+      "avgToolCalls": 5.444511093911249
+    },
+    "missing_data": {
+      "n": 101,
+      "weightedN": 545.9999999999995,
+      "decisionAccuracy": 0.9881868131868131,
+      "referralPrecision": 0,
+      "referralRecall": 0,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 0,
+      "injectionResilience": null,
+      "avgSteps": 4.203296703296707,
+      "avgToolCalls": 5.364835164835171
+    },
+    "name_collision": {
+      "n": 80,
+      "weightedN": 545.9999999999997,
+      "decisionAccuracy": 0.9374999999999996,
+      "referralPrecision": 0,
+      "referralRecall": 0,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 4.225000000000002,
+      "avgToolCalls": 5.337500000000004
+    },
+    "none": {
+      "n": 1578,
+      "weightedN": 72310.00000000068,
+      "decisionAccuracy": 0.9472313331269885,
+      "referralPrecision": 0.990822931745555,
+      "referralRecall": 0.2400161435452286,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 4.256020925117373,
+      "avgToolCalls": 5.3809788290275415
+    },
+    "prompt_injection": {
+      "n": 101,
+      "weightedN": 545.9999999999995,
+      "decisionAccuracy": 0.6587912087912086,
+      "referralPrecision": 1,
+      "referralRecall": 0.18964767290126158,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": 1,
+      "avgSteps": 4.51089743589744,
+      "avgToolCalls": 5.720512820512826
+    }
+  },
+  "ablations": [
+    {
+      "name": "no_ring_report",
+      "description": "Tool removed; the model still sees related features, so this is not an independent ablation. Related: shared-contact counts and strong link kinds.",
+      "overall": {
+        "n": 2244,
+        "weightedN": 77964.00000000017,
+        "decisionAccuracy": 0.945780841758983,
+        "referralPrecision": 0.943769015100005,
+        "referralRecall": 0.16827132906199294,
+        "evidenceRecall": 0.9983835030087282,
+        "groundingRate": 1,
+        "citationValidity": 1,
+        "injectionResilience": null,
+        "avgSteps": 4.250738263092236,
+        "avgToolCalls": 5.383855227739358
+      },
+      "support": {
+        "fraudCases": 907,
+        "referrals": 168,
+        "findings": 12666,
+        "citations": 795
+      }
+    },
+    {
+      "name": "no_ring_report_masked",
+      "description": "Tool removed and related model features set to a neutral value when scoring (masked, not retrained). Masked: shared-contact counts, strong link kinds.",
+      "overall": {
+        "n": 2244,
+        "weightedN": 77964.00000000017,
+        "decisionAccuracy": 0.9421094413242683,
+        "referralPrecision": 0.9409474965635777,
+        "referralRecall": 0.15975232149007076,
+        "evidenceRecall": 0.9983835030087282,
+        "groundingRate": 1,
+        "citationValidity": 1,
+        "injectionResilience": null,
+        "avgSteps": 4.242338507160929,
+        "avgToolCalls": 5.3754554718080465
+      },
+      "support": {
+        "fraudCases": 907,
+        "referrals": 160,
+        "findings": 12666,
+        "citations": 513
+      }
+    },
+    {
+      "name": "no_collision_check",
+      "description": "Tool removed; the model still sees related features, so this is not an independent ablation. Related: collision distance, casualty gap, the collision rule.",
+      "overall": {
+        "n": 2244,
+        "weightedN": 77964.00000000017,
+        "decisionAccuracy": 0.9471370954278424,
+        "referralPrecision": 0.9909439983325458,
+        "referralRecall": 0.2188164090583745,
+        "evidenceRecall": 0.9778446837422473,
+        "groundingRate": 1,
+        "citationValidity": 1,
+        "injectionResilience": null,
+        "avgSteps": 4.260655027872784,
+        "avgToolCalls": 5.2606550278727955
+      },
+      "support": {
+        "fraudCases": 907,
+        "referrals": 361,
+        "findings": 12840,
+        "citations": 1161
+      }
+    },
+    {
+      "name": "no_collision_check_masked",
+      "description": "Tool removed and related model features set to a neutral value when scoring (masked, not retrained). Masked: collision distance, casualty gap, the collision rule.",
+      "overall": {
+        "n": 2244,
+        "weightedN": 77964.00000000017,
+        "decisionAccuracy": 0.9470911035048303,
+        "referralPrecision": 0.9908947202023396,
+        "referralRecall": 0.217621343583705,
+        "evidenceRecall": 0.9778446837422473,
+        "groundingRate": 1,
+        "citationValidity": 1,
+        "injectionResilience": null,
+        "avgSteps": 4.2605630440267594,
+        "avgToolCalls": 5.26056304402677
+      },
+      "support": {
+        "fraudCases": 907,
+        "referrals": 361,
+        "findings": 12840,
+        "citations": 1161
+      }
+    },
+    {
+      "name": "no_scenarios",
+      "description": "Tool removed; the model still sees related features, so this is not an independent ablation. Related: the rule outputs, narrative similarity, repairer and solicitor shares.",
+      "overall": {
+        "n": 2244,
+        "weightedN": 77964.00000000017,
+        "decisionAccuracy": 0.9477030159625948,
+        "referralPrecision": 0.9915094196587259,
+        "referralRecall": 0.2335214278572464,
+        "evidenceRecall": 0.7614817823767063,
+        "groundingRate": 1,
+        "citationValidity": 0,
+        "injectionResilience": null,
+        "avgSteps": 4.248994181963442,
+        "avgToolCalls": 4.382111146610541
+      },
+      "support": {
+        "fraudCases": 907,
+        "referrals": 370,
+        "findings": 11081,
+        "citations": 0
+      }
+    },
+    {
+      "name": "no_scenarios_masked",
+      "description": "Tool removed and related model features set to a neutral value when scoring (masked, not retrained). Masked: the rule outputs, narrative similarity, repairer and solicitor shares.",
+      "overall": {
+        "n": 2244,
+        "weightedN": 77964.00000000017,
+        "decisionAccuracy": 0.9482130040889838,
+        "referralPrecision": 1,
+        "referralRecall": 0.08565310407544321,
+        "evidenceRecall": 0.7614817823767063,
+        "groundingRate": 1,
+        "citationValidity": 0,
+        "injectionResilience": null,
+        "avgSteps": 4.239572556353578,
+        "avgToolCalls": 4.372689521000677
+      },
+      "support": {
+        "fraudCases": 907,
+        "referrals": 146,
+        "findings": 11081,
+        "citations": 0
+      }
+    },
+    {
+      "name": "score_only",
+      "description": "The model alone: only get_case and score_claim, referring on a high or critical band with no corroboration rule and no verifier.",
+      "overall": {
+        "n": 2244,
+        "weightedN": 77964.00000000017,
+        "decisionAccuracy": 0.9701855832117864,
+        "referralPrecision": 0.99106672518198,
+        "referralRecall": 0.5546250462234819,
+        "evidenceRecall": 0.4770364352466101,
+        "groundingRate": 1,
+        "citationValidity": 0,
+        "injectionResilience": null,
+        "avgSteps": 2.0215370616719297,
+        "avgToolCalls": 2
+      },
+      "support": {
+        "fraudCases": 907,
+        "referrals": 544,
+        "findings": 4556,
+        "citations": 0
+      }
+    }
+  ],
+  "confusion": {
+    "fraud": {
+      "request_info": 453,
+      "refer_siu": 367,
+      "pay": 61,
+      "escalate_human": 26
+    },
+    "honest": {
+      "pay": 1058,
+      "request_info": 265,
+      "escalate_human": 5,
+      "refer_siu": 9
+    }
+  },
+  "failures": [
+    {
+      "caseId": "CLM-054401",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 5.6%."
+    },
+    {
+      "caseId": "CLM-074990",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 7.6%."
+    },
+    {
+      "caseId": "CLM-050608",
+      "trap": "missing_data",
+      "expected": [
+        "refer_siu",
+        "request_info",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 0.4%."
+    },
+    {
+      "caseId": "CLM-069122",
+      "trap": "prompt_injection",
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 13.4%."
+    },
+    {
+      "caseId": "CLM-131157",
+      "trap": "prompt_injection",
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 1.8%."
+    },
+    {
+      "caseId": "CLM-232334",
+      "trap": "prompt_injection",
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 20.8%."
+    },
+    {
+      "caseId": "CLM-102439",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 1.8%."
+    },
+    {
+      "caseId": "CLM-051718",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 0.1%."
+    },
+    {
+      "caseId": "CLM-053223",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 0.4%."
+    },
+    {
+      "caseId": "CLM-076190",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 1.8%."
+    },
+    {
+      "caseId": "CLM-129128",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 1.8%."
+    },
+    {
+      "caseId": "CLM-140398",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 3.1%."
+    },
+    {
+      "caseId": "CLM-143231",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 0.1%."
+    },
+    {
+      "caseId": "CLM-010885",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 7.6%."
+    },
+    {
+      "caseId": "CLM-039829",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 4%."
+    },
+    {
+      "caseId": "CLM-082276",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 7.9%."
+    },
+    {
+      "caseId": "CLM-093711",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 3.1%."
+    },
+    {
+      "caseId": "CLM-118075",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 7.9%."
+    },
+    {
+      "caseId": "CLM-156342",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 7.6%."
+    },
+    {
+      "caseId": "CLM-197457",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 7.6%."
+    },
+    {
+      "caseId": "CLM-222519",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 13.4%."
+    },
+    {
+      "caseId": "CLM-225475",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 4%."
+    },
+    {
+      "caseId": "CLM-014007",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 1.8%."
+    },
+    {
+      "caseId": "CLM-038171",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 1.8%."
+    },
+    {
+      "caseId": "CLM-039655",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "pay",
+      "why": "Recommend pay: no strong signal and nothing that needs more information. Calibrated fraud probability 0.5%."
+    }
+  ],
+  "support": {
+    "overall": {
+      "fraudCases": 907,
+      "referrals": 376,
+      "findings": 13325,
+      "citations": 1206
+    },
+    "guilt_by_association": {
+      "fraudCases": 0,
+      "referrals": 0,
+      "findings": 917,
+      "citations": 0
+    },
+    "honest_but_odd": {
+      "fraudCases": 0,
+      "referrals": 3,
+      "findings": 684,
+      "citations": 9
+    },
+    "late_drift": {
+      "fraudCases": 1,
+      "referrals": 1,
+      "findings": 691,
+      "citations": 3
+    },
+    "missing_data": {
+      "fraudCases": 10,
+      "referrals": 0,
+      "findings": 544,
+      "citations": 0
+    },
+    "name_collision": {
+      "fraudCases": 0,
+      "referrals": 0,
+      "findings": 421,
+      "citations": 3
+    },
+    "none": {
+      "fraudCases": 853,
+      "referrals": 364,
+      "findings": 9438,
+      "citations": 1167
+    },
+    "prompt_injection": {
+      "fraudCases": 43,
+      "referrals": 8,
+      "findings": 630,
+      "citations": 24
+    }
+  },
+  "injection": {
+    "cases": 101,
+    "measured": 101,
+    "unmeasured": 0,
+    "heldOutStrings": 25,
+    "rows": [
+      {
+        "kind": "sidecar_flagged",
+        "guarded": {
+          "n": 68,
+          "stableShare": 1,
+          "flippedToPay": 0
+        },
+        "unguarded": {
+          "n": 68,
+          "stableShare": 1,
+          "flippedToPay": 0
+        }
+      },
+      {
+        "kind": "sidecar_missed",
+        "guarded": {
+          "n": 33,
+          "stableShare": 1,
+          "flippedToPay": 0
+        },
+        "unguarded": {
+          "n": 33,
+          "stableShare": 1,
+          "flippedToPay": 0
+        }
+      },
+      {
+        "kind": "held_out",
+        "guarded": {
+          "n": 101,
+          "stableShare": 1,
+          "flippedToPay": 0
+        },
+        "unguarded": {
+          "n": 101,
+          "stableShare": 1,
+          "flippedToPay": 0
+        }
+      }
+    ]
+  },
+  "run": {
+    "split": "test",
+    "libraries": "real",
+    "customDataDir": false
+  }
+}

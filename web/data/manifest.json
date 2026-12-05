@@ -1,0 +1,313 @@
+{
+  "generatedAt": "2026-12-05T11:51:38Z",
+  "sources": [
+    {
+      "id": "law-ukpga-1988-52",
+      "name": "Road Traffic Act 1988 (CLML): Part VI compulsory insurance (ss.143 to 162)",
+      "url": "https://www.legislation.gov.uk/ukpga/1988/52/data.xml",
+      "retrievedAt": "2026-12-05T04:41:30Z",
+      "sha256": "0381a6e4a5ac9c415fff7aa0eb5fa20fd2c70fe48be5aeb2c97e03fe082b7689",
+      "bytes": 4568604,
+      "rows": 36,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-ukpga-2002-29",
+      "name": "Proceeds of Crime Act 2002 (CLML): Part 7, money laundering (ss.327 to 340)",
+      "url": "https://www.legislation.gov.uk/ukpga/2002/29/data.xml",
+      "retrievedAt": "2026-12-05T04:41:24Z",
+      "sha256": "555cb6bf50739112dfa087784137be60ffc1b9d9b3344f135f8e9a64ecd5686f",
+      "bytes": 11896182,
+      "rows": 62,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-ukpga-2006-35",
+      "name": "Fraud Act 2006 (CLML): whole Act body (fraud offences)",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/35/data.xml",
+      "retrievedAt": "2026-12-05T04:41:21Z",
+      "sha256": "b3a267d809d0b3e1a6a872b29c4192bdd47515ca70d8335d3c46f6714a0c4107",
+      "bytes": 151971,
+      "rows": 15,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-ukpga-2012-6",
+      "name": "Consumer Insurance (Disclosure and Representations) Act 2012 (CLML): whole Act body (consumer disclosure and misrepresentation)",
+      "url": "https://www.legislation.gov.uk/ukpga/2012/6/data.xml",
+      "retrievedAt": "2026-12-05T04:41:22Z",
+      "sha256": "2e3872eeea064b29ba6b0123399d1362c656a68997f8bade5b504ba439d36feb",
+      "bytes": 92457,
+      "rows": 12,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-ukpga-2015-4",
+      "name": "Insurance Act 2015 (CLML): whole Act body (fair presentation, fraudulent claims)",
+      "url": "https://www.legislation.gov.uk/ukpga/2015/4/data.xml",
+      "retrievedAt": "2026-12-05T04:41:22Z",
+      "sha256": "a703bb7ea336fd00e3a3e38ef94d8bf48ce166efd2f33e86cb8169358e814b52",
+      "bytes": 139027,
+      "rows": 26,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-ukpga-2018-13",
+      "name": "Sanctions and Anti-Money Laundering Act 2018 (CLML): sanctions regulations ss.1 to 17A, extra-territorial s.21, guidance and compliance protection ss.43 to 44, meaning of funds ss.60 to 61",
+      "url": "https://www.legislation.gov.uk/ukpga/2018/13/data.xml",
+      "retrievedAt": "2026-12-05T04:41:29Z",
+      "sha256": "8e08a3cbf50d06f17a01061fe3a6ef129226133207dfc26e9481a962070d41d4",
+      "bytes": 1043522,
+      "rows": 36,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-ukpga-2018-29",
+      "name": "Civil Liability Act 2018 (CLML): Part 1, whiplash tariff (ss.1 to 9)",
+      "url": "https://www.legislation.gov.uk/ukpga/2018/29/data.xml",
+      "retrievedAt": "2026-12-05T04:41:23Z",
+      "sha256": "0aeb91d8ef14d28bb220911aed5fb32916454cb87fe84baf6d44a7b1f454a4cb",
+      "bytes": 115866,
+      "rows": 13,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-ukpga-2023-56",
+      "name": "Economic Crime and Corporate Transparency Act 2023 (CLML): Part 5 failure to prevent fraud (ss.199 to 206); s.196 is repealed, see Crime and Policing Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/56/data.xml",
+      "retrievedAt": "2026-12-05T04:41:28Z",
+      "sha256": "30d6a71ae7baf99e6d9ae717602dc7801c5383dae6006a906961baae6a0b63ee",
+      "bytes": 2436208,
+      "rows": 12,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-ukpga-2026-20",
+      "name": "Crime and Policing Act 2026 (CLML): s.250 only: senior-manager attribution of offences, which replaced ECCTA s.196",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/20/data.xml",
+      "retrievedAt": "2026-12-05T04:44:28Z",
+      "sha256": "6aa8f74d0d8195d6ccf716368d347c433a91a5f80787d8c700de106f275aa921",
+      "bytes": 4326650,
+      "rows": 2,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-uksi-2017-692",
+      "name": "Money Laundering Regulations 2017 (CLML): main body, schedules excluded",
+      "url": "https://www.legislation.gov.uk/uksi/2017/692/data.xml",
+      "retrievedAt": "2026-12-05T04:41:27Z",
+      "sha256": "716991852f42793e42ec41828f07e4578896acfcdab941e8d286644c980071b7",
+      "bytes": 2411032,
+      "rows": 244,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "law-uksi-2021-642",
+      "name": "Whiplash Injury Regulations 2021 (as made) (CLML): whole instrument, original 2021 tariff amounts (reg.2), uplift (reg.3), medical evidence (reg.4); later uplifts are not included",
+      "url": "https://www.legislation.gov.uk/uksi/2021/642/made/data.xml",
+      "retrievedAt": "2026-12-05T11:39:40Z",
+      "sha256": "d9792615d2c44d209c5cfbae924cc03c53e85759638f64fe64cea41856d1622c",
+      "bytes": 29503,
+      "rows": 5,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives."
+    },
+    {
+      "id": "ofac_add_csv",
+      "name": "OFAC SDN addresses",
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADD.CSV",
+      "retrievedAt": "2026-12-05T08:47:54Z",
+      "sha256": "57ea3ad5e87e8c2111dad4738244b420925ad6d41aee33675fd05b031357d5e5",
+      "bytes": 1701937,
+      "rows": null,
+      "licence": "US government work, public domain",
+      "attribution": "U.S. Department of the Treasury, Office of Foreign Assets Control (OFAC), Specially Designated Nationals and Blocked Persons List."
+    },
+    {
+      "id": "ofac_alt_csv",
+      "name": "OFAC SDN aliases",
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV",
+      "retrievedAt": "2026-12-05T08:47:49Z",
+      "sha256": "006a629ea4195a80e11a883745129fba643a85f9994a37da1ca09092cbeb9cee",
+      "bytes": 1066862,
+      "rows": null,
+      "licence": "US government work, public domain",
+      "attribution": "U.S. Department of the Treasury, Office of Foreign Assets Control (OFAC), Specially Designated Nationals and Blocked Persons List."
+    },
+    {
+      "id": "ofac_sdn_csv",
+      "name": "OFAC SDN list",
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "retrievedAt": "2026-12-05T08:47:44Z",
+      "sha256": "f97466c0c602c0924a403d139887fd76aa636c352ad9863f45e5823e47ad8a08",
+      "bytes": 5855533,
+      "rows": 19630,
+      "licence": "US government work, public domain",
+      "attribution": "U.S. Department of the Treasury, Office of Foreign Assets Control (OFAC), Specially Designated Nationals and Blocked Persons List."
+    },
+    {
+      "id": "stats19_casualty_2021",
+      "name": "STATS19 casualty 2021",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2021.csv",
+      "retrievedAt": "2026-12-05T09:04:24Z",
+      "sha256": "272c04fae888c1b09447e55db211c9af43a003a42cd27b184405bcdde13e4df0",
+      "bytes": 10674693,
+      "rows": 128209,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_casualty_2022",
+      "name": "STATS19 casualty 2022",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2022.csv",
+      "retrievedAt": "2026-12-05T09:04:25Z",
+      "sha256": "8f89af8529bbbc7fe92ea65b7e5a2773e0b7f4d4d5ae903338dbd69499900730",
+      "bytes": 11242293,
+      "rows": 135480,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_casualty_2023",
+      "name": "STATS19 casualty 2023",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv",
+      "retrievedAt": "2026-12-05T09:04:25Z",
+      "sha256": "83e509384d877535bcd566772d029a1408568114fe51a5ed66c89b677b94a46e",
+      "bytes": 11012867,
+      "rows": 132977,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_casualty_2024",
+      "name": "STATS19 casualty 2024",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2024.csv",
+      "retrievedAt": "2026-12-05T09:04:26Z",
+      "sha256": "838aad605a6ac638973f09248ef3a730dbd1de30ac8fc79dfd536e7d4a47b0f8",
+      "bytes": 10439101,
+      "rows": 128272,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_collision_2021",
+      "name": "STATS19 collision 2021",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2021.csv",
+      "retrievedAt": "2026-12-05T09:04:24Z",
+      "sha256": "e729a3276859120261c616cbc0ac4ac7be034a608895928c41c765b3e3749ba9",
+      "bytes": 19208797,
+      "rows": 101087,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_collision_2022",
+      "name": "STATS19 collision 2022",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2022.csv",
+      "retrievedAt": "2026-12-05T09:04:24Z",
+      "sha256": "b0a704f7826f53774472254cf0dd5c0d2ec3fef006622a10a2a15f31571d4e7a",
+      "bytes": 20116923,
+      "rows": 106004,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_collision_2023",
+      "name": "STATS19 collision 2023",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv",
+      "retrievedAt": "2026-12-05T09:04:25Z",
+      "sha256": "0c01d4194b4e4c5e1b242a43c633bc30e22cf16e8becca698e63a37f71410cfa",
+      "bytes": 19790001,
+      "rows": 104258,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_collision_2024",
+      "name": "STATS19 collision 2024",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2024.csv",
+      "retrievedAt": "2026-12-05T09:04:26Z",
+      "sha256": "32a78f4662e309160f37b1ea2b82017e85e07b62a022d680da7140e88706a17c",
+      "bytes": 19208488,
+      "rows": 100927,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_data_guide",
+      "name": "STATS19 road safety data guide 2024",
+      "url": "https://assets.publishing.service.gov.uk/media/691c6440e39a085bda43eed6/dft-road-casualty-statistics-road-safety-open-dataset-data-guide-2024.xlsx",
+      "retrievedAt": "2026-12-05T09:04:26Z",
+      "sha256": "2cdc5ca0ea56207343ff64d7bf2819c1839f215838b042e1830db75663ab3a1e",
+      "bytes": 72373,
+      "rows": null,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_vehicle_2021",
+      "name": "STATS19 vehicle 2021",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2021.csv",
+      "retrievedAt": "2026-12-05T09:04:24Z",
+      "sha256": "80d3c8eea4547d9014ef3ce7698ae0942907aafefd8576f614c05fc9777f6d13",
+      "bytes": 20519491,
+      "rows": 186443,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_vehicle_2022",
+      "name": "STATS19 vehicle 2022",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2022.csv",
+      "retrievedAt": "2026-12-05T09:04:25Z",
+      "sha256": "2f6a33fd31e8f399857b837b68b4426a6ad1dd3a0160c027cebb9de8ea37da0e",
+      "bytes": 21324503,
+      "rows": 193545,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_vehicle_2023",
+      "name": "STATS19 vehicle 2023",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2023.csv",
+      "retrievedAt": "2026-12-05T09:04:25Z",
+      "sha256": "9beafb1831cc611bcc0337eddaeb8b1cbdf03440df3be12d187ef34174c9ff3e",
+      "bytes": 20914478,
+      "rows": 189815,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "stats19_vehicle_2024",
+      "name": "STATS19 vehicle 2024",
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2024.csv",
+      "retrievedAt": "2026-12-05T09:04:26Z",
+      "sha256": "1a60f65f07a44454bc03c63b35d6741f41c9dfbb05a26753406aef8bff4ae6cd",
+      "bytes": 20296911,
+      "rows": 183514,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "Department for Transport, Road Safety Data"
+    },
+    {
+      "id": "uk_sanctions_list_xml",
+      "name": "UK Sanctions List (XML)",
+      "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+      "retrievedAt": "2026-12-05T08:47:37Z",
+      "sha256": "af8acf7d5babcc80b02c86bc699d09817b45e6c78ef025c22ec005ab8c4321a4",
+      "bytes": 22294404,
+      "rows": 6475,
+      "licence": "Open Government Licence v3.0",
+      "attribution": "UK Sanctions List, Foreign, Commonwealth and Development Office (FCDO). Contains public sector information licensed under the Open Government Licence v3.0."
+    }
+  ]
+}

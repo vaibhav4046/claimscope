@@ -5,7 +5,7 @@ export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./", import.meta.url)) } },
   test: {
     environment: "node",
-    include: ["tests/**/*.test.ts", "lib/**/*.test.ts"],
+    include: ["tests/**/*.test.ts", "lib/**/*.test.ts", "components/**/*.test.ts", "app/**/*.test.ts"],
     testTimeout: 60_000,
   },
 });
