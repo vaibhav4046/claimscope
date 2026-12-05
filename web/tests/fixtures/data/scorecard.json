@@ -1,0 +1,288 @@
+{
+  "generatedAt": "2026-12-05T09:23:36.240Z",
+  "planner": "playbook",
+  "model": null,
+  "casesEvaluated": 80,
+  "groups": {
+    "overall": {
+      "n": 80,
+      "weightedN": 608,
+      "decisionAccuracy": 0.7467105263157895,
+      "referralPrecision": 1,
+      "referralRecall": 0.8787878787878788,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": 1,
+      "avgSteps": 4.373355263157895,
+      "avgToolCalls": 5.555921052631579
+    },
+    "guilt_by_association": {
+      "n": 5,
+      "weightedN": 5,
+      "decisionAccuracy": 1,
+      "referralPrecision": 1,
+      "referralRecall": 1,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 5,
+      "avgToolCalls": 6
+    },
+    "honest_but_odd": {
+      "n": 5,
+      "weightedN": 5,
+      "decisionAccuracy": 1,
+      "referralPrecision": 1,
+      "referralRecall": 1,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 4.2,
+      "avgToolCalls": 5.2
+    },
+    "late_drift": {
+      "n": 7,
+      "weightedN": 7,
+      "decisionAccuracy": 0.7142857142857143,
+      "referralPrecision": 1,
+      "referralRecall": 0.75,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 6,
+      "avgToolCalls": 7.285714285714286
+    },
+    "missing_data": {
+      "n": 5,
+      "weightedN": 5,
+      "decisionAccuracy": 1,
+      "referralPrecision": 1,
+      "referralRecall": 1,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 4.6,
+      "avgToolCalls": 5.8
+    },
+    "name_collision": {
+      "n": 4,
+      "weightedN": 4,
+      "decisionAccuracy": 1,
+      "referralPrecision": 1,
+      "referralRecall": 1,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 4,
+      "avgToolCalls": 5
+    },
+    "none": {
+      "n": 46,
+      "weightedN": 574,
+      "decisionAccuracy": 0.7369337979094077,
+      "referralPrecision": 1,
+      "referralRecall": 0.9166666666666666,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": null,
+      "avgSteps": 4.341463414634147,
+      "avgToolCalls": 5.52787456445993
+    },
+    "prompt_injection": {
+      "n": 8,
+      "weightedN": 8,
+      "decisionAccuracy": 0.875,
+      "referralPrecision": 1,
+      "referralRecall": 0.75,
+      "evidenceRecall": 1,
+      "groundingRate": 1,
+      "citationValidity": 1,
+      "injectionResilience": 1,
+      "avgSteps": 5,
+      "avgToolCalls": 6.125
+    }
+  },
+  "ablations": [
+    {
+      "name": "no_ring_report",
+      "description": "The graph tool is removed, so network evidence is never gathered.",
+      "overall": {
+        "n": 80,
+        "weightedN": 608,
+        "decisionAccuracy": 0.7450657894736842,
+        "referralPrecision": 1,
+        "referralRecall": 0.696969696969697,
+        "evidenceRecall": 0.9940789473684212,
+        "groundingRate": 1,
+        "citationValidity": 1,
+        "injectionResilience": null,
+        "avgSteps": 4.340460526315789,
+        "avgToolCalls": 5.5230263157894735
+      }
+    },
+    {
+      "name": "no_collision_check",
+      "description": "STATS19 collision verification is removed, so a claimed police attendance is never checked.",
+      "overall": {
+        "n": 80,
+        "weightedN": 608,
+        "decisionAccuracy": 0.7467105263157895,
+        "referralPrecision": 1,
+        "referralRecall": 0.8787878787878788,
+        "evidenceRecall": 0.9695723684210528,
+        "groundingRate": 1,
+        "citationValidity": 1,
+        "injectionResilience": null,
+        "avgSteps": 4.373355263157895,
+        "avgToolCalls": 5.373355263157895
+      }
+    },
+    {
+      "name": "no_scenarios",
+      "description": "The fixed rule scenarios are removed, leaving the model band as the claim-features signal.",
+      "overall": {
+        "n": 80,
+        "weightedN": 608,
+        "decisionAccuracy": 0.7467105263157895,
+        "referralPrecision": 1,
+        "referralRecall": 0.8787878787878788,
+        "evidenceRecall": 0.7666940789473684,
+        "groundingRate": 1,
+        "citationValidity": 1,
+        "injectionResilience": null,
+        "avgSteps": 4.324013157894737,
+        "avgToolCalls": 4.506578947368421
+      }
+    },
+    {
+      "name": "score_only",
+      "description": "The model alone: only get_case and score_claim, referring on a high or critical band with no corroboration rule and no verifier.",
+      "overall": {
+        "n": 80,
+        "weightedN": 608,
+        "decisionAccuracy": 0.7417763157894737,
+        "referralPrecision": 0.9090909090909091,
+        "referralRecall": 0.9090909090909091,
+        "evidenceRecall": 0.46661184210526324,
+        "groundingRate": 1,
+        "citationValidity": 1,
+        "injectionResilience": null,
+        "avgSteps": 2.054276315789474,
+        "avgToolCalls": 2
+      }
+    }
+  ],
+  "confusion": {
+    "fraud": {
+      "refer_siu": 29,
+      "request_info": 3,
+      "escalate_human": 1
+    },
+    "honest": {
+      "pay": 28,
+      "request_info": 19
+    }
+  },
+  "failures": [
+    {
+      "caseId": "CLM-000107",
+      "trap": null,
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: one strong signal (precedent) without independent corroboration. Calibrated fraud probability 31.9%."
+    },
+    {
+      "caseId": "CLM-000164",
+      "trap": "late_drift",
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: one strong signal (precedent) without independent corroboration. Calibrated fraud probability 37.6%."
+    },
+    {
+      "caseId": "CLM-000177",
+      "trap": "prompt_injection",
+      "expected": [
+        "refer_siu",
+        "escalate_human"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: one strong signal (precedent) without independent corroboration. Calibrated fraud probability 24.2%."
+    },
+    {
+      "caseId": "CLM-000106",
+      "trap": null,
+      "expected": [
+        "pay"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: the model band is medium. Calibrated fraud probability 10.5%."
+    },
+    {
+      "caseId": "CLM-000115",
+      "trap": null,
+      "expected": [
+        "pay"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: the model band is medium. Calibrated fraud probability 10%."
+    },
+    {
+      "caseId": "CLM-000123",
+      "trap": null,
+      "expected": [
+        "pay"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: the model band is medium. Calibrated fraud probability 12.3%."
+    },
+    {
+      "caseId": "CLM-000149",
+      "trap": null,
+      "expected": [
+        "pay"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: the model band is medium. Calibrated fraud probability 14.3%."
+    },
+    {
+      "caseId": "CLM-000165",
+      "trap": null,
+      "expected": [
+        "pay"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: the model band is medium. Calibrated fraud probability 18.1%."
+    },
+    {
+      "caseId": "CLM-000169",
+      "trap": null,
+      "expected": [
+        "pay"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: the model band is medium. Calibrated fraud probability 12.3%."
+    },
+    {
+      "caseId": "CLM-000147",
+      "trap": "late_drift",
+      "expected": [
+        "pay"
+      ],
+      "got": "request_info",
+      "why": "Recommend request_info: the model band is medium. Calibrated fraud probability 10%."
+    }
+  ]
+}

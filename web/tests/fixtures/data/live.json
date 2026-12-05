@@ -1,0 +1,42 @@
+{
+  "builtAt": "2026-01-01T00:00:00.000Z",
+  "sanctions": {
+    "ukAsOf": "2026-01-01",
+    "ofacAsOf": "2026-01-01",
+    "ukEntries": 4,
+    "ofacEntries": 3,
+    "ukDesignatedLast90Days": 3,
+    "recentUk": [
+      {
+        "id": "UK:FIXTURE-002",
+        "name": "Maria Garcia",
+        "type": "person",
+        "designatedOn": "2025-12-02",
+        "regime": "Fixture regime A"
+      },
+      {
+        "id": "UK:FIXTURE-001",
+        "name": "John Smith",
+        "type": "person",
+        "designatedOn": "2025-11-20",
+        "regime": "Fixture regime A"
+      },
+      {
+        "id": "UK:FIXTURE-006",
+        "name": "Ivan Petrovic Dromgoole",
+        "type": "person",
+        "designatedOn": "2025-10-30",
+        "regime": "Fixture regime A"
+      }
+    ],
+    "byRegimeLast90Days": [
+      {
+        "regime": "Fixture regime A",
+        "count": 3
+      }
+    ]
+  },
+  "collisions": {
+    "latestYearInData": 2024
+  }
+}

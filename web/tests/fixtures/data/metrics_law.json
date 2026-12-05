@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "chunks": 6,
+  "acts": [
+    {
+      "actId": "ukpga-2006-35",
+      "title": "Fraud Act 2006",
+      "chunks": 2
+    },
+    {
+      "actId": "ukpga-2015-4",
+      "title": "Insurance Act 2015",
+      "chunks": 1
+    },
+    {
+      "actId": "ukpga-2018-29",
+      "title": "Civil Liability Act 2018",
+      "chunks": 1
+    },
+    {
+      "actId": "ukpga-1988-52",
+      "title": "Road Traffic Act 1988",
+      "chunks": 1
+    },
+    {
+      "actId": "ukpga-2002-29",
+      "title": "Proceeds of Crime Act 2002",
+      "chunks": 1
+    }
+  ],
+  "eval": {
+    "questions": 6,
+    "recallAt1": 1,
+    "recallAt3": 1,
+    "recallAt5": 1,
+    "mrr": 1,
+    "byKind": [
+      {
+        "kind": "offence",
+        "n": 2,
+        "recallAt5": 1
+      },
+      {
+        "kind": "insurance_remedy",
+        "n": 1,
+        "recallAt5": 1
+      },
+      {
+        "kind": "tariff",
+        "n": 1,
+        "recallAt5": 1
+      },
+      {
+        "kind": "compulsory_insurance",
+        "n": 1,
+        "recallAt5": 1
+      },
+      {
+        "kind": "money_laundering",
+        "n": 1,
+        "recallAt5": 1
+      }
+    ]
+  },
+  "abstainScore": 0.5
+}

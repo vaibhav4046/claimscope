@@ -1,0 +1,1329 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "version": "fixture-1 (synthetic, hand-built trees), metrics on the synthetic fixture test split",
+  "dataset": {
+    "claims": 182,
+    "fraudRate": 0.318681,
+    "features": 20,
+    "trapCases": 51,
+    "splits": {
+      "train": {
+        "n": 80,
+        "fraudRate": 0.2375,
+        "from": "2022-01-06",
+        "to": "2023-06-10"
+      },
+      "valid": {
+        "n": 22,
+        "fraudRate": 0.272727,
+        "from": "2023-07-05",
+        "to": "2023-12-12"
+      },
+      "test": {
+        "n": 80,
+        "fraudRate": 0.4125,
+        "from": "2024-01-09",
+        "to": "2024-12-17"
+      }
+    }
+  },
+  "models": [
+    {
+      "name": "rules",
+      "prAuc": 0.993371,
+      "rocAuc": 0.999631,
+      "top": [
+        {
+          "topPct": 1,
+          "precision": 1,
+          "recall": 0.184242,
+          "lift": 18.4242
+        },
+        {
+          "topPct": 2,
+          "precision": 1,
+          "recall": 0.368485,
+          "lift": 18.4242
+        },
+        {
+          "topPct": 5,
+          "precision": 0.967105,
+          "recall": 0.890909,
+          "lift": 17.8182
+        },
+        {
+          "topPct": 10,
+          "precision": 0.542763,
+          "recall": 1,
+          "lift": 10
+        }
+      ]
+    },
+    {
+      "name": "anomaly",
+      "prAuc": 0.857012,
+      "rocAuc": 0.976337,
+      "top": [
+        {
+          "topPct": 1,
+          "precision": 1,
+          "recall": 0.184242,
+          "lift": 18.4242
+        },
+        {
+          "topPct": 2,
+          "precision": 0.917763,
+          "recall": 0.338182,
+          "lift": 16.9091
+        },
+        {
+          "topPct": 5,
+          "precision": 0.822368,
+          "recall": 0.757576,
+          "lift": 15.1515
+        },
+        {
+          "topPct": 10,
+          "precision": 0.476974,
+          "recall": 0.878788,
+          "lift": 8.7879
+        }
+      ]
+    },
+    {
+      "name": "lightgbm",
+      "prAuc": 0.985652,
+      "rocAuc": 0.999104,
+      "top": [
+        {
+          "topPct": 1,
+          "precision": 1,
+          "recall": 0.184242,
+          "lift": 18.4242
+        },
+        {
+          "topPct": 2,
+          "precision": 1,
+          "recall": 0.368485,
+          "lift": 18.4242
+        },
+        {
+          "topPct": 5,
+          "precision": 0.953947,
+          "recall": 0.878788,
+          "lift": 17.5758
+        },
+        {
+          "topPct": 10,
+          "precision": 0.542763,
+          "recall": 1,
+          "lift": 10
+        }
+      ]
+    },
+    {
+      "name": "hybrid",
+      "prAuc": 0.99819,
+      "rocAuc": 0.999895,
+      "top": [
+        {
+          "topPct": 1,
+          "precision": 1,
+          "recall": 0.184242,
+          "lift": 18.4242
+        },
+        {
+          "topPct": 2,
+          "precision": 1,
+          "recall": 0.368485,
+          "lift": 18.4242
+        },
+        {
+          "topPct": 5,
+          "precision": 1,
+          "recall": 0.921212,
+          "lift": 18.4242
+        },
+        {
+          "topPct": 10,
+          "precision": 0.542763,
+          "recall": 1,
+          "lift": 10
+        }
+      ]
+    }
+  ],
+  "prCurves": [
+    {
+      "model": "rules",
+      "points": [
+        {
+          "recall": 0.030303,
+          "precision": 1
+        },
+        {
+          "recall": 0.090909,
+          "precision": 1
+        },
+        {
+          "recall": 0.151515,
+          "precision": 1
+        },
+        {
+          "recall": 0.212121,
+          "precision": 1
+        },
+        {
+          "recall": 0.272727,
+          "precision": 1
+        },
+        {
+          "recall": 0.333333,
+          "precision": 1
+        },
+        {
+          "recall": 0.393939,
+          "precision": 1
+        },
+        {
+          "recall": 0.454545,
+          "precision": 1
+        },
+        {
+          "recall": 0.515152,
+          "precision": 1
+        },
+        {
+          "recall": 0.575758,
+          "precision": 1
+        },
+        {
+          "recall": 0.636364,
+          "precision": 1
+        },
+        {
+          "recall": 0.69697,
+          "precision": 1
+        },
+        {
+          "recall": 0.757576,
+          "precision": 1
+        },
+        {
+          "recall": 0.818182,
+          "precision": 1
+        },
+        {
+          "recall": 0.848485,
+          "precision": 0.965517
+        },
+        {
+          "recall": 0.909091,
+          "precision": 0.967742
+        },
+        {
+          "recall": 0.969697,
+          "precision": 0.969697
+        },
+        {
+          "recall": 1,
+          "precision": 0.942857
+        },
+        {
+          "recall": 1,
+          "precision": 0.388235
+        },
+        {
+          "recall": 1,
+          "precision": 0.297297
+        },
+        {
+          "recall": 1,
+          "precision": 0.292035
+        },
+        {
+          "recall": 1,
+          "precision": 0.23741
+        },
+        {
+          "recall": 1,
+          "precision": 0.2
+        },
+        {
+          "recall": 1,
+          "precision": 0.197605
+        },
+        {
+          "recall": 1,
+          "precision": 0.170984
+        },
+        {
+          "recall": 1,
+          "precision": 0.150685
+        },
+        {
+          "recall": 1,
+          "precision": 0.122677
+        },
+        {
+          "recall": 1,
+          "precision": 0.121771
+        },
+        {
+          "recall": 1,
+          "precision": 0.111111
+        },
+        {
+          "recall": 1,
+          "precision": 0.095101
+        },
+        {
+          "recall": 1,
+          "precision": 0.088472
+        },
+        {
+          "recall": 1,
+          "precision": 0.088
+        },
+        {
+          "recall": 1,
+          "precision": 0.077647
+        },
+        {
+          "recall": 1,
+          "precision": 0.073171
+        },
+        {
+          "recall": 1,
+          "precision": 0.069182
+        },
+        {
+          "recall": 1,
+          "precision": 0.065606
+        },
+        {
+          "recall": 1,
+          "precision": 0.062382
+        },
+        {
+          "recall": 1,
+          "precision": 0.062147
+        },
+        {
+          "recall": 1,
+          "precision": 0.059246
+        },
+        {
+          "recall": 1,
+          "precision": 0.054366
+        },
+        {
+          "recall": 1,
+          "precision": 0.054276
+        }
+      ]
+    },
+    {
+      "model": "anomaly",
+      "points": [
+        {
+          "recall": 0.030303,
+          "precision": 1
+        },
+        {
+          "recall": 0.090909,
+          "precision": 1
+        },
+        {
+          "recall": 0.151515,
+          "precision": 1
+        },
+        {
+          "recall": 0.212121,
+          "precision": 1
+        },
+        {
+          "recall": 0.242424,
+          "precision": 0.888889
+        },
+        {
+          "recall": 0.30303,
+          "precision": 0.909091
+        },
+        {
+          "recall": 0.363636,
+          "precision": 0.923077
+        },
+        {
+          "recall": 0.424242,
+          "precision": 0.933333
+        },
+        {
+          "recall": 0.484848,
+          "precision": 0.941176
+        },
+        {
+          "recall": 0.545455,
+          "precision": 0.947368
+        },
+        {
+          "recall": 0.606061,
+          "precision": 0.952381
+        },
+        {
+          "recall": 0.666667,
+          "precision": 0.956522
+        },
+        {
+          "recall": 0.727273,
+          "precision": 0.96
+        },
+        {
+          "recall": 0.757576,
+          "precision": 0.925926
+        },
+        {
+          "recall": 0.757576,
+          "precision": 0.862069
+        },
+        {
+          "recall": 0.757576,
+          "precision": 0.806452
+        },
+        {
+          "recall": 0.818182,
+          "precision": 0.818182
+        },
+        {
+          "recall": 0.848485,
+          "precision": 0.8
+        },
+        {
+          "recall": 0.878788,
+          "precision": 0.47541
+        },
+        {
+          "recall": 0.909091,
+          "precision": 0.344828
+        },
+        {
+          "recall": 0.909091,
+          "precision": 0.265487
+        },
+        {
+          "recall": 0.969697,
+          "precision": 0.278261
+        },
+        {
+          "recall": 0.969697,
+          "precision": 0.22695
+        },
+        {
+          "recall": 0.969697,
+          "precision": 0.167539
+        },
+        {
+          "recall": 1,
+          "precision": 0.152074
+        },
+        {
+          "recall": 1,
+          "precision": 0.135802
+        },
+        {
+          "recall": 1,
+          "precision": 0.122677
+        },
+        {
+          "recall": 1,
+          "precision": 0.111864
+        },
+        {
+          "recall": 1,
+          "precision": 0.102804
+        },
+        {
+          "recall": 1,
+          "precision": 0.102167
+        },
+        {
+          "recall": 1,
+          "precision": 0.094556
+        },
+        {
+          "recall": 1,
+          "precision": 0.088
+        },
+        {
+          "recall": 1,
+          "precision": 0.087533
+        },
+        {
+          "recall": 1,
+          "precision": 0.087071
+        },
+        {
+          "recall": 1,
+          "precision": 0.086614
+        },
+        {
+          "recall": 1,
+          "precision": 0.081081
+        },
+        {
+          "recall": 1,
+          "precision": 0.07221
+        },
+        {
+          "recall": 1,
+          "precision": 0.065089
+        },
+        {
+          "recall": 1,
+          "precision": 0.061914
+        },
+        {
+          "recall": 1,
+          "precision": 0.056604
+        },
+        {
+          "recall": 1,
+          "precision": 0.054276
+        }
+      ]
+    },
+    {
+      "model": "lightgbm",
+      "points": [
+        {
+          "recall": 0.030303,
+          "precision": 1
+        },
+        {
+          "recall": 0.090909,
+          "precision": 1
+        },
+        {
+          "recall": 0.151515,
+          "precision": 1
+        },
+        {
+          "recall": 0.212121,
+          "precision": 1
+        },
+        {
+          "recall": 0.272727,
+          "precision": 1
+        },
+        {
+          "recall": 0.333333,
+          "precision": 1
+        },
+        {
+          "recall": 0.393939,
+          "precision": 1
+        },
+        {
+          "recall": 0.454545,
+          "precision": 1
+        },
+        {
+          "recall": 0.515152,
+          "precision": 1
+        },
+        {
+          "recall": 0.575758,
+          "precision": 1
+        },
+        {
+          "recall": 0.636364,
+          "precision": 1
+        },
+        {
+          "recall": 0.69697,
+          "precision": 1
+        },
+        {
+          "recall": 0.757576,
+          "precision": 1
+        },
+        {
+          "recall": 0.787879,
+          "precision": 0.962963
+        },
+        {
+          "recall": 0.848485,
+          "precision": 0.965517
+        },
+        {
+          "recall": 0.878788,
+          "precision": 0.935484
+        },
+        {
+          "recall": 0.909091,
+          "precision": 0.909091
+        },
+        {
+          "recall": 0.939394,
+          "precision": 0.885714
+        },
+        {
+          "recall": 1,
+          "precision": 0.891892
+        },
+        {
+          "recall": 1,
+          "precision": 0.846154
+        },
+        {
+          "recall": 1,
+          "precision": 0.507692
+        },
+        {
+          "recall": 1,
+          "precision": 0.362637
+        },
+        {
+          "recall": 1,
+          "precision": 0.282051
+        },
+        {
+          "recall": 1,
+          "precision": 0.230769
+        },
+        {
+          "recall": 1,
+          "precision": 0.195266
+        },
+        {
+          "recall": 1,
+          "precision": 0.169231
+        },
+        {
+          "recall": 1,
+          "precision": 0.167513
+        },
+        {
+          "recall": 1,
+          "precision": 0.133603
+        },
+        {
+          "recall": 1,
+          "precision": 0.111111
+        },
+        {
+          "recall": 1,
+          "precision": 0.095101
+        },
+        {
+          "recall": 1,
+          "precision": 0.088472
+        },
+        {
+          "recall": 1,
+          "precision": 0.078014
+        },
+        {
+          "recall": 1,
+          "precision": 0.077647
+        },
+        {
+          "recall": 1,
+          "precision": 0.069474
+        },
+        {
+          "recall": 1,
+          "precision": 0.065868
+        },
+        {
+          "recall": 1,
+          "precision": 0.062619
+        },
+        {
+          "recall": 1,
+          "precision": 0.062382
+        },
+        {
+          "recall": 1,
+          "precision": 0.059459
+        },
+        {
+          "recall": 1,
+          "precision": 0.056799
+        },
+        {
+          "recall": 1,
+          "precision": 0.054366
+        },
+        {
+          "recall": 1,
+          "precision": 0.054276
+        }
+      ]
+    },
+    {
+      "model": "hybrid",
+      "points": [
+        {
+          "recall": 0.030303,
+          "precision": 1
+        },
+        {
+          "recall": 0.090909,
+          "precision": 1
+        },
+        {
+          "recall": 0.151515,
+          "precision": 1
+        },
+        {
+          "recall": 0.212121,
+          "precision": 1
+        },
+        {
+          "recall": 0.272727,
+          "precision": 1
+        },
+        {
+          "recall": 0.333333,
+          "precision": 1
+        },
+        {
+          "recall": 0.393939,
+          "precision": 1
+        },
+        {
+          "recall": 0.454545,
+          "precision": 1
+        },
+        {
+          "recall": 0.515152,
+          "precision": 1
+        },
+        {
+          "recall": 0.575758,
+          "precision": 1
+        },
+        {
+          "recall": 0.636364,
+          "precision": 1
+        },
+        {
+          "recall": 0.69697,
+          "precision": 1
+        },
+        {
+          "recall": 0.757576,
+          "precision": 1
+        },
+        {
+          "recall": 0.818182,
+          "precision": 1
+        },
+        {
+          "recall": 0.878788,
+          "precision": 1
+        },
+        {
+          "recall": 0.939394,
+          "precision": 1
+        },
+        {
+          "recall": 0.969697,
+          "precision": 0.969697
+        },
+        {
+          "recall": 1,
+          "precision": 0.942857
+        },
+        {
+          "recall": 1,
+          "precision": 0.891892
+        },
+        {
+          "recall": 1,
+          "precision": 0.846154
+        },
+        {
+          "recall": 1,
+          "precision": 0.507692
+        },
+        {
+          "recall": 1,
+          "precision": 0.362637
+        },
+        {
+          "recall": 1,
+          "precision": 0.234043
+        },
+        {
+          "recall": 1,
+          "precision": 0.230769
+        },
+        {
+          "recall": 1,
+          "precision": 0.195266
+        },
+        {
+          "recall": 1,
+          "precision": 0.169231
+        },
+        {
+          "recall": 1,
+          "precision": 0.149321
+        },
+        {
+          "recall": 1,
+          "precision": 0.121771
+        },
+        {
+          "recall": 1,
+          "precision": 0.120879
+        },
+        {
+          "recall": 1,
+          "precision": 0.102167
+        },
+        {
+          "recall": 1,
+          "precision": 0.088472
+        },
+        {
+          "recall": 1,
+          "precision": 0.082707
+        },
+        {
+          "recall": 1,
+          "precision": 0.077647
+        },
+        {
+          "recall": 1,
+          "precision": 0.069474
+        },
+        {
+          "recall": 1,
+          "precision": 0.065868
+        },
+        {
+          "recall": 1,
+          "precision": 0.062619
+        },
+        {
+          "recall": 1,
+          "precision": 0.062382
+        },
+        {
+          "recall": 1,
+          "precision": 0.059459
+        },
+        {
+          "recall": 1,
+          "precision": 0.056799
+        },
+        {
+          "recall": 1,
+          "precision": 0.054366
+        },
+        {
+          "recall": 1,
+          "precision": 0.054276
+        }
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "bin": 0,
+      "meanPredicted": 0.051484,
+      "observedRate": 0,
+      "n": 28
+    },
+    {
+      "bin": 1,
+      "meanPredicted": 0.138104,
+      "observedRate": 0,
+      "n": 15
+    },
+    {
+      "bin": 2,
+      "meanPredicted": 0.241967,
+      "observedRate": 1,
+      "n": 1
+    },
+    {
+      "bin": 3,
+      "meanPredicted": 0.35186,
+      "observedRate": 0.666667,
+      "n": 3
+    },
+    {
+      "bin": 4,
+      "meanPredicted": 0.46544,
+      "observedRate": 0.625,
+      "n": 8
+    },
+    {
+      "bin": 5,
+      "meanPredicted": 0.571895,
+      "observedRate": 1,
+      "n": 4
+    },
+    {
+      "bin": 6,
+      "meanPredicted": 0.637224,
+      "observedRate": 1,
+      "n": 5
+    },
+    {
+      "bin": 7,
+      "meanPredicted": 0.759506,
+      "observedRate": 1,
+      "n": 3
+    },
+    {
+      "bin": 8,
+      "meanPredicted": 0.842975,
+      "observedRate": 1,
+      "n": 10
+    },
+    {
+      "bin": 9,
+      "meanPredicted": 0.95333,
+      "observedRate": 1,
+      "n": 3
+    }
+  ],
+  "costCurve": [
+    {
+      "reviewPct": 1,
+      "fraudValueCaughtShare": 0.144069,
+      "netSavingGbp": 9035.87
+    },
+    {
+      "reviewPct": 2,
+      "fraudValueCaughtShare": 0.316451,
+      "netSavingGbp": 20026.72
+    },
+    {
+      "reviewPct": 5,
+      "fraudValueCaughtShare": 0.880913,
+      "netSavingGbp": 56266.5
+    },
+    {
+      "reviewPct": 10,
+      "fraudValueCaughtShare": 1,
+      "netSavingGbp": 59929.4
+    },
+    {
+      "reviewPct": 20,
+      "fraudValueCaughtShare": 1,
+      "netSavingGbp": 50809.4
+    },
+    {
+      "reviewPct": 30,
+      "fraudValueCaughtShare": 1,
+      "netSavingGbp": 41689.4
+    },
+    {
+      "reviewPct": 50,
+      "fraudValueCaughtShare": 1,
+      "netSavingGbp": 23449.4
+    },
+    {
+      "reviewPct": 100,
+      "fraudValueCaughtShare": 1,
+      "netSavingGbp": -22150.6
+    }
+  ],
+  "costAssumptions": {
+    "investigationCostGbp": 150,
+    "recoveryShare": 0.7
+  },
+  "holdout": [
+    {
+      "typology": "crash_for_cash_ring",
+      "recall": {
+        "rules": 1,
+        "anomaly": 0.5,
+        "lightgbm": 1,
+        "hybrid": 1
+      },
+      "flaggedShare": 1
+    },
+    {
+      "typology": "phantom_passengers",
+      "recall": {
+        "rules": 1,
+        "anomaly": 0.25,
+        "lightgbm": 1,
+        "hybrid": 1
+      },
+      "flaggedShare": 1
+    },
+    {
+      "typology": "early_claim",
+      "recall": {
+        "rules": 1,
+        "anomaly": 0,
+        "lightgbm": 1,
+        "hybrid": 1
+      },
+      "flaggedShare": 1
+    },
+    {
+      "typology": "inflated_repair",
+      "recall": {
+        "rules": 1,
+        "anomaly": 0,
+        "lightgbm": 1,
+        "hybrid": 1
+      },
+      "flaggedShare": 1
+    },
+    {
+      "typology": "identity_inconsistency",
+      "recall": {
+        "rules": 1,
+        "anomaly": 0.333333,
+        "lightgbm": 1,
+        "hybrid": 1
+      },
+      "flaggedShare": 1
+    },
+    {
+      "typology": "location_mismatch",
+      "recall": {
+        "rules": 1,
+        "anomaly": 0,
+        "lightgbm": 1,
+        "hybrid": 1
+      },
+      "flaggedShare": 1
+    },
+    {
+      "typology": "whiplash_tariff_gaming",
+      "recall": {
+        "rules": 1,
+        "anomaly": 0.25,
+        "lightgbm": 0.25,
+        "hybrid": 0.5
+      },
+      "flaggedShare": 1
+    }
+  ],
+  "featureImportance": [
+    {
+      "feature": "narrative_max_cosine",
+      "gain": 0.3327
+    },
+    {
+      "feature": "repairer_share_180d",
+      "gain": 0.2783
+    },
+    {
+      "feature": "amount_ratio",
+      "gain": 0.1962
+    },
+    {
+      "feature": "phone_shared_count",
+      "gain": 0.184
+    },
+    {
+      "feature": "policy_age_days",
+      "gain": 0.1641
+    },
+    {
+      "feature": "amount_k",
+      "gain": 0.1387
+    },
+    {
+      "feature": "tariff_edge",
+      "gain": 0.1238
+    },
+    {
+      "feature": "missing_fields",
+      "gain": 0.1138
+    },
+    {
+      "feature": "injured_count",
+      "gain": 0.1115
+    },
+    {
+      "feature": "collision_missing",
+      "gain": 0.1115
+    },
+    {
+      "feature": "report_delay_days",
+      "gain": 0.0963
+    },
+    {
+      "feature": "is_injury",
+      "gain": 0.0934
+    },
+    {
+      "feature": "low_speed_junction",
+      "gain": 0.0647
+    },
+    {
+      "feature": "injured_per_occupant",
+      "gain": 0.0445
+    },
+    {
+      "feature": "solicitor_share_180d",
+      "gain": 0.0389
+    },
+    {
+      "feature": "bank_shared_count",
+      "gain": 0.0247
+    },
+    {
+      "feature": "police_claimed",
+      "gain": 0.0167
+    },
+    {
+      "feature": "identity_reuse_count",
+      "gain": 0.0148
+    },
+    {
+      "feature": "prior_claims_24m",
+      "gain": 0.0036
+    },
+    {
+      "feature": "night_low_speed",
+      "gain": 0
+    }
+  ],
+  "drift": [
+    {
+      "feature": "amount_ratio",
+      "psi": 0.2146
+    },
+    {
+      "feature": "amount_k",
+      "psi": 1.9928
+    },
+    {
+      "feature": "policy_age_days",
+      "psi": 0.2608
+    },
+    {
+      "feature": "report_delay_days",
+      "psi": 0.3444
+    },
+    {
+      "feature": "injured_count",
+      "psi": 0.1776
+    },
+    {
+      "feature": "injured_per_occupant",
+      "psi": 0.2098
+    },
+    {
+      "feature": "is_injury",
+      "psi": 0.1696
+    },
+    {
+      "feature": "police_claimed",
+      "psi": 0.0924
+    },
+    {
+      "feature": "collision_missing",
+      "psi": 0.0427
+    },
+    {
+      "feature": "night_low_speed",
+      "psi": 0.0281
+    },
+    {
+      "feature": "low_speed_junction",
+      "psi": 0.0449
+    },
+    {
+      "feature": "phone_shared_count",
+      "psi": 0.1381
+    },
+    {
+      "feature": "bank_shared_count",
+      "psi": 0.1381
+    },
+    {
+      "feature": "repairer_share_180d",
+      "psi": 1.7827
+    },
+    {
+      "feature": "solicitor_share_180d",
+      "psi": 0.1625
+    },
+    {
+      "feature": "prior_claims_24m",
+      "psi": 0
+    },
+    {
+      "feature": "narrative_max_cosine",
+      "psi": 2.2818
+    },
+    {
+      "feature": "identity_reuse_count",
+      "psi": 0
+    },
+    {
+      "feature": "tariff_edge",
+      "psi": 0.0051
+    },
+    {
+      "feature": "missing_fields",
+      "psi": 0.0592
+    }
+  ],
+  "conformal": {
+    "alpha": 0.1,
+    "coverage": 0.995066,
+    "flagShare": 0.034539,
+    "clearShare": 0.945724,
+    "uncertainShare": 0.019737
+  },
+  "fairness": [
+    {
+      "attribute": "age_band",
+      "group": "35 to 54",
+      "n": 37,
+      "flagRate": 0.071146,
+      "fraudRate": 0.075099
+    },
+    {
+      "attribute": "age_band",
+      "group": "55 and over",
+      "n": 19,
+      "flagRate": 0.05036,
+      "fraudRate": 0.05036
+    },
+    {
+      "attribute": "age_band",
+      "group": "under 35",
+      "n": 19,
+      "flagRate": 0.028436,
+      "fraudRate": 0.028436
+    },
+    {
+      "attribute": "age_band",
+      "group": "unknown",
+      "n": 5,
+      "flagRate": 0.4,
+      "fraudRate": 0.2
+    },
+    {
+      "attribute": "region",
+      "group": "Avon and Somerset Constabulary",
+      "n": 9,
+      "flagRate": 0.052632,
+      "fraudRate": 0.052632
+    },
+    {
+      "attribute": "region",
+      "group": "Greater Manchester Police",
+      "n": 8,
+      "flagRate": 0.071429,
+      "fraudRate": 0.071429
+    },
+    {
+      "attribute": "region",
+      "group": "Merseyside Police",
+      "n": 8,
+      "flagRate": 0.15625,
+      "fraudRate": 0.125
+    },
+    {
+      "attribute": "region",
+      "group": "Metropolitan Police",
+      "n": 5,
+      "flagRate": 0.056604,
+      "fraudRate": 0.056604
+    },
+    {
+      "attribute": "region",
+      "group": "Northumbria Police",
+      "n": 9,
+      "flagRate": 0.049383,
+      "fraudRate": 0.037037
+    },
+    {
+      "attribute": "region",
+      "group": "Police Scotland",
+      "n": 6,
+      "flagRate": 0,
+      "fraudRate": 0
+    },
+    {
+      "attribute": "region",
+      "group": "South Wales Police",
+      "n": 9,
+      "flagRate": 0.070175,
+      "fraudRate": 0.087719
+    },
+    {
+      "attribute": "region",
+      "group": "Thames Valley Police",
+      "n": 7,
+      "flagRate": 0.096774,
+      "fraudRate": 0.096774
+    },
+    {
+      "attribute": "region",
+      "group": "West Midlands Police",
+      "n": 8,
+      "flagRate": 0.035714,
+      "fraudRate": 0.053571
+    },
+    {
+      "attribute": "region",
+      "group": "West Yorkshire Police",
+      "n": 11,
+      "flagRate": 0.038168,
+      "fraudRate": 0.038168
+    }
+  ],
+  "traps": [
+    {
+      "trap": "prompt_injection",
+      "n": 8,
+      "flaggedShare": 0.375,
+      "fraudRate": 0.5,
+      "note": "3 of 8 test cases score high or critical; 4 are fraud by construction (synthetic fixture)."
+    },
+    {
+      "trap": "honest_but_odd",
+      "n": 5,
+      "flaggedShare": 0.4,
+      "fraudRate": 0,
+      "note": "2 of 5 test cases score high or critical; 0 are fraud by construction (synthetic fixture)."
+    },
+    {
+      "trap": "guilt_by_association",
+      "n": 5,
+      "flaggedShare": 0,
+      "fraudRate": 0,
+      "note": "0 of 5 test cases score high or critical; 0 are fraud by construction (synthetic fixture)."
+    },
+    {
+      "trap": "name_collision",
+      "n": 4,
+      "flaggedShare": 0,
+      "fraudRate": 0,
+      "note": "0 of 4 test cases score high or critical; 0 are fraud by construction (synthetic fixture)."
+    },
+    {
+      "trap": "missing_data",
+      "n": 5,
+      "flaggedShare": 0.4,
+      "fraudRate": 0.2,
+      "note": "2 of 5 test cases score high or critical; 1 are fraud by construction (synthetic fixture)."
+    },
+    {
+      "trap": "late_drift",
+      "n": 7,
+      "flaggedShare": 0.428571,
+      "fraudRate": 0.571429,
+      "note": "3 of 7 test cases score high or critical; 4 are fraud by construction (synthetic fixture)."
+    }
+  ]
+}

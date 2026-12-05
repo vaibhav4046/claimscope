@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "sources": [
+    {
+      "id": "fixture-cases",
+      "name": "Synthetic claims (fixture)",
+      "url": "https://example.invalid/claimscope-fixtures/cases.json",
+      "retrievedAt": "2026-01-01T00:00:00.000Z",
+      "sha256": "c11f270de44a4425c807e36d222bf06cbc0a2ae04a911af601b16ef22a1472d3",
+      "bytes": 1084649,
+      "rows": 182,
+      "licence": "Synthetic test fixture, not real data",
+      "attribution": "synthetic test fixture"
+    },
+    {
+      "id": "fixture-sanctions",
+      "name": "Synthetic sanctions entries (fixture)",
+      "url": "https://example.invalid/claimscope-fixtures/sanctions_index.json",
+      "retrievedAt": "2026-01-01T00:00:00.000Z",
+      "sha256": "54ad30074b4e47b823e642dca9df65f1c5329a96f4cccb693cfaf637ac0dc385",
+      "bytes": 3008,
+      "rows": 7,
+      "licence": "Synthetic test fixture, not real data",
+      "attribution": "synthetic test fixture"
+    },
+    {
+      "id": "fixture-law",
+      "name": "Abridged law excerpts (fixture)",
+      "url": "https://example.invalid/claimscope-fixtures/law_chunks.json",
+      "retrievedAt": "2026-01-01T00:00:00.000Z",
+      "sha256": "c266987b950d206807e96019ac0facfa4fe7a50fd2941d1376b778f094baf56d",
+      "bytes": 4051,
+      "rows": 6,
+      "licence": "Synthetic test fixture, not real data",
+      "attribution": "synthetic test fixture"
+    }
+  ]
+}

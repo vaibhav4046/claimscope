@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "entries": 7,
+  "names": 9,
+  "thresholds": {
+    "review": 0.5,
+    "hit": 0.85
+  },
+  "benchmark": {
+    "positives": 35,
+    "negatives": 24,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "byPerturbation": [
+      {
+        "type": "exact",
+        "n": 7,
+        "recall": 1
+      },
+      {
+        "type": "case",
+        "n": 7,
+        "recall": 1
+      },
+      {
+        "type": "reorder",
+        "n": 7,
+        "recall": 1
+      },
+      {
+        "type": "typo",
+        "n": 7,
+        "recall": 1
+      },
+      {
+        "type": "initial",
+        "n": 7,
+        "recall": 1
+      }
+    ],
+    "baselineRapidfuzz": {
+      "precision": 1,
+      "recall": 0.5143,
+      "f1": 0.6792
+    },
+    "hardNegatives": {
+      "n": 8,
+      "falsePositiveRate": 0
+    }
+  },
+  "latencyMs": {
+    "p50": 0,
+    "p95": 0
+  }
+}

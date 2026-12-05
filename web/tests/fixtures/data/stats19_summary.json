@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "totals": {
+    "collisions": 3745,
+    "vehicles": 6741,
+    "casualties": 4869
+  },
+  "bySeverityYear": [
+    {
+      "year": 2020,
+      "fatal": 18,
+      "serious": 140,
+      "slight": 520
+    },
+    {
+      "year": 2021,
+      "fatal": 20,
+      "serious": 150,
+      "slight": 560
+    },
+    {
+      "year": 2022,
+      "fatal": 19,
+      "serious": 155,
+      "slight": 590
+    },
+    {
+      "year": 2023,
+      "fatal": 21,
+      "serious": 160,
+      "slight": 610
+    },
+    {
+      "year": 2024,
+      "fatal": 20,
+      "serious": 158,
+      "slight": 604
+    }
+  ],
+  "hourByDow": [
+    [
+      5,
+      5,
+      6,
+      7,
+      9,
+      15,
+      24,
+      33,
+      37,
+      34,
+      28,
+      22,
+      21,
+      23,
+      28,
+      37,
+      46,
+      49,
+      43,
+      31,
+      19,
+      11,
+      7,
+      6
+    ],
+    [
+      5,
+      6,
+      6,
+      7,
+      10,
+      16,
+      25,
+      35,
+      39,
+      36,
+      29,
+      23,
+      21,
+      24,
+      30,
+      39,
+      48,
+      51,
+      45,
+      32,
+      20,
+      11,
+      7,
+      6
+    ],
+    [
+      5,
+      6,
+      6,
+      7,
+      10,
+      16,
+      25,
+      35,
+      39,
+      36,
+      29,
+      23,
+      21,
+      24,
+      30,
+      39,
+      48,
+      51,
+      45,
+      32,
+      20,
+      11,
+      7,
+      6
+    ],
+    [
+      6,
+      6,
+      6,
+      7,
+      10,
+      17,
+      27,
+      36,
+      40,
+      38,
+      30,
+      24,
+      22,
+      25,
+      31,
+      40,
+      50,
+      53,
+      47,
+      34,
+      21,
+      12,
+      8,
+      6
+    ],
+    [
+      6,
+      6,
+      7,
+      8,
+      11,
+      18,
+      29,
+      39,
+      44,
+      41,
+      33,
+      26,
+      24,
+      27,
+      34,
+      44,
+      54,
+      57,
+      50,
+      36,
+      22,
+      13,
+      8,
+      7
+    ],
+    [
+      4,
+      4,
+      5,
+      5,
+      8,
+      13,
+      20,
+      27,
+      30,
+      28,
+      23,
+      18,
+      17,
+      19,
+      23,
+      30,
+      37,
+      40,
+      35,
+      25,
+      15,
+      9,
+      6,
+      5
+    ],
+    [
+      4,
+      4,
+      4,
+      4,
+      6,
+      11,
+      17,
+      23,
+      25,
+      23,
+      19,
+      15,
+      14,
+      15,
+      19,
+      25,
+      31,
+      33,
+      29,
+      21,
+      13,
+      7,
+      5,
+      4
+    ]
+  ],
+  "severityBySpeedLimit": [
+    {
+      "speedLimit": 20,
+      "collisions": 300,
+      "killedOrSeriousShare": 0.12
+    },
+    {
+      "speedLimit": 30,
+      "collisions": 1872,
+      "killedOrSeriousShare": 0.17
+    },
+    {
+      "speedLimit": 40,
+      "collisions": 449,
+      "killedOrSeriousShare": 0.22
+    },
+    {
+      "speedLimit": 50,
+      "collisions": 300,
+      "killedOrSeriousShare": 0.26
+    },
+    {
+      "speedLimit": 60,
+      "collisions": 524,
+      "killedOrSeriousShare": 0.31
+    },
+    {
+      "speedLimit": 70,
+      "collisions": 300,
+      "killedOrSeriousShare": 0.29
+    }
+  ],
+  "casualtiesPerCar": [
+    {
+      "casualties": 1,
+      "vehicles": 8420,
+      "share": 0.842
+    },
+    {
+      "casualties": 2,
+      "vehicles": 1200,
+      "share": 0.12
+    },
+    {
+      "casualties": 3,
+      "vehicles": 270,
+      "share": 0.027
+    },
+    {
+      "casualties": 4,
+      "vehicles": 70,
+      "share": 0.007
+    },
+    {
+      "casualties": 5,
+      "vehicles": 30,
+      "share": 0.003
+    },
+    {
+      "casualties": 6,
+      "vehicles": 10,
+      "share": 0.001
+    }
+  ],
+  "hexes": [
+    {
+      "lon": -3,
+      "lat": 51.5,
+      "count": 10
+    },
+    {
+      "lon": -2.5,
+      "lat": 51.5,
+      "count": 47
+    },
+    {
+      "lon": -2,
+      "lat": 51.5,
+      "count": 84
+    },
+    {
+      "lon": -1.5,
+      "lat": 51.5,
+      "count": 31
+    },
+    {
+      "lon": -1,
+      "lat": 51.5,
+      "count": 68
+    },
+    {
+      "lon": -0.5,
+      "lat": 51.5,
+      "count": 15
+    },
+    {
+      "lon": -3,
+      "lat": 52.1,
+      "count": 52
+    },
+    {
+      "lon": -2.5,
+      "lat": 52.1,
+      "count": 89
+    },
+    {
+      "lon": -2,
+      "lat": 52.1,
+      "count": 36
+    },
+    {
+      "lon": -1.5,
+      "lat": 52.1,
+      "count": 73
+    },
+    {
+      "lon": -1,
+      "lat": 52.1,
+      "count": 20
+    },
+    {
+      "lon": -0.5,
+      "lat": 52.1,
+      "count": 57
+    },
+    {
+      "lon": -3,
+      "lat": 52.7,
+      "count": 94
+    },
+    {
+      "lon": -2.5,
+      "lat": 52.7,
+      "count": 41
+    },
+    {
+      "lon": -2,
+      "lat": 52.7,
+      "count": 78
+    },
+    {
+      "lon": -1.5,
+      "lat": 52.7,
+      "count": 25
+    },
+    {
+      "lon": -1,
+      "lat": 52.7,
+      "count": 62
+    },
+    {
+      "lon": -0.5,
+      "lat": 52.7,
+      "count": 99
+    },
+    {
+      "lon": -3,
+      "lat": 53.3,
+      "count": 46
+    },
+    {
+      "lon": -2.5,
+      "lat": 53.3,
+      "count": 83
+    },
+    {
+      "lon": -2,
+      "lat": 53.3,
+      "count": 30
+    },
+    {
+      "lon": -1.5,
+      "lat": 53.3,
+      "count": 67
+    },
+    {
+      "lon": -1,
+      "lat": 53.3,
+      "count": 14
+    },
+    {
+      "lon": -0.5,
+      "lat": 53.3,
+      "count": 51
+    },
+    {
+      "lon": -3,
+      "lat": 53.9,
+      "count": 88
+    },
+    {
+      "lon": -2.5,
+      "lat": 53.9,
+      "count": 35
+    },
+    {
+      "lon": -2,
+      "lat": 53.9,
+      "count": 72
+    },
+    {
+      "lon": -1.5,
+      "lat": 53.9,
+      "count": 19
+    },
+    {
+      "lon": -1,
+      "lat": 53.9,
+      "count": 56
+    },
+    {
+      "lon": -0.5,
+      "lat": 53.9,
+      "count": 93
+    }
+  ],
+  "topForces": [
+    {
+      "force": "Metropolitan Police",
+      "collisions": 1124
+    },
+    {
+      "force": "West Midlands Police",
+      "collisions": 824
+    },
+    {
+      "force": "Greater Manchester Police",
+      "collisions": 674
+    },
+    {
+      "force": "West Yorkshire Police",
+      "collisions": 449
+    },
+    {
+      "force": "Merseyside Police",
+      "collisions": 374
+    },
+    {
+      "force": "Avon and Somerset Constabulary",
+      "collisions": 300
+    }
+  ]
+}
