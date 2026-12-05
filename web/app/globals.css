@@ -1,26 +1,512 @@
 @import "tailwindcss";
 
+/*
+ * ClaimScope "survey sheet" tokens. Every colour is defined once with light-dark(), so a
+ * theme flip changes variables only and no component needs a dark: variant.
+ * Contrast of each text pair was computed (OKLCH to sRGB, WCAG 2.2) and logged in .work/design-notes.txt.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  --paper: light-dark(oklch(97.6% 0.007 225), oklch(18.5% 0.025 255));
+  --paper-2: light-dark(oklch(94.8% 0.01 228), oklch(22% 0.028 255));
+  --raised: light-dark(oklch(99.2% 0.003 225), oklch(24.5% 0.03 255));
+  --ink: light-dark(oklch(22% 0.04 258), oklch(94% 0.012 235));
+  --ink-2: light-dark(oklch(38% 0.035 255), oklch(81% 0.02 240));
+  --ink-3: light-dark(oklch(47% 0.03 250), oklch(70% 0.025 245));
+  --rule: light-dark(oklch(88% 0.012 235), oklch(32% 0.03 255));
+  --rule-strong: light-dark(oklch(62% 0.02 240), oklch(55% 0.035 250));
+
+  --data: light-dark(oklch(48% 0.09 240), oklch(74% 0.1 235));
+  --data-2: light-dark(oklch(63% 0.07 235), oklch(52% 0.08 240));
+  --data-wash: light-dark(oklch(92% 0.025 235), oklch(28% 0.04 245));
+
+  --signal: light-dark(oklch(54% 0.21 32), oklch(68% 0.19 35));
+  --signal-ink: light-dark(oklch(46% 0.19 32), oklch(76% 0.17 35));
+  --signal-wash: light-dark(oklch(94% 0.04 40), oklch(30% 0.07 35));
+
+  --marker: light-dark(oklch(90% 0.16 100), oklch(86% 0.15 100));
+  --marker-ink: light-dark(oklch(25% 0.05 90), oklch(22% 0.04 90));
+
+  --ok: light-dark(oklch(46% 0.09 170), oklch(76% 0.12 170));
+  --ok-wash: light-dark(oklch(93% 0.04 170), oklch(28% 0.05 170));
+
+  --focus: light-dark(oklch(50% 0.19 262), oklch(78% 0.13 250));
+
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+
+  --page-gutter: clamp(1rem, 3vw, 2.5rem);
+  --page-max: 85rem;
+  --masthead-h: 3.5rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-data: var(--data);
+  --color-data-2: var(--data-2);
+  --color-data-wash: var(--data-wash);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-signal-wash: var(--signal-wash);
+  --color-marker: var(--marker);
+  --color-marker-ink: var(--marker-ink);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --color-focus: var(--focus);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.25;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.55;
+  --text-md: 1.0625rem;
+  --text-md--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.35;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.375rem;
+  --text-3xl--line-height: 1.08;
+
+  --radius-none: 0;
+  --radius-control: 3px;
+  --radius-tag: 2px;
+  --radius-full: 9999px;
+
+  --shadow-pop: 0 1px 0 var(--rule), 0 10px 24px -8px oklch(20% 0.04 255 / 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    scroll-padding-top: calc(var(--masthead-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-optical-sizing: auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-weight: 600;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--data);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    transition: text-decoration-color var(--duration-fast) var(--ease-out);
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--marker);
+    color: var(--marker-ink);
+  }
+
+  button,
+  [role="button"],
+  summary,
+  select,
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+
+  [hidden] {
+    display: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Page frame shared by every sheet. */
+  .page-frame {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  /* Measurements: ids, amounts, probabilities. Tabular so columns align. */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums slashed-zero;
+    font-feature-settings: "zero" 1;
+    letter-spacing: -0.01em;
+  }
+
+  /* Words written by people: narratives, documents, statutes, report prose. */
+  .doc-text {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    line-height: var(--text-md--line-height);
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  .doc-text p + p {
+    margin-top: 0.85em;
+  }
+
+  /* Narrow label voice from the Archivo width axis. */
+  .label {
+    font-family: var(--font-sans);
+    font-variation-settings: "wdth" 88;
+    font-size: var(--text-xs);
+    font-weight: 560;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+
+  .page-title {
+    font-family: var(--font-serif);
+    font-weight: 440;
+    font-size: clamp(2.25rem, 1.55rem + 2.6vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    letter-spacing: -0.012em;
+  }
+
+  /* Title block: the ruled strip that opens every sheet. */
+  .titleblock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    border: 1px solid var(--rule-strong);
+    background: var(--raised);
+  }
+
+  .titleblock > * {
+    padding: 0.5rem 0.75rem 0.6rem;
+    border-inline-start: 1px solid var(--rule);
+    min-width: 0;
+  }
+
+  .titleblock > :first-child {
+    border-inline-start: 0;
+  }
+
+  /* Documents are drawn as stacked sheets: two offset hairlines under the top sheet. */
+  .stacked-sheet {
+    position: relative;
+    background: var(--raised);
+    border: 1px solid var(--rule-strong);
+    box-shadow:
+      3px 3px 0 -1px var(--raised),
+      3px 3px 0 0 var(--rule),
+      6px 6px 0 -1px var(--raised),
+      6px 6px 0 0 var(--rule);
+  }
+
+  /* Highlighter: reserved for untrusted text that the harness flagged. */
+  mark.flagged {
+    background: var(--marker);
+    color: var(--marker-ink);
+    padding: 0.05em 0.25em;
+    border-radius: 1px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Controls: square structure, 3px on things you press. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    border-color: var(--rule-strong);
+    color: var(--ink-3);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--data);
+    border-color: var(--data);
+    color: var(--paper);
+  }
+
+  .btn-quiet {
+    border-color: var(--rule-strong);
+    color: var(--ink-2);
+  }
+
+  .btn-signal {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: var(--paper);
+  }
+
+  .btn-signal:hover:not(:disabled) {
+    background: var(--signal-ink);
+    border-color: var(--signal-ink);
+    color: var(--paper);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background: var(--raised);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-sm);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .input::placeholder {
+    color: var(--ink-3);
+    opacity: 1;
+  }
+
+  .input:hover:not(:disabled) {
+    border-color: var(--ink-3);
+  }
+
+  .input[aria-invalid="true"] {
+    border-color: var(--signal);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-tag);
+    font-family: var(--font-sans);
+    font-variation-settings: "wdth" 92;
+    font-size: var(--text-xs);
+    font-weight: 560;
+    line-height: 1.3;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  /* Dense ledger table. */
+  .ledger {
+    width: 100%;
+    font-size: var(--text-sm);
+  }
+
+  .ledger caption {
+    text-align: start;
+  }
+
+  .ledger th {
+    padding: 0.5rem 0.75rem;
+    background: var(--paper-2);
+    border-block: 1px solid var(--rule-strong);
+    text-align: start;
+    font-weight: 600;
+    font-variation-settings: "wdth" 92;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .ledger td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  .ledger tbody tr:hover td {
+    background: color-mix(in oklab, var(--data-wash) 55%, transparent);
+  }
+
+  .ledger .is-num {
+    text-align: end;
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--paper-2) 0%,
+      color-mix(in oklab, var(--paper-2) 60%, var(--rule)) 50%,
+      var(--paper-2) 100%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-sweep 1.6s var(--ease-out) infinite;
+    border-radius: 1px;
+  }
+
+  .enter {
+    animation: enter var(--duration-base) var(--ease-out) both;
+  }
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .skeleton {
+    animation: none;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  nav,
+  .no-print {
+    display: none !important;
+  }
 }
