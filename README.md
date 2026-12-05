@@ -1,0 +1,211 @@
+# ClaimScope
+
+ClaimScope is an investigation harness for UK motor insurance claims. An agent calls typed tools (model scoring, rule scenarios, link analysis, a police-collision lookup, sanctions screening, statute search), a policy layer decides the recommendation, and a person approves or overrides it. Every report cites the evidence it was built from.
+
+It runs on real public data (UK road collisions, UK and US sanctions lists, UK statutes) and on a **simulated** claims book with planted fraud and adversarial test cases. Nothing here is real claimant data. All scores are benchmarks on injected patterns, not fraud rates, and the [limits](#limits-and-how-to-read-the-numbers) section says exactly what that means.
+
+Live site: set after the first Vercel deploy (see [Deploy](#deploy)).
+
+## What is in it
+
+| Piece | What it does |
+| --- | --- |
+| Claims simulator | 240,000 UK motor claims (2022 to 2024), seven fraud typologies, six trap cohorts, a free-text narrative and documents on every claim |
+| Detection stack | 13 rule scenarios, IsolationForest, LightGBM, calibration, split conformal sets, ring detection over shared phone, email, bank, vehicle and address |
+| Sanctions screening | Fuzzy name matcher over the UK Sanctions List and OFAC SDN with secondary identifiers, in Python and TypeScript with bit-identical results |
+| Statute search | BM25F over 11 UK Acts and regulations, with an abstain gate and a quoted passage and source link for every hit |
+| Agent harness | 11 typed tools, a deterministic playbook planner and an optional LLM planner, step and tool budgets, guardrails, a grounded report builder and a verifier |
+| Evals | Trap-based scorecard, tool ablations, injection stability, leakage audit, feature-group ablation |
+| Web app | Overview, triage queue, case file with a streamed investigation, what-if scoring, network explorer, screening workbench, statute search, evals, method and limits |
+
+## Architecture
+
+```
+public data ──► Python pipeline (uv, DuckDB, LightGBM) ──► JSON artifacts (web/data, committed)
+                                                                  │
+                      Next.js 16 on Vercel, server-only data loaders
+                                                                  │
+   /api/investigate  /api/score  /api/screen  /api/law   (each: size cap, rate limit, zod validation)
+                                                                  │
+                         harness (TypeScript): tools ► evidence ledger ► policy ► builder ► verifier
+```
+
+The pipeline runs offline and writes validated JSON. The web app has no database. It reads the artifacts at request time on the server and scores claims with a TypeScript tree-walker that reproduces the LightGBM output exactly (244 golden vectors, tolerance 1e-9). The artifact shapes are zod schemas in `web/lib/contracts`, and a test validates every artifact against them.
+
+## Data
+
+Real data, with licences. The full list with SHA-256 hashes is in `web/data/manifest.json`.
+
+| Source | Use | Licence |
+| --- | --- | --- |
+| DfT STATS19 collisions, vehicles, casualties, 2021 to 2024 (412,276 collisions) | Claim context, collision lookup, casualties-per-car distribution, overview analytics | Open Government Licence v3.0 |
+| UK Sanctions List (FCDO) | Screening index | Open Government Licence v3.0 |
+| OFAC SDN list, addresses and aliases | Screening index | US government work, public domain |
+| legislation.gov.uk: Road Traffic Act 1988, Proceeds of Crime Act 2002, Fraud Act 2006, Consumer Insurance (Disclosure and Representations) Act 2012, Insurance Act 2015, Sanctions and Anti-Money Laundering Act 2018, Civil Liability Act 2018, Economic Crime and Corporate Transparency Act 2023, Crime and Policing Act 2026, Money Laundering Regulations 2017, Whiplash Injury Regulations 2021 (as made) | Statute search | Open Government Licence v3.0 |
+
+STATS19 2020 is not used because the per-year files for it were not available. The Whiplash Injury Regulations are included in their original 2021 form because every simulated loss date is 2022 to 2024.
+
+Simulated data, labelled as such everywhere in the app:
+
+- 240,000 claims, seed 20260101, loss dates 2022-01-01 to 2024-12-31. Splits by loss date: train to 2023-06-30 (121,301), valid 2023-07-01 to 2023-12-31 (40,735), test 2024 (77,964). Fraud is 4.0% overall and 3.9% to 4.1% in each split.
+- Claim context (road type, speed limit, junction, light, weather, place) is sampled jointly from real collisions. Honest injury claims that say police attended reference a real collision on the same day within 150 m, except about 3% that have no STATS19 record (misremembered or unrecorded attendance) and are tagged as honest but odd.
+- Seven fraud typologies: crash-for-cash rings, phantom passengers, early claims, inflated repairs, identity inconsistency, location mismatch, whiplash tariff gaming. From 2024-07-01 the mix drifts (ring share up, tariff gaming down, amounts up about 8%).
+- Six trap cohorts: prompt injection in narratives and documents, honest claims that look risky, honest families sharing contact details, honest claimants whose name matches a sanctioned name, missing data, and late drift. All people, addresses, phones, emails and bank ids are synthetic.
+
+## Results
+
+Every model figure is on the 2024 test split (77,964 simulated claims, 3.9% fraud) and is computed by `uv run python -m claimscope.models`. The build uses fixed seeds and single-threaded training so reruns are reproducible.
+
+### Fraud model
+
+| Model | PR-AUC | ROC-AUC | Top 2%: precision / recall | Top 5%: precision / recall |
+| --- | --- | --- | --- | --- |
+| Rules (13 scenarios) | 0.709 | 0.942 | 0.854 / 0.436 | 0.547 / 0.699 |
+| IsolationForest | 0.272 | 0.826 | 0.411 / 0.210 | 0.286 / 0.365 |
+| LightGBM (deployed) | 0.902 | 0.989 | 0.996 / 0.509 | 0.696 / 0.889 |
+
+The hybrid blend selected weights of 1, 0, 0, so it equals LightGBM and is not listed separately. Using the stated assumptions (GBP 150 per review, 70% recovery of the fraud value caught), the best net saving on the simulated 2024 book is at a 7.5% review rate. That figure is in simulated money and only shows the shape of the cost curve.
+
+Weaknesses, as measured:
+
+- **It does not generalise to unseen typologies.** Recall at a 5% flag budget when the typology is held out of training: ring 0.52, phantom passengers 0.58, inflated repair 0.53, identity inconsistency 0.33, location mismatch 0.08, whiplash tariff gaming 0.04, early claim 0.01. The untrained rules baseline does better on several (inflated repair 0.85, phantom passengers 0.83). A model trained on known patterns finds known patterns.
+- **Conformal coverage is 0.879 on test** against a 0.90 target, with 12% of claims left "uncertain". Coverage is marginal, so it says nothing about any one typology.
+- **Calibration over-predicts in the middle bins** (for example 0.46 predicted against 0.34 observed, and 0.66 against 0.56) and is close at the extremes. The reliability bins are in `metrics_model.json`.
+- Largest feature drift on the last test quarter (population stability index) is 0.21, for `address_prior_claims`.
+
+### Where the score comes from
+
+Retraining LightGBM without one feature group (PR-AUC, full model 0.902):
+
+| Removed group | Features | PR-AUC |
+| --- | --- | --- |
+| Amount and benchmark | 6 | 0.766 |
+| Link and graph | 16 | 0.826 |
+| Timing | 5 | 0.827 |
+| Collision | 8 | 0.859 |
+| Claim profile | 11 | 0.869 |
+| Narrative and text | 4 | 0.899 |
+
+No single group carries the score. The high AUC comes from structure the simulator plants deliberately (shared contact details inside rings, amounts far above the benchmark, claims sitting on tariff band edges). Real fraud models score far lower. The simulator is not tuned to be hard, and a more adversarial simulator (stealth fraud with one weak cue, label noise) is the obvious next step.
+
+### Leakage audit of the simulator
+
+The simulator was audited for signals a model should not be able to use. The first audit found that the numeric part of entity ids predicted fraud with AUC 0.98 and that narrative text alone gave 0.93. Both were fixed (ids are now a seeded shuffle, narrative cue rates were reduced) and the audit is re-run on every build and published in `metrics_model.json`:
+
+| Probe | AUC against the fraud label |
+| --- | --- |
+| Numeric part of the nine id columns | 0.49 to 0.50 |
+| Narrative text only (TF-IDF and logistic regression) | 0.785 |
+| Documents text only | 0.847 |
+| Amount over benchmark, injured count, policy age (legitimate signals) | 0.64, 0.69, 0.57 |
+
+Narrative and document text remain partly separable because the planted fraud templates carry cues. Treat text results as optimistic.
+
+### Sanctions screening
+
+Index: 26,105 entries (UK 6,475, OFAC 19,630). Benchmark: 3,000 perturbed queries (1,200 true, 1,800 not), thresholds tuned on a separate half.
+
+| Measure | Precision | Recall | F1 |
+| --- | --- | --- | --- |
+| Headline (tuned thresholds, test half, hard negatives count as false only at "hit") | 0.974 | 0.968 | 0.971 |
+| Strict (hard negatives also count as false at "review") | 0.786 | 0.968 | 0.867 |
+| Same matcher, name only | 0.773 | 0.958 | 0.855 |
+| rapidfuzz baseline, name only, tuned on the same split | 0.745 | 0.908 | 0.818 |
+
+Compare the name-only row with the baseline, not the headline. 457 of the 1,200 positives are perturbations the normaliser undoes by design (case, punctuation, token order, aliases); excluding them, recall is 0.948 for the matcher and 0.852 for the baseline. 4.7% of hard negatives (common names that differ in date of birth or country) reach "hit" and 99.7% reach "review", which is their designed outcome. The matcher and its golden file agree between Python and TypeScript exactly. Measured in Node on an otherwise idle machine, one TypeScript `screenName` call over the 26,105-entry index takes a median of 3.2 ms and 9.8 ms at the 95th percentile (200 seeded benchmark queries, index already loaded).
+
+### Statute search
+
+463 chunks from 11 sources. On 79 held-out answerable questions written in an investigator's wording: recall at 1, 3 and 5 are 0.43, 0.62 and 0.68, MRR 0.56. By question kind, recall at 5 is 0.58 for investigator phrasing (n=43), 0.69 for paraphrase (n=16), 0.80 for scenario text (n=10) and 1.00 for keyword queries (n=10). Retrieval is keyword-based and modest on abstract questions. Bare one-word queries such as "fraud" abstain. The gate rejects 17 of 28 out-of-scope questions, so it is not a reliable relevance filter. Search results are quoted statute text, never generated.
+
+### Agent harness
+
+Evaluated on a population-weighted sample of 2,244 test-split cases using the deterministic playbook planner and the real model:
+
+| Measure | Value |
+| --- | --- |
+| Decision accuracy (acceptable set per case type) | 94.8% |
+| Referral precision | 96.0% |
+| Referral recall (population weighted) | 23.8% |
+| Evidence recall (required tools run) | 100% |
+| Numeric grounding (numbers, dates and ids traceable to evidence) | 100% |
+| Valid law citations | 100% |
+
+Read the recall number first. The policy sends a claim to SIU only when at least two distinct strong signal families agree, so it favours precision. In the sample, 453 of 907 fraud cases ended as a request for information, 367 as a referral, 26 as an escalation and 61 as a pay. A person decides every case.
+
+Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 101 of 101 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner, which has only been exercised with a mock model in tests.
+
+## Harness design
+
+- **Tools** (typed with zod, pure over the loaded artifacts): `get_case`, `score_claim`, `run_scenarios`, `ring_report`, `verify_collision`, `plausibility`, `screen_payee`, `similar_claims`, `search_law`, `draft_referral`, `request_human_review`.
+- **Planners:** a deterministic playbook that always works, and an LLM planner (AI SDK tool calling through the Vercel AI Gateway) that falls back to the playbook on any error. The LLM chooses investigation steps. Policy owns the decision: the verifier rejects any recommendation that differs from the policy applied to the evidence, and an LLM run that skips a mandatory tool falls back to the playbook. A report is always built by a pure function from the evidence ledger. Any model text is one capped plain line, shown as an unverified note.
+- **Guardrails:** narratives, documents, names and places are passed only as quoted data and scanned for instruction-like text. Recommendations are limited to pay, request_info, refer_siu and escalate_human, and never a denial. `refer_siu` needs two distinct strong signal families. Weak-link-only rings never count as strong. A name collision with mismatching identifiers never counts as strong. A confirmed sanctions hit goes to `escalate_human`. `requiresHumanApproval` is always true. Step, tool-call and spend budgets apply across planner phases, and a cancelled request stops further work.
+
+## Security
+
+- Every POST has a byte cap enforced while streaming, a content-type check, zod validation and a rate limit. Errors never echo internals.
+- Production CSP, HSTS, frame, referrer, permissions and cross-origin headers are set in `web/next.config.ts`. The CSP allows inline scripts because Next injects its bootstrap inline and nonces would need per-request rendering. The app renders no user-supplied HTML.
+- The rate limiter is in memory per serverless instance, so its real ceiling is looser under load. A Vercel firewall rule and a gateway budget are the controls that should back it for any LLM use.
+- Pipeline downloads have a byte cap, a deadline, an https-only redirect rule and an optional hash check. The weekly sanctions refresh opens a pull request, and fails if the lists shrink by more than 10%.
+- An independent security review and a correctness review were run against this code. Their findings are fixed and covered by tests.
+
+## Limits and how to read the numbers
+
+- The simulator defines the fraud. The scores measure how well the stack finds patterns that were planted, not how well it would find fraud in a real book. No real insurer data was used.
+- The rules scenarios and the simulator were written by the same author, so their thresholds are not independent.
+- Train and validation case risks in `cases.json` are in-sample. Only test-split figures are quoted above.
+- Trap cohorts are sampled, not shipped complete, because of the 25 MB artifact cap on `cases.json`.
+- The external benchmark in the original plan (a public vehicle-claims file) was not run: no stable source without credentials was found.
+- Statute search misses abstract questions and does not include every schedule (the Road Traffic Act, Money Laundering Regulations and Proceeds of Crime Act schedules are not ingested).
+- The harness recommends. It is not a decision system, and nothing here is legal advice.
+
+## Reproduce
+
+Requirements: Python 3.13 with uv, Node 24 with pnpm, no Docker.
+
+```
+cd pipeline
+uv sync
+uv run python -m claimscope.stats19            # downloads STATS19, builds the summary
+uv run python -m claimscope.aml all            # sanctions index, benchmark (about 9 min), golden vectors
+uv run python -m claimscope.law build          # fetch, chunk, index, evaluate
+uv run python -m claimscope.simulate           # the claims book (about 1 min)
+uv run python -m claimscope.simulate audit     # leakage audit
+uv run python -m claimscope.models             # features, models, rings, cases (about 10 min)
+
+cd ../web
+pnpm install
+pnpm eval                                      # harness scorecard on the real artifacts
+pnpm dev
+```
+
+Checks:
+
+```
+cd pipeline && uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
+cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && node ../scripts/check-style.mjs && pnpm build
+```
+
+Current state of those checks: 626 Python tests and 1,514 web tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README.
+
+## Deploy
+
+The app is in `web/`. From that folder: `vercel deploy --prod`. The data artifacts in `web/data` are committed and shipped with the server functions (`outputFileTracingIncludes`). The LLM planner needs the Vercel AI Gateway, which needs a payment method on the Vercel account. Without it, every investigation uses the deterministic playbook. The weekly workflow `.github/workflows/refresh.yml` rebuilds the sanctions index and opens a pull request when the official lists change; the repository setting "Allow GitHub Actions to create pull requests" must be on for that step.
+
+## Layout
+
+```
+pipeline/src/claimscope/   stats19, simulate, aml, law, models, fetch, manifest
+pipeline/tests/            626 tests
+web/app/                   pages and API routes
+web/components/            interface
+web/lib/                   contracts, harness, aml, law, model, data, http, evals
+web/data/                  built artifacts (JSON), served only on the server
+web/tests/                 vitest suites, golden vectors, fixtures
+scripts/check-style.mjs    style gate
+.github/workflows/         ci.yml, refresh.yml
+```
+
+## Data attribution
+
+Contains public sector information licensed under the Open Government Licence v3.0. Road safety data: Department for Transport. Sanctions: UK Sanctions List, Foreign, Commonwealth and Development Office; OFAC SDN list, U.S. Department of the Treasury. Statutes: legislation.gov.uk, The National Archives.
