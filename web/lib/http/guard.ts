@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { rateLimitKey } from "./client-key";
 
 /** Error that maps cleanly onto an HTTP response. Everything else becomes a generic 500. */
 export class HttpError extends Error {
@@ -13,6 +14,29 @@ export class HttpError extends Error {
 }
 
 const DEFAULT_MAX_BYTES = 8 * 1024;
+
+/**
+ * Reads the body as UTF-8 text, counting bytes as they arrive. The stream is cancelled as soon as
+ * the cap is crossed, so an oversize chunked body is never buffered past the cap plus one chunk.
+ */
+async function readCappedText(request: Request, maxBytes: number): Promise<string> {
+  if (request.body === null) return "";
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let received = 0;
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    received += value.byteLength;
+    if (received > maxBytes) {
+      // A failed cancel changes nothing for the caller, who gets the 413 either way.
+      reader.cancel().catch(() => undefined);
+      throw new HttpError(413, "request body too large");
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
 
 /**
  * Parse and validate a JSON request body. The size cap applies to the bytes actually read,
@@ -31,10 +55,7 @@ export async function readJson<T>(
   if (Number.isFinite(declared) && declared > maxBytes) {
     throw new HttpError(413, "request body too large");
   }
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).byteLength > maxBytes) {
-    throw new HttpError(413, "request body too large");
-  }
+  const raw = await readCappedText(request, maxBytes);
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
@@ -85,11 +106,20 @@ export function createRateLimiter({ limit, windowMs }: RateLimitOptions): RateLi
   };
 }
 
-/** First hop of x-forwarded-for, which Vercel sets, or a shared bucket when absent. */
+/**
+ * Rate-limit key: the first x-forwarded-for hop, with IPv6 collapsed to its /64.
+ *
+ * What this does and does not protect. On Vercel the platform sets x-forwarded-for itself and
+ * replaces whatever the client sent, so the first hop is the connecting address. On any other
+ * host (a self-hosted `next start` with no trusted proxy in front) a client can write that header
+ * and mint a fresh key per request, so there the limiter is not a defence. Even on Vercel there
+ * are two ceilings: counters live in one serverless instance (see createRateLimiter), and a
+ * client that owns many IPv6 /64 prefixes or many IPv4 addresses gets one allowance per address.
+ * The /64 collapse only closes the cheap case of rotating addresses inside a single prefix.
+ * A missing header, or a value that is not an IP literal, shares one "unknown" bucket.
+ */
 export function clientKey(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  const first = forwarded?.split(",")[0]?.trim();
-  return first && first.length > 0 ? first : "unknown";
+  return rateLimitKey(request.headers.get("x-forwarded-for")?.split(",")[0]);
 }
 
 export function enforceRateLimit(request: Request, limiter: RateLimiter): void {

@@ -52,6 +52,21 @@ export const ModelMetrics = z.object({
     }),
   ),
   featureImportance: z.array(z.object({ feature: z.string(), gain: z.number() })),
+  /** LightGBM retrained without one feature group and scored on the test split. Not the deployed model. */
+  featureGroupAblation: z
+    .array(
+      z.object({
+        group: z.string(),
+        featuresRemoved: z.number().int(),
+        prAuc: Unit,
+        rocAuc: Unit,
+      }),
+    )
+    .optional(),
+  /** Single-signal probes of the simulator itself: AUC against the fraud label, 0.5 means no signal. */
+  leakageAudit: z
+    .array(z.object({ probe: z.string(), auc: Unit, note: z.string() }))
+    .optional(),
   /** Population stability index of each feature, train versus the last test quarter. */
   drift: z.array(z.object({ feature: z.string(), psi: z.number() })),
   conformal: z.object({
@@ -97,7 +112,17 @@ export const AmlMetrics = z.object({
     f1: Unit,
     byPerturbation: z.array(z.object({ type: z.string(), n: z.number().int(), recall: Unit })),
     baselineRapidfuzz: z.object({ precision: Unit, recall: Unit, f1: Unit }),
-    hardNegatives: z.object({ n: z.number().int(), falsePositiveRate: Unit }),
+    hardNegatives: z.object({
+      n: z.number().int(),
+      /** Share counted as a false positive at the hit threshold only. */
+      falsePositiveRate: Unit,
+      /** Share that reach at least review status, which is their designed outcome. */
+      alertRateAtReview: Unit.optional(),
+    }),
+    /** Same test set, but hard negatives also count as false positives at review status. */
+    strict: z.object({ precision: Unit, recall: Unit, f1: Unit }).optional(),
+    /** Same matcher without secondary identifiers, the like-for-like input of the baseline. */
+    nameOnly: z.object({ precision: Unit, recall: Unit, f1: Unit }).optional(),
   }),
   latencyMs: z.object({ p50: z.number(), p95: z.number() }),
 });
