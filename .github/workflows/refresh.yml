@@ -1,0 +1,153 @@
+name: refresh-sanctions
+
+# Weekly rebuild of the sanctions index and the live panel from the official UK and OFAC lists.
+#
+# The job never pushes to main, which Vercel would deploy. A changed index goes onto a bot branch
+# and is offered as a pull request for a person to review. The run fails, and no pull request is
+# opened, when a list shrinks by more than 10 percent against the committed index or when any
+# validation step fails.
+#
+# Repository setting needed: Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests". Pull requests opened with GITHUB_TOKEN do not start the ci workflow, so
+# the validation that matters for this data runs inside this job.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-sanctions
+  cancel-in-progress: false
+
+env:
+  BOT_BRANCH: bot/sanctions-refresh
+  MAX_SHRINK_PERCENT: "10"
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - name: Install pipeline dependencies
+        working-directory: pipeline
+        run: uv sync --frozen
+      - name: Rebuild sanctions index and live panel
+        working-directory: pipeline
+        run: uv run python -m claimscope.aml refresh
+      - name: Compare with the committed index
+        id: guard
+        run: |
+          uv run --project pipeline python -I - <<'PY' | tee "$RUNNER_TEMP/index-counts.txt"
+          import json
+          import os
+          import subprocess
+          import sys
+
+          INDEX_PATH = "web/data/sanctions_index.json"
+          LIMIT = float(os.environ["MAX_SHRINK_PERCENT"]) / 100
+
+
+          def counts(index):
+              totals = {"total": len(index["entries"])}
+              for entry in index["entries"]:
+                  totals[entry["list"]] = totals.get(entry["list"], 0) + 1
+              return totals
+
+
+          committed_text = subprocess.run(
+              ["git", "show", f"HEAD:{INDEX_PATH}"], check=True, capture_output=True, text=True
+          ).stdout
+          committed = json.loads(committed_text)
+          with open(INDEX_PATH, encoding="utf-8") as handle:
+              rebuilt = json.load(handle)
+          before, after = counts(committed), counts(rebuilt)
+          if before["total"] == 0:
+              sys.exit("the committed index is empty, so there is no baseline to compare with")
+
+          too_small = []
+          for name, was in before.items():
+              now = after.get(name, 0)
+              change = (now - was) / was
+              print(f"{name}: {was} -> {now} ({change:+.1%})")
+              if -change > LIMIT:
+                  too_small.append(name)
+          print(f"version: {committed['version']} -> {rebuilt['version']}")
+          if too_small:
+              sys.exit(f"rebuilt index lost more than {LIMIT:.0%} of: {', '.join(too_small)}")
+
+          changed = committed["version"] != rebuilt["version"]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"changed={str(changed).lower()}\n")
+          PY
+      - name: Lists unchanged
+        if: steps.guard.outputs.changed != 'true'
+        run: echo "index version is unchanged, nothing to open a pull request for"
+      - uses: pnpm/action-setup@v4
+        if: steps.guard.outputs.changed == 'true'
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.changed == 'true'
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Install web dependencies
+        if: steps.guard.outputs.changed == 'true'
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+      - name: Regenerate the matcher parity vectors from the rebuilt index
+        if: steps.guard.outputs.changed == 'true'
+        working-directory: pipeline
+        run: uv run python -m claimscope.aml golden
+      - name: Validate artifacts and Python/TypeScript matcher parity
+        if: steps.guard.outputs.changed == 'true'
+        working-directory: web
+        env:
+          REQUIRE_ARTIFACTS: "1"
+        run: pnpm exec vitest run tests/contracts.test.ts tests/aml_parity.test.ts tests/aml_route.test.ts
+      - name: Open a pull request
+        if: steps.guard.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.ref_name }}
+        run: |
+          {
+            echo "Weekly rebuild of the sanctions index from the official UK and OFAC lists."
+            echo
+            echo "Entry counts, committed to rebuilt:"
+            sed 's/^/- /' "$RUNNER_TEMP/index-counts.txt"
+            echo
+            echo "Checks that passed in the refresh job: a shrink guard of $MAX_SHRINK_PERCENT percent per list,"
+            echo "the artifact schema contracts, and Python/TypeScript matcher parity on the rebuilt index."
+            echo "metrics_aml.json is not regenerated by this job, so run the aml bench command before"
+            echo "quoting those figures against the new index."
+            echo
+            echo "Merging this pull request deploys the new index to Vercel."
+          } > "$RUNNER_TEMP/pr-body.txt"
+          paths=(web/data/sanctions_index.json web/data/live.json web/tests/fixtures/aml_golden.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$BOT_BRANCH"
+          git add -- "${paths[@]}"
+          git commit --message "chore(data): weekly sanctions refresh"
+          git push --force origin "$BOT_BRANCH"
+          open_prs=$(gh pr list --head "$BOT_BRANCH" --base "$BASE_BRANCH" --state open --json number --jq 'length')
+          if [ "$open_prs" != "0" ]; then
+            echo "a pull request is already open, the bot branch was updated"
+            exit 0
+          fi
+          gh pr create --base "$BASE_BRANCH" --head "$BOT_BRANCH" \
+            --title "chore(data): weekly sanctions refresh" --body-file "$RUNNER_TEMP/pr-body.txt"
