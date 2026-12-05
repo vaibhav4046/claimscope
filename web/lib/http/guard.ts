@@ -1,0 +1,117 @@
+import type { z } from "zod";
+
+/** Error that maps cleanly onto an HTTP response. Everything else becomes a generic 500. */
+export class HttpError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+    readonly headers: Readonly<Record<string, string>> = {},
+  ) {
+    super(message);
+    this.name = "HttpError";
+  }
+}
+
+const DEFAULT_MAX_BYTES = 8 * 1024;
+
+/**
+ * Parse and validate a JSON request body. The size cap applies to the bytes actually read,
+ * not only to the Content-Length header, which a client can omit or understate.
+ */
+export async function readJson<T>(
+  request: Request,
+  schema: z.ZodType<T>,
+  maxBytes: number = DEFAULT_MAX_BYTES,
+): Promise<T> {
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().startsWith("application/json")) {
+    throw new HttpError(415, "content-type must be application/json");
+  }
+  const declared = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    throw new HttpError(413, "request body too large");
+  }
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).byteLength > maxBytes) {
+    throw new HttpError(413, "request body too large");
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new HttpError(400, "body is not valid JSON");
+  }
+  const result = schema.safeParse(parsed);
+  if (!result.success) {
+    const paths = result.error.issues.map((issue) => issue.path.join(".") || "(root)");
+    throw new HttpError(422, `invalid fields: ${[...new Set(paths)].join(", ")}`);
+  }
+  return result.data;
+}
+
+export interface RateLimitOptions {
+  readonly limit: number;
+  readonly windowMs: number;
+}
+
+export interface RateLimiter {
+  check(key: string, now?: number): { allowed: boolean; retryAfterSec: number };
+}
+
+const MAX_TRACKED_KEYS = 10_000;
+
+/**
+ * Fixed-window counter held in memory.
+ * ponytail: state is per serverless instance, so the real limit is looser under load.
+ * Move to a shared store (Redis, KV) if abuse appears.
+ */
+export function createRateLimiter({ limit, windowMs }: RateLimitOptions): RateLimiter {
+  const windows = new Map<string, { start: number; count: number }>();
+  return {
+    check(key, now = Date.now()) {
+      if (windows.size >= MAX_TRACKED_KEYS) {
+        for (const [k, w] of windows) if (now - w.start >= windowMs) windows.delete(k);
+        if (windows.size >= MAX_TRACKED_KEYS) windows.clear();
+      }
+      const current = windows.get(key);
+      if (!current || now - current.start >= windowMs) {
+        windows.set(key, { start: now, count: 1 });
+        return { allowed: true, retryAfterSec: 0 };
+      }
+      current.count += 1;
+      if (current.count <= limit) return { allowed: true, retryAfterSec: 0 };
+      return { allowed: false, retryAfterSec: Math.ceil((current.start + windowMs - now) / 1000) };
+    },
+  };
+}
+
+/** First hop of x-forwarded-for, which Vercel sets, or a shared bucket when absent. */
+export function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const first = forwarded?.split(",")[0]?.trim();
+  return first && first.length > 0 ? first : "unknown";
+}
+
+export function enforceRateLimit(request: Request, limiter: RateLimiter): void {
+  const verdict = limiter.check(clientKey(request));
+  if (!verdict.allowed) {
+    throw new HttpError(429, "rate limit exceeded", { "retry-after": String(verdict.retryAfterSec) });
+  }
+}
+
+const NO_STORE = { "cache-control": "no-store" } as const;
+
+export function json(data: unknown, status = 200): Response {
+  return Response.json(data, { status, headers: NO_STORE });
+}
+
+/** Maps any thrown value to a response without leaking messages or stacks of unexpected errors. */
+export function jsonError(error: unknown): Response {
+  if (error instanceof HttpError) {
+    return Response.json(
+      { error: error.message },
+      { status: error.status, headers: { ...NO_STORE, ...error.headers } },
+    );
+  }
+  return Response.json({ error: "internal error" }, { status: 500, headers: NO_STORE });
+}
