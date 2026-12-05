@@ -4,7 +4,7 @@ ClaimScope is an investigation harness for UK motor insurance claims. An agent c
 
 It runs on real public data (UK road collisions, UK and US sanctions lists, UK statutes) and on a **simulated** claims book with planted fraud and adversarial test cases. Nothing here is real claimant data. All scores are benchmarks on injected patterns, not fraud rates, and the [limits](#limits-and-how-to-read-the-numbers) section says exactly what that means.
 
-Live site: set after the first Vercel deploy (see [Deploy](#deploy)).
+Live site: https://claimscope-eta.vercel.app
 
 ## What is in it
 
