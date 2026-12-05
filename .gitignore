@@ -12,6 +12,8 @@ __pycache__/
 .vercel/
 *.tsbuildinfo
 coverage/
+.coverage
+prof.out
 playwright-report/
 test-results/
 .env*

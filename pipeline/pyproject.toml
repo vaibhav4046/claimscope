@@ -7,7 +7,6 @@ dependencies = [
     "duckdb>=2.0.1",
     "httpx>=0.29.0",
     "lightgbm>=4.7.0",
-    "lxml>=6.2.1",
     "networkx>=3.7",
     "numpy>=2.5.5",
     "polars>=2.2.0",
@@ -15,8 +14,8 @@ dependencies = [
     "pydantic>=2.14.4",
     "rapidfuzz>=3.14.7",
     "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
     "snowballstemmer>=3.2.1",
-    "unidecode>=1.4.0",
 ]
 
 [build-system]
@@ -25,7 +24,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "hypothesis>=6.170.28",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
@@ -35,6 +33,7 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["slow: needs the simulated claims book and the built model artifacts"]
 
 [tool.ruff]
 line-length = 100
@@ -51,3 +50,9 @@ ignore = ["PLR2004", "PLR0913"]
 python_version = "3.13"
 strict = true
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+# These libraries ship no type information. Their results are wrapped in typed values at the
+# call site instead of being trusted as Any.
+module = ["sklearn.*", "scipy.*", "networkx.*"]
+ignore_missing_imports = true

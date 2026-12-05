@@ -10,7 +10,7 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-from claimscope import fetch, manifest
+from claimscope import fetch, manifest, paths
 
 
 def _client(handler: httpx.MockTransport) -> httpx.Client:
@@ -110,3 +110,14 @@ def test_build_manifest_requires_sources(tmp_path: Path, monkeypatch: pytest.Mon
     monkeypatch.setattr(manifest, "SOURCES_DIR", empty)
     with pytest.raises(RuntimeError, match="no source records"):
         manifest.build_manifest(tmp_path / "out.json")
+
+
+def test_raw_dir_creates_a_plain_folder_and_refuses_escapes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(paths, "RAW_DIR", tmp_path)
+    assert paths.raw_dir("law") == tmp_path / "law"
+    assert (tmp_path / "law").is_dir()
+    for bad in ("", ".", "..", "../x", "a/b", "a\\b"):
+        with pytest.raises(ValueError, match="plain folder name"):
+            paths.raw_dir(bad)

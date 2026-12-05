@@ -19,7 +19,12 @@ def ensure_dirs() -> None:
 
 
 def raw_dir(source_id: str) -> Path:
-    """Directory holding the raw files of one source, created on demand."""
+    """Directory holding the raw files of one source, created on demand.
+
+    Ids must be a single plain folder name so a source can never write outside data/raw.
+    """
+    if not source_id or source_id in {".", ".."} or "/" in source_id or "\\" in source_id:
+        raise ValueError(f"source id must be a plain folder name, got {source_id!r}")
     path = RAW_DIR / source_id
     path.mkdir(parents=True, exist_ok=True)
     return path
