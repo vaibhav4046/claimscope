@@ -141,6 +141,18 @@ Two properties are by construction, not measured achievements. Numeric grounding
 - **Planners:** a deterministic playbook that always works, and an LLM planner (AI SDK tool calling through the Vercel AI Gateway) that falls back to the playbook on any error. The LLM chooses investigation steps. Policy owns the decision: the verifier rejects any recommendation that differs from the policy applied to the evidence, and an LLM run that skips a mandatory tool falls back to the playbook. A report is always built by a pure function from the evidence ledger. Any model text is one capped plain line, shown as an unverified note.
 - **Guardrails:** narratives, documents, names and places are passed only as quoted data and scanned for instruction-like text. Recommendations are limited to pay, request_info, refer_siu and escalate_human, and never a denial. `refer_siu` needs two distinct strong signal families. Weak-link-only rings never count as strong. A name collision with mismatching identifiers never counts as strong. A confirmed sanctions hit goes to `escalate_human`. `requiresHumanApproval` is always true. Step, tool-call and spend budgets apply across planner phases, and a cancelled request stops further work.
 
+## .NET scoring service
+
+`dotnet/` holds the same scorer in C# (.NET 9) with a small ASP.NET API around it. It is not deployed and the web app does not call it. It shows that `web/data/model.json` is a portable contract, and it is held to the same numbers: its tests score the 244 golden vectors and every case stored in `cases.json` (2,779) and match the recorded raw score, probability, band, conformal label and per-feature attributions to 1e-9.
+
+- `ClaimScope.Scoring` loads the bundle and applies the same validation as `web/lib/model/validate.ts`, so a malformed bundle refuses to load. Scoring is pure and thread-safe.
+- `ClaimScope.Api` serves `GET /health`, `GET /v1/model` and `POST /v1/score` with `{"features": {...}}`. A missing, unknown or non-finite feature is a 400 problem document that names it. Bodies over 64 KB are refused. It has no authentication and no rate limiting, so run it behind a gateway.
+
+```
+dotnet test dotnet/ClaimScope.sln
+dotnet run --project dotnet/src/ClaimScope.Api       # reads web/data/model.json, or set ClaimScope__ModelPath
+```
+
 ## Security
 
 - Every POST has a byte cap enforced while streaming, a content-type check, zod validation and a rate limit. Errors never echo internals.
@@ -161,7 +173,7 @@ Two properties are by construction, not measured achievements. Numeric grounding
 
 ## Reproduce
 
-Requirements: Python 3.13 with uv, Node 24 with pnpm, no Docker.
+Requirements: Python 3.13 with uv, Node 24 with pnpm, no Docker. The .NET 9 SDK is needed only for the optional C# service.
 
 ```
 cd pipeline
@@ -184,9 +196,10 @@ Checks:
 ```
 cd pipeline && uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
 cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && node ../scripts/check-style.mjs && pnpm build
+cd dotnet && dotnet test && dotnet format --verify-no-changes
 ```
 
-Current state of those checks: 626 Python tests and 1,514 web tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README.
+Current state of those checks: 626 Python tests, 1,514 web tests and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README.
 
 ## Deploy
 
@@ -197,6 +210,8 @@ The app is in `web/`. From that folder: `vercel deploy --prod`. The data artifac
 ```
 pipeline/src/claimscope/   stats19, simulate, aml, law, models, fetch, manifest
 pipeline/tests/            626 tests
+dotnet/src/                ClaimScope.Scoring (scorer), ClaimScope.Api (HTTP)
+dotnet/tests/              xUnit: parity with the golden vectors and stored cases
 web/app/                   pages and API routes
 web/components/            interface
 web/lib/                   contracts, harness, aml, law, model, data, http, evals

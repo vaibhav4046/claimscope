@@ -20,3 +20,7 @@ test-results/
 !.env.example
 .DS_Store
 Thumbs.db
+
+# .NET build output
+dotnet/**/bin/
+dotnet/**/obj/
