@@ -1,10 +1,10 @@
 {
-  "builtAt": "2026-12-05T08:48:19Z",
+  "builtAt": "2026-12-07T17:09:54Z",
   "sanctions": {
-    "ukAsOf": "2026-12-02",
-    "ofacAsOf": "2026-12-01",
+    "ukAsOf": "2026-12-07",
+    "ofacAsOf": "2026-12-04",
     "ukEntries": 6475,
-    "ofacEntries": 19630,
+    "ofacEntries": 19567,
     "ukDesignatedLast90Days": 148,
     "recentUk": [
       {
