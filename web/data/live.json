@@ -1,12 +1,19 @@
 {
-  "builtAt": "2026-12-05T08:48:19Z",
+  "builtAt": "2026-12-14T22:51:14Z",
   "sanctions": {
-    "ukAsOf": "2026-12-02",
-    "ofacAsOf": "2026-12-01",
-    "ukEntries": 6475,
-    "ofacEntries": 19630,
-    "ukDesignatedLast90Days": 148,
+    "ukAsOf": "2026-12-14",
+    "ofacAsOf": "2026-12-09",
+    "ukEntries": 6476,
+    "ofacEntries": 19635,
+    "ukDesignatedLast90Days": 143,
     "recentUk": [
+      {
+        "id": "UK:CYB0130",
+        "name": "Centre for Radio-Electronic Intelligence by Means of Communication (TsRRSS)",
+        "type": "organisation",
+        "designatedOn": "2026-12-14",
+        "regime": "Cyber"
+      },
       {
         "id": "UK:RUS3828",
         "name": "JOINT STOCK COMPANY GAZPROM SPACE SYSTEMS",
@@ -174,13 +181,6 @@
         "type": "person",
         "designatedOn": "2026-11-23",
         "regime": "Myanmar"
-      },
-      {
-        "id": "UK:MYA0088",
-        "name": "Myo Min TUN",
-        "type": "person",
-        "designatedOn": "2026-11-23",
-        "regime": "Myanmar"
       }
     ],
     "byRegimeLast90Days": [
@@ -197,10 +197,6 @@
         "count": 14
       },
       {
-        "regime": "Global Human Rights",
-        "count": 5
-      },
-      {
         "regime": "Myanmar",
         "count": 4
       },
@@ -209,7 +205,7 @@
         "count": 2
       },
       {
-        "regime": "Counter-Terrorism (International)",
+        "regime": "Cyber",
         "count": 1
       },
       {
