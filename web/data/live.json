@@ -1,12 +1,54 @@
 {
-  "builtAt": "2026-12-05T08:48:19Z",
+  "builtAt": "2026-12-21T13:07:54Z",
   "sanctions": {
-    "ukAsOf": "2026-12-02",
-    "ofacAsOf": "2026-12-01",
-    "ukEntries": 6475,
-    "ofacEntries": 19630,
+    "ukAsOf": "2026-12-17",
+    "ofacAsOf": "2026-12-17",
+    "ukEntries": 6479,
+    "ofacEntries": 19635,
     "ukDesignatedLast90Days": 148,
     "recentUk": [
+      {
+        "id": "UK:RUS3829",
+        "name": "IMO 9299135",
+        "type": "vessel",
+        "designatedOn": "2026-12-17",
+        "regime": "Russia"
+      },
+      {
+        "id": "UK:SSU0017",
+        "name": "Thomas CIRILLO",
+        "type": "person",
+        "designatedOn": "2026-12-15",
+        "regime": "South Sudan"
+      },
+      {
+        "id": "UK:SSU0016",
+        "name": "Oyet Nathaniel PIERINO",
+        "type": "person",
+        "designatedOn": "2026-12-15",
+        "regime": "South Sudan"
+      },
+      {
+        "id": "UK:SSU0015",
+        "name": "Paul Nang MAJOK",
+        "type": "person",
+        "designatedOn": "2026-12-15",
+        "regime": "South Sudan"
+      },
+      {
+        "id": "UK:SSU0014",
+        "name": "Johnson OLONY",
+        "type": "person",
+        "designatedOn": "2026-12-15",
+        "regime": "South Sudan"
+      },
+      {
+        "id": "UK:CYB0130",
+        "name": "Centre for Radio-Electronic Intelligence by Means of Communication (TsRRSS)",
+        "type": "organisation",
+        "designatedOn": "2026-12-14",
+        "regime": "Cyber"
+      },
       {
         "id": "UK:RUS3828",
         "name": "JOINT STOCK COMPANY GAZPROM SPACE SYSTEMS",
@@ -139,54 +181,12 @@
         "type": "person",
         "designatedOn": "2026-11-24",
         "regime": "Global Human Rights and International Humanitarian Law"
-      },
-      {
-        "id": "UK:GHR0216",
-        "name": "Abdul Hakim AL KHAIWANI",
-        "type": "person",
-        "designatedOn": "2026-11-24",
-        "regime": "Global Human Rights and International Humanitarian Law"
-      },
-      {
-        "id": "UK:GHR0215",
-        "name": "Mohamed MOUFLEH",
-        "type": "person",
-        "designatedOn": "2026-11-24",
-        "regime": "Global Human Rights and International Humanitarian Law"
-      },
-      {
-        "id": "UK:GHR0214",
-        "name": "Sarim Al-Din MUFADDAL",
-        "type": "person",
-        "designatedOn": "2026-11-24",
-        "regime": "Global Human Rights and International Humanitarian Law"
-      },
-      {
-        "id": "UK:MYA0090",
-        "name": "Kyaw Swar OO",
-        "type": "person",
-        "designatedOn": "2026-11-23",
-        "regime": "Myanmar"
-      },
-      {
-        "id": "UK:MYA0089",
-        "name": "Kyaw SOE",
-        "type": "person",
-        "designatedOn": "2026-11-23",
-        "regime": "Myanmar"
-      },
-      {
-        "id": "UK:MYA0088",
-        "name": "Myo Min TUN",
-        "type": "person",
-        "designatedOn": "2026-11-23",
-        "regime": "Myanmar"
       }
     ],
     "byRegimeLast90Days": [
       {
         "regime": "Russia",
-        "count": 106
+        "count": 107
       },
       {
         "regime": "Sudan",
@@ -197,11 +197,11 @@
         "count": 14
       },
       {
-        "regime": "Global Human Rights",
-        "count": 5
+        "regime": "Myanmar",
+        "count": 4
       },
       {
-        "regime": "Myanmar",
+        "regime": "South Sudan",
         "count": 4
       },
       {
@@ -209,7 +209,7 @@
         "count": 2
       },
       {
-        "regime": "Counter-Terrorism (International)",
+        "regime": "Cyber",
         "count": 1
       },
       {
