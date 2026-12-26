@@ -117,9 +117,14 @@ export function createRateLimiter({ limit, windowMs }: RateLimitOptions): RateLi
  * client that owns many IPv6 /64 prefixes or many IPv4 addresses gets one allowance per address.
  * The /64 collapse only closes the cheap case of rotating addresses inside a single prefix.
  * A missing header, or a value that is not an IP literal, shares one "unknown" bucket.
+ *
+ * Behind a load balancer that appends to the header, such as an AWS ALB, the first hop is whatever
+ * the client wrote. Set CLAIMSCOPE_TRUSTED_PROXY_HOPS to the number of proxies in front (1 for an
+ * ALB) and the address is counted from the end, where only those proxies can write.
  */
-export function clientKey(request: Request): string {
-  return rateLimitKey(request.headers.get("x-forwarded-for")?.split(",")[0]);
+export function clientKey(request: Request, trustedHops = Number(process.env.CLAIMSCOPE_TRUSTED_PROXY_HOPS)): string {
+  const entries = request.headers.get("x-forwarded-for")?.split(",") ?? [];
+  return rateLimitKey(Number.isInteger(trustedHops) && trustedHops >= 1 ? entries.at(-trustedHops) : entries[0]);
 }
 
 export function enforceRateLimit(request: Request, limiter: RateLimiter): void {

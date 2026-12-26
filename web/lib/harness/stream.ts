@@ -30,6 +30,8 @@ export interface InvestigateHandlerOptions {
   readonly llmLimiter: RateLimiter;
   readonly llmBudget: DailyCap;
   readonly runtime: () => Promise<HarnessRuntime>;
+  /** Sees every trace event, for logs and metrics. */
+  readonly observe?: (event: TraceEvent) => void;
 }
 
 async function loadRuntime(provider: InvestigateHandlerOptions["runtime"]): Promise<HarnessRuntime> {
@@ -52,6 +54,7 @@ function llmFor(request: Request, planner: Planner, choice: LlmChoice, options: 
 function ndjsonStream(
   run: (emit: (event: TraceEvent) => void, signal: AbortSignal) => Promise<unknown>,
   clientSignal: AbortSignal,
+  observe: (event: TraceEvent) => void = () => undefined,
 ): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
   const stop = new AbortController();
@@ -59,6 +62,7 @@ function ndjsonStream(
   return new ReadableStream<Uint8Array>({
     async start(controller) {
       const emit = (event: TraceEvent): void => {
+        observe(event);
         if (open) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       };
       try {
@@ -87,6 +91,7 @@ export async function handleInvestigate(request: Request, options: InvestigateHa
     const stream = ndjsonStream(
       (emit, signal) => investigate({ caseFile, deps: runtime.deps, data: runtime.data, planner: body.planner, llm, emit, signal }),
       request.signal,
+      options.observe,
     );
     return new Response(stream, { status: 200, headers: NDJSON_HEADERS });
   } catch (error) {

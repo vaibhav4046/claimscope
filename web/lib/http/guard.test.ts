@@ -154,6 +154,14 @@ describe("clientKey", () => {
   const keyFor = (header: string | null): string =>
     clientKey(new Request("http://localhost/api/x", header === null ? {} : { headers: { "x-forwarded-for": header } }));
 
+  it("counts from the end behind a trusted proxy, where the client cannot write", () => {
+    const request = new Request("http://localhost/api/x", { headers: { "x-forwarded-for": "9.9.9.9, 1.1.1.1" } });
+    expect(clientKey(request, 1)).toBe("1.1.1.1");
+    expect(clientKey(request, 2)).toBe("9.9.9.9");
+    expect(clientKey(request, 3)).toBe("unknown");
+    expect(clientKey(request, Number.NaN)).toBe("9.9.9.9");
+  });
+
   it("uses the first hop", () => {
     expect(keyFor("9.9.9.9, 1.1.1.1")).toBe("9.9.9.9");
   });

@@ -2,6 +2,8 @@ import { createRateLimiter } from "@/lib/http/guard";
 import { createDailyCap, dailyCapFromEnv } from "@/lib/harness/llm-budget";
 import { getRuntime } from "@/lib/harness/runtime";
 import { handleInvestigate } from "@/lib/harness/stream";
+import { observed } from "@/lib/obs/http";
+import { investigationObserver } from "@/lib/obs/investigation";
 
 /** An investigation can call a model, so it is limited tighter than the other endpoints. */
 const limiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
@@ -19,6 +21,6 @@ const llmBudget = createDailyCap(dailyCapFromEnv());
 export const maxDuration = 60;
 
 /** Investigate one claim and stream the trace as newline-delimited JSON. */
-export async function POST(request: Request): Promise<Response> {
-  return handleInvestigate(request, { limiter, llmLimiter, llmBudget, runtime: getRuntime });
-}
+export const POST = observed("/api/investigate", (request, traceId) =>
+  handleInvestigate(request, { limiter, llmLimiter, llmBudget, runtime: getRuntime, observe: investigationObserver(traceId) }),
+);

@@ -2,6 +2,7 @@ import { getCase } from "@/lib/data";
 import { createRateLimiter, enforceRateLimit, HttpError, json, jsonError, readJson } from "@/lib/http/guard";
 import { loadModel } from "@/lib/model";
 import { ScoreRequest, type ScoreResponse } from "@/lib/model/api";
+import { observed } from "@/lib/obs/http";
 
 /** 45 overrides with long names and full-precision numbers still fit in 4 KB. */
 const MAX_BODY_BYTES = 4096;
@@ -12,7 +13,7 @@ const ONE_MINUTE_MS = 60_000;
 const limiter = createRateLimiter({ limit: MAX_REQUESTS_PER_MINUTE, windowMs: ONE_MINUTE_MS });
 
 /** Score a stored case, and optionally the same case with some features overridden, for what-if. */
-export async function POST(request: Request): Promise<Response> {
+export const POST = observed("/api/score", async (request) => {
   try {
     enforceRateLimit(request, limiter);
     const { caseId, overrides = {} } = await readJson(request, ScoreRequest, MAX_BODY_BYTES);
@@ -34,4 +35,4 @@ export async function POST(request: Request): Promise<Response> {
     if (!(error instanceof HttpError)) console.error("score failed", error);
     return jsonError(error);
   }
-}
+});
