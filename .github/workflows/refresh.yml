@@ -7,9 +7,10 @@ name: refresh-sanctions
 # opened, when a list shrinks by more than 10 percent against the committed index or when any
 # validation step fails.
 #
-# Repository setting needed: Settings > Actions > General > "Allow GitHub Actions to create and
-# approve pull requests". Pull requests opened with GITHUB_TOKEN do not start the ci workflow, so
-# the validation that matters for this data runs inside this job.
+# Opening the pull request needs Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests". Without it the branch is still pushed and the run summary links to the
+# page that opens the pull request. Pull requests opened with GITHUB_TOKEN do not start the ci
+# workflow, so the validation that matters for this data runs inside this job.
 on:
   schedule:
     - cron: "17 5 * * 1"
@@ -149,5 +150,11 @@ jobs:
             echo "a pull request is already open, the bot branch was updated"
             exit 0
           fi
-          gh pr create --base "$BASE_BRANCH" --head "$BOT_BRANCH" \
-            --title "chore(data): weekly sanctions refresh" --body-file "$RUNNER_TEMP/pr-body.txt"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$BOT_BRANCH" \
+            --title "chore(data): weekly sanctions refresh" --body-file "$RUNNER_TEMP/pr-body.txt" 2> "$RUNNER_TEMP/pr-error.txt"; then
+            cat "$RUNNER_TEMP/pr-error.txt"
+            grep -q "not permitted to create or approve pull requests" "$RUNNER_TEMP/pr-error.txt" || exit 1
+            compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE_BRANCH...$BOT_BRANCH?expand=1"
+            echo "::warning::This repository does not let Actions open pull requests. The bot branch is updated; open it by hand: $compare"
+            echo "Open the pull request: $compare" >> "$GITHUB_STEP_SUMMARY"
+          fi

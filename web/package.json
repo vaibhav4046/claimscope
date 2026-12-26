@@ -10,7 +10,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:style": "node ../scripts/check-style.mjs",
-    "eval": "tsx scripts/run-eval.ts"
+    "eval": "tsx scripts/run-eval.ts",
+    "eval:gate": "tsx scripts/eval-gate.ts",
+    "feedback:export": "tsx scripts/export-feedback.ts",
+    "eval:llm": "tsx scripts/eval-llm.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.115",

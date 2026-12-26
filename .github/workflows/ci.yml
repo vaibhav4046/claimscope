@@ -53,7 +53,39 @@ jobs:
       - run: pnpm test
         env:
           REQUIRE_ARTIFACTS: "1"
+      - name: Eval gate (decisions, retrieval, faithfulness, reviewed corrections)
+        run: pnpm eval:gate
       - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: End-to-end and WCAG 2.2 AA checks
+        run: pnpm exec playwright test
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image and wait until it is healthy
+        run: docker compose up --build --detach --wait --wait-timeout 120
+      - name: Check health and one investigation
+        run: |
+          curl --fail --silent http://127.0.0.1:3000/api/health
+          curl --fail --silent -H "content-type: application/json" \
+            -d '{"caseId":"'"$(jq -r '.[0].id' web/data/cases.json)"'"}' \
+            http://127.0.0.1:3000/api/investigate | tail -n 1 | jq -e '.type == "final"'
+      - if: always()
+        run: docker compose logs --tail 100 && docker compose down --volumes
+
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/aws
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
 
   dotnet:
     runs-on: ubuntu-latest

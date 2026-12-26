@@ -42,6 +42,8 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // The Docker image ships the traced server only; Vercel builds without this.
+  ...(process.env.CLAIMSCOPE_STANDALONE === "1" ? { output: "standalone" as const } : {}),
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

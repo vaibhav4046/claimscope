@@ -1,0 +1,23 @@
+# Start the whole app:  docker compose up --build   then open http://localhost:3000
+services:
+  web:
+    build:
+      context: ./web
+    ports:
+      # Loopback only: the review queue below is open to anyone who can reach this port.
+      - "127.0.0.1:3000:3000"
+    environment:
+      CLAIMSCOPE_FEEDBACK_DIR: /var/lib/claimscope
+      CLAIMSCOPE_OPEN_REVIEW: "1"
+      CLAIMSCOPE_REVIEW_TOKEN: ${CLAIMSCOPE_REVIEW_TOKEN:-}
+      CLAIMSCOPE_METRICS: "1"
+      # Optional local model, for example http://host.docker.internal:8080/v1
+      CLAIMSCOPE_LLM_BASE_URL: ${CLAIMSCOPE_LLM_BASE_URL:-}
+      CLAIMSCOPE_LLM_MODEL: ${CLAIMSCOPE_LLM_MODEL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - review-queue:/var/lib/claimscope
+
+volumes:
+  review-queue:
