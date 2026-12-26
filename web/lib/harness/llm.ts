@@ -10,6 +10,10 @@
  *
  * Tool inputs are given to the model as JSON Schema but validated by the executor, not the SDK, so
  * a bad call still reaches the trace and the retry logic instead of dying inside the SDK.
+ *
+ * A hosted model returns the answer as structured output. Many local servers cannot constrain the
+ * output while tools are offered, so there the model is asked for one JSON object as text, which is
+ * parsed with the same schema.
  */
 import { dynamicTool, generateText, isStepCount, jsonSchema, Output, type LanguageModel, type ToolSet } from "ai";
 import { z } from "zod";
@@ -19,6 +23,8 @@ import { noteUntrustedText } from "./guardrails";
 import { injectionPatterns, removeInjected } from "./injection";
 import { instructionsFor, modelView, promptFor } from "./llm-prompt";
 import { noteLine, plainNote } from "./model-note";
+import { log } from "../obs/log";
+import { count } from "../obs/metrics";
 import { decide } from "./policy";
 import { buildReport } from "./report";
 import type { LlmPlanner } from "./run";
@@ -45,6 +51,33 @@ export const LlmAnswer = z.object({
   note: z.string().max(NOTE_INPUT_MAX),
 });
 export type LlmAnswer = z.infer<typeof LlmAnswer>;
+
+export interface PlannerSettings {
+  /** "schema" asks the provider for structured output; "text" parses a JSON object from the reply. */
+  readonly answer?: "schema" | "text";
+  readonly timeoutMs?: number;
+  readonly maxOutputTokens?: number;
+  readonly providerOptions?: Parameters<typeof generateText>[0]["providerOptions"];
+}
+
+export const TEXT_ANSWER_RULE =
+  `When you have finished, reply with one JSON object and nothing else: {"recommendation": "pay" | "request_info" | "refer_siu" | "escalate_human", "note": "at most ${MODEL_NOTE_MAX} characters"}.`;
+
+/** The last JSON object in the reply that is a valid answer. Reasoning blocks are ignored. */
+export function answerFromText(text: string): LlmAnswer {
+  const body = text.replace(/<think>[\s\S]*?<\/think>/g, "");
+  const end = body.lastIndexOf("}");
+  for (let start = body.lastIndexOf("{", end); start !== -1; start = body.lastIndexOf("{", start - 1)) {
+    try {
+      const parsed = LlmAnswer.safeParse(JSON.parse(body.slice(start, end + 1)));
+      if (parsed.success) return parsed.data;
+    } catch {
+      // Not an object yet: widen to the next opening brace.
+    }
+    if (start === 0) break;
+  }
+  throw new Error("the model did not reply with a valid JSON answer");
+}
 
 function resultForModel(tool: ToolName, result: CallResult): unknown {
   if (result.ok) return { evidenceId: result.evidenceId, summary: result.summary, result: modelView(result.output, tool) };
@@ -124,20 +157,22 @@ function planText(inv: Investigation, text: string): string | undefined {
   return trimmed.length > PLAN_TEXT_MAX ? `${trimmed.slice(0, PLAN_TEXT_MAX)}...` : trimmed;
 }
 
-async function runModel(inv: Investigation, model: LanguageModel, modelId: string): Promise<InvestigationReport> {
+async function runModel(inv: Investigation, model: LanguageModel, modelId: string, settings: PlannerSettings): Promise<InvestigationReport> {
+  const structured = (settings.answer ?? "schema") === "schema";
   inv.beginPhase();
   const caseId = inv.caseFile.id;
   const result = await generateText({
     model,
-    instructions: instructionsFor(caseId),
+    instructions: structured ? instructionsFor(caseId) : `${instructionsFor(caseId)}\n\n${TEXT_ANSWER_RULE}`,
     prompt: promptFor(caseId),
     tools: toolsFor(inv),
-    output: Output.object({ schema: LlmAnswer }),
+    ...(structured ? { output: Output.object({ schema: LlmAnswer }) } : {}),
+    ...(settings.providerOptions === undefined ? {} : { providerOptions: settings.providerOptions }),
     stopWhen: isStepCount(inv.stepBudget + ANSWER_STEPS),
     maxRetries: 1,
-    maxOutputTokens: MAX_OUTPUT_TOKENS,
+    maxOutputTokens: settings.maxOutputTokens ?? MAX_OUTPUT_TOKENS,
     // The timeout and the caller's cancellation both stop the request and any step after it.
-    abortSignal: AbortSignal.any([AbortSignal.timeout(REQUEST_TIMEOUT_MS), ...(inv.signal === undefined ? [] : [inv.signal])]),
+    abortSignal: AbortSignal.any([AbortSignal.timeout(settings.timeoutMs ?? REQUEST_TIMEOUT_MS), ...(inv.signal === undefined ? [] : [inv.signal])]),
     // When the step budget is spent, withdraw the tools so the model has to answer.
     prepareStep: () => (inv.step() ? undefined : { activeTools: [] }),
     onStepEnd: (step) => {
@@ -145,10 +180,15 @@ async function runModel(inv: Investigation, model: LanguageModel, modelId: strin
       if (text !== undefined) inv.annotate(text);
     },
   });
-  return reportFrom(inv, LlmAnswer.parse(result.output), modelId);
+  const { inputTokens = 0, outputTokens = 0 } = result.totalUsage;
+  count("claimscope_llm_tokens_total", { kind: "input" }, inputTokens);
+  count("claimscope_llm_tokens_total", { kind: "output" }, outputTokens);
+  log("info", "llm_usage", { case_id: caseId, model: modelId, input_tokens: inputTokens, output_tokens: outputTokens, steps: result.steps.length });
+  const answer = structured ? LlmAnswer.parse((result as { output: unknown }).output) : answerFromText(result.text);
+  return reportFrom(inv, answer, modelId);
 }
 
 /** Wrap a language model as a planner. */
-export function plannerFor(model: LanguageModel, modelId: string): LlmPlanner {
-  return { modelId, run: (inv) => runModel(inv, model, modelId) };
+export function plannerFor(model: LanguageModel, modelId: string, settings: PlannerSettings = {}): LlmPlanner {
+  return { modelId, run: (inv) => runModel(inv, model, modelId, settings) };
 }
