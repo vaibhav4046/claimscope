@@ -32,7 +32,7 @@ function caseFindings(a: Assessment): Finding[] {
   if (view === undefined) return [];
   const { caseId, claimType, amountClaimed, lossDate } = view.out;
   const kind = claimType.replaceAll("_", " ");
-  return [{ statement: `Claim ${caseId} is a ${kind} claim for ${fmtGbp(amountClaimed)} with a loss date of ${lossDate}.`, severity: "info", evidenceIds: [view.id] }];
+  return [{ statement: `Claim ${caseId} is ${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind} claim for ${fmtGbp(amountClaimed)} with a loss date of ${lossDate}.`, severity: "info", evidenceIds: [view.id] }];
 }
 
 function modelFindings(a: Assessment): Finding[] {
