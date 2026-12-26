@@ -270,7 +270,7 @@ Current state of those checks: 626 Python tests, 1,516 web tests and 392 .NET te
 
 ## Deploy
 
-Two targets exist. The AWS one is written and validated, and has not been applied.
+Two targets exist. The AWS one has not been applied. CI runs `terraform fmt` and `terraform validate` on it.
 
 **AWS (`infra/aws`)**: ECS Fargate behind an application load balancer in `eu-west-2`, with health checks, a deployment circuit breaker, CPU autoscaling and 30-day logs. It keeps no review queue, because tasks do not share a disk. Set `certificate_arn` for HTTPS.
 

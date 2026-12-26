@@ -1,0 +1,334 @@
+{
+  "generatedAt": "2026-12-26T19:43:34.531Z",
+  "harness": {
+    "split": "test",
+    "cases": 2244,
+    "system": {
+      "accuracy": {
+        "value": 0.9475508894733127,
+        "low": 0.9358534878833812,
+        "high": 0.9570498135656929,
+        "n": 2244
+      },
+      "referralPrecision": {
+        "value": 0.9595113263144771,
+        "low": 0.9183974289063992,
+        "high": 0.9911522401534816,
+        "n": 376
+      },
+      "referralRecall": {
+        "value": 0.237594649026887,
+        "low": 0.20188332413504886,
+        "high": 0.2755049136285442,
+        "n": 907
+      },
+      "firmShare": {
+        "value": 0.9368185148797333,
+        "low": 0.9246767247460626,
+        "high": 0.9468226481849342,
+        "n": 2244
+      },
+      "firmAccuracy": {
+        "value": 0.9964581650559422,
+        "low": 0.9953093574929845,
+        "high": 0.997472089454375,
+        "n": 1495
+      },
+      "honestReferred": {
+        "value": 0.00040128584483686716,
+        "low": 0.00007962062680079786,
+        "high": 0.0008300483309051463,
+        "n": 1337
+      }
+    },
+    "baseline": {
+      "accuracy": {
+        "value": 0.9701855832117864,
+        "low": 0.9660754532601139,
+        "high": 0.97384990787627,
+        "n": 2244
+      },
+      "referralPrecision": {
+        "value": 0.99106672518198,
+        "low": 0.9861589207553274,
+        "high": 0.9952711822185194,
+        "n": 544
+      },
+      "referralRecall": {
+        "value": 0.5546250462234819,
+        "low": 0.5073024530618795,
+        "high": 0.6012411516643411,
+        "n": 907
+      },
+      "firmShare": {
+        "value": 0.9674083121058639,
+        "low": 0.9630896050623782,
+        "high": 0.9713980159229116,
+        "n": 2244
+      },
+      "firmAccuracy": {
+        "value": 0.9959294827018381,
+        "low": 0.9946558393467901,
+        "high": 0.9969494822347854,
+        "n": 1766
+      },
+      "honestReferred": {
+        "value": 0.00020009720277450313,
+        "low": 0.00010784356949556997,
+        "high": 0.0003044903297981444,
+        "n": 1337
+      }
+    },
+    "latencyMs": {
+      "p50": 4.133700000000317,
+      "p95": 9.6257999999998
+    }
+  },
+  "retrieval": {
+    "tune": {
+      "system": {
+        "answerable": 164,
+        "outOfScope": 57,
+        "recallAt1": {
+          "value": 0.45121951219512196,
+          "low": 0.3780487804878049,
+          "high": 0.5304878048780488,
+          "n": 164
+        },
+        "recallAt5": {
+          "value": 0.6951219512195121,
+          "low": 0.6219512195121951,
+          "high": 0.7621951219512195,
+          "n": 164
+        },
+        "mrr": {
+          "value": 0.5559794127860235,
+          "low": 0.49322622032379054,
+          "high": 0.6178505909778875,
+          "n": 164
+        },
+        "ndcgAt5": {
+          "value": 0.5489805767007656,
+          "low": 0.4855457195250635,
+          "high": 0.6113130231197131,
+          "n": 164
+        },
+        "rejectedOutOfScope": {
+          "value": 0.631578947368421,
+          "low": 0.5087719298245614,
+          "high": 0.7543859649122807,
+          "n": 57
+        },
+        "answeredAnswerable": {
+          "value": 0.9085365853658537,
+          "low": 0.8597560975609756,
+          "high": 0.9512195121951219,
+          "n": 164
+        },
+        "latencyMs": {
+          "p50": 0.2690999999977066,
+          "p95": 0.5529999999998836
+        }
+      },
+      "baseline": {
+        "answerable": 164,
+        "outOfScope": 57,
+        "recallAt1": {
+          "value": 0.3719512195121951,
+          "low": 0.3048780487804878,
+          "high": 0.4451219512195122,
+          "n": 164
+        },
+        "recallAt5": {
+          "value": 0.6097560975609756,
+          "low": 0.5365853658536586,
+          "high": 0.6890243902439024,
+          "n": 164
+        },
+        "mrr": {
+          "value": 0.4822389454609598,
+          "low": 0.418724081265023,
+          "high": 0.5487488803495689,
+          "n": 164
+        },
+        "ndcgAt5": {
+          "value": 0.46772660078201167,
+          "low": 0.40570677523701953,
+          "high": 0.5331040553881179,
+          "n": 164
+        },
+        "rejectedOutOfScope": {
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "n": 57
+        },
+        "answeredAnswerable": {
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "n": 164
+        },
+        "latencyMs": {
+          "p50": 1.085800000000745,
+          "p95": 2.297500000000582
+        }
+      }
+    },
+    "heldOut": {
+      "system": {
+        "answerable": 79,
+        "outOfScope": 28,
+        "recallAt1": {
+          "value": 0.43037974683544306,
+          "low": 0.3291139240506329,
+          "high": 0.5443037974683544,
+          "n": 79
+        },
+        "recallAt5": {
+          "value": 0.6835443037974683,
+          "low": 0.5822784810126582,
+          "high": 0.7848101265822784,
+          "n": 79
+        },
+        "mrr": {
+          "value": 0.5555733442292404,
+          "low": 0.4643073206680802,
+          "high": 0.641956728222551,
+          "n": 79
+        },
+        "ndcgAt5": {
+          "value": 0.5572313122818554,
+          "low": 0.4643101798352737,
+          "high": 0.6468802003210687,
+          "n": 79
+        },
+        "rejectedOutOfScope": {
+          "value": 0.6071428571428571,
+          "low": 0.42857142857142855,
+          "high": 0.7857142857142857,
+          "n": 28
+        },
+        "answeredAnswerable": {
+          "value": 0.9493670886075949,
+          "low": 0.8987341772151899,
+          "high": 0.9873417721518988,
+          "n": 79
+        },
+        "latencyMs": {
+          "p50": 0.33889999999883,
+          "p95": 0.889100000000326
+        }
+      },
+      "baseline": {
+        "answerable": 79,
+        "outOfScope": 28,
+        "recallAt1": {
+          "value": 0.3291139240506329,
+          "low": 0.22784810126582278,
+          "high": 0.43037974683544306,
+          "n": 79
+        },
+        "recallAt5": {
+          "value": 0.569620253164557,
+          "low": 0.45569620253164556,
+          "high": 0.6835443037974683,
+          "n": 79
+        },
+        "mrr": {
+          "value": 0.45433292582393453,
+          "low": 0.36416575967046255,
+          "high": 0.5455966809499687,
+          "n": 79
+        },
+        "ndcgAt5": {
+          "value": 0.4535194080669264,
+          "low": 0.357745875131546,
+          "high": 0.5479188466089565,
+          "n": 79
+        },
+        "rejectedOutOfScope": {
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "n": 28
+        },
+        "answeredAnswerable": {
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "n": 79
+        },
+        "latencyMs": {
+          "p50": 0.5878000000011525,
+          "p95": 1.0531000000009954
+        }
+      }
+    }
+  },
+  "faithfulness": {
+    "reports": 300,
+    "verifierFalseAlarms": 0,
+    "baselineFalseAlarms": 0,
+    "rows": [
+      {
+        "mutation": "number_changed",
+        "reports": 300,
+        "verifierCaught": 300,
+        "baselineCaught": 300
+      },
+      {
+        "mutation": "meaning_reversed",
+        "reports": 300,
+        "verifierCaught": 300,
+        "baselineCaught": 0
+      },
+      {
+        "mutation": "finding_invented",
+        "reports": 300,
+        "verifierCaught": 300,
+        "baselineCaught": 0
+      },
+      {
+        "mutation": "severity_changed",
+        "reports": 300,
+        "verifierCaught": 300,
+        "baselineCaught": 0
+      },
+      {
+        "mutation": "evidence_swapped",
+        "reports": 300,
+        "verifierCaught": 300,
+        "baselineCaught": 0
+      },
+      {
+        "mutation": "summary_rewritten",
+        "reports": 300,
+        "verifierCaught": 300,
+        "baselineCaught": 0
+      },
+      {
+        "mutation": "recommendation_flipped",
+        "reports": 300,
+        "verifierCaught": 300,
+        "baselineCaught": 0
+      },
+      {
+        "mutation": "law_invented",
+        "reports": 269,
+        "verifierCaught": 269,
+        "baselineCaught": 0
+      },
+      {
+        "mutation": "step_added",
+        "reports": 300,
+        "verifierCaught": 300,
+        "baselineCaught": 0
+      }
+    ]
+  },
+  "feedback": {
+    "cases": 0,
+    "satisfied": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "min": {
+    "harness.system.accuracy.value": 0.946,
+    "harness.system.referralPrecision.value": 0.958,
+    "harness.system.referralRecall.value": 0.236,
+    "harness.system.firmAccuracy.value": 0.995,
+    "retrieval.tune.system.recallAt5.value": 0.694,
+    "retrieval.tune.system.mrr.value": 0.554,
+    "retrieval.tune.system.ndcgAt5.value": 0.547,
+    "retrieval.tune.system.rejectedOutOfScope.value": 0.63,
+    "retrieval.tune.system.answeredAnswerable.value": 0.907,
+    "feedback.satisfied": 0,
+    "faithfulness.rows.0.verifierCaught": 300,
+    "faithfulness.rows.1.verifierCaught": 300,
+    "faithfulness.rows.2.verifierCaught": 300,
+    "faithfulness.rows.3.verifierCaught": 300,
+    "faithfulness.rows.4.verifierCaught": 300,
+    "faithfulness.rows.5.verifierCaught": 300,
+    "faithfulness.rows.6.verifierCaught": 300,
+    "faithfulness.rows.7.verifierCaught": 269,
+    "faithfulness.rows.8.verifierCaught": 300
+  },
+  "max": {
+    "harness.system.honestReferred.value": 0.002,
+    "faithfulness.verifierFalseAlarms": 0
+  }
+}
