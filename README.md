@@ -26,7 +26,33 @@ The compose file binds to 127.0.0.1 only, so its review queue needs no token. No
 
 ## Measured results
 
-{{RESULTS}}
+Run `pnpm eval:gate` in `web/` to reproduce these. The full report, with 95% bootstrap intervals, is `web/data/quality.json` and the Evals page.
+
+**Decisions on 2,244 held-out test claims** (simulated claims, weighted to the 2024 test population)
+
+| Measure | ClaimScope | Model band alone |
+| --- | --- | --- |
+| Recommendation is an acceptable action | 94.8% | 97.0% |
+| Referrals that were fraud | 96.0% | 99.1% |
+| Fraud that was referred | 23.8% | 55.5% |
+| Honest claims referred | 0.0% | 0.0% |
+
+**The model alone beats the harness on three of these rows.** The harness refers a claim only when two different kinds of evidence agree, so a claim that only the score marks is queried or escalated instead. The rule stays because a referral affects a real person, and because this model was trained on patterns that the simulator planted, so its score here is far better than a real one would be. The cost of the rule is now measured, and it is the first thing to revisit with real data.
+
+**Statute search on 107 held-out questions** (every setting was chosen on the other 221)
+
+| Measure | ClaimScope | Plain BM25 |
+| --- | --- | --- |
+| Gold statute first | 43.0% | 32.9% |
+| Gold statute in the top five | 68.4% | 57.0% |
+| nDCG at five | 55.7% | 45.4% |
+| Off-topic questions refused | 60.7% | 0.0% |
+
+**Unfaithful reports.** 300 real reports were corrupted nine ways, 2,669 corrupted copies in all. The verifier rejected 2,669 of them and 0 of the untouched reports. A check that only asks whether cited numbers and ids exist rejected 300. The verifier rebuilds each report from its evidence, so this result follows from its design; the test guards that design.
+
+**Latency** on the development laptop: one playbook investigation takes 4.1 ms at the median and 9.6 ms at the 95th percentile, one statute search 0.3 ms.
+
+**Tried and rejected** (tune questions only): query expansion (RM3) made ranking worse. Character n-gram fusion gained 2.5 points of recall at five on 164 questions, which is within noise. A learned refusal gate refused 49 of 57 off-topic questions in cross-validation, but it did so by question length, because the off-topic questions in this set are short. The current gate shares that weakness: with the off-topic questions doubled in length it refuses 22 of 57, not 36.
 
 ## What is in it
 
@@ -159,7 +185,7 @@ Evaluated on a population-weighted sample of 2,244 test-split cases using the de
 
 Read the recall number first. The policy sends a claim to SIU only when at least two distinct strong signal families agree, so it favours precision. In the sample, 453 of 907 fraud cases ended as a request for information, 367 as a referral, 26 as an escalation and 61 as a pay. A person decides every case.
 
-Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 101 of 101 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner, which has only been exercised with a mock model in tests.
+Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 101 of 101 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner, which is tested with a mock model and with a fake OpenAI-compatible server, and has not yet been measured with a real model.
 
 ## Review loop
 
@@ -202,7 +228,7 @@ Logs are one JSON object per line. Each request line carries a trace id (from `t
 ## Harness design
 
 - **Tools** (typed with zod, pure over the loaded artifacts): `get_case`, `score_claim`, `run_scenarios`, `ring_report`, `verify_collision`, `plausibility`, `screen_payee`, `similar_claims`, `search_law`, `draft_referral`, `request_human_review`.
-- **Planners:** a deterministic playbook that always works, and an LLM planner (AI SDK tool calling through the Vercel AI Gateway) that falls back to the playbook on any error. The LLM chooses investigation steps. Policy owns the decision: the verifier rejects any recommendation that differs from the policy applied to the evidence, and an LLM run that skips a mandatory tool falls back to the playbook. A report is always built by a pure function from the evidence ledger. Any model text is one capped plain line, shown as an unverified note.
+- **Planners:** a deterministic playbook that always works, and an LLM planner (AI SDK tool calling through the Vercel AI Gateway, the Anthropic API or a local OpenAI-compatible server) that falls back to the playbook on any error. The LLM chooses investigation steps. Policy owns the decision: the verifier rejects any recommendation that differs from the policy applied to the evidence, and an LLM run that skips a mandatory tool falls back to the playbook. A report is always built by a pure function from the evidence ledger. Any model text is one capped plain line, shown as an unverified note. `pnpm eval:llm` measures a real model on a fixed, seeded sample of 100 test claims: how often the harness accepts the run, why it falls back, and what the model itself recommended.
 - **Guardrails:** narratives, documents, names and places are passed only as quoted data and scanned for instruction-like text. Recommendations are limited to pay, request_info, refer_siu and escalate_human, and never a denial. `refer_siu` needs two distinct strong signal families. Weak-link-only rings never count as strong. A name collision with mismatching identifiers never counts as strong. A confirmed sanctions hit goes to `escalate_human`. `requiresHumanApproval` is always true. Step, tool-call and spend budgets apply across planner phases, and a cancelled request stops further work.
 
 ## .NET scoring service
@@ -266,7 +292,7 @@ cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && pnpm eval:gate && 
 cd dotnet && dotnet test && dotnet format --verify-no-changes
 ```
 
-Current state of those checks: 626 Python tests, 1,516 web tests and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README.
+Current state of those checks: 626 Python tests (8 need data files that are not committed), 1,538 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README.
 
 ## Deploy
 
@@ -282,13 +308,14 @@ docker build -t "$(terraform output -raw repository_url):$TAG" ../../web && dock
 terraform apply -var image_tag=$TAG
 ```
 
-**Vercel**: the app is in `web/`. From that folder: `vercel deploy --prod`. The data artifacts in `web/data` are committed and shipped with the server functions (`outputFileTracingIncludes`). The LLM planner needs the Vercel AI Gateway, which needs a payment method on the Vercel account. Without it, every investigation uses the deterministic playbook. The weekly workflow `.github/workflows/refresh.yml` rebuilds the sanctions index and opens a pull request when the official lists change; the repository setting "Allow GitHub Actions to create pull requests" must be on for that step.
+**Vercel**: the app is in `web/`. From that folder: `vercel deploy --prod`. The data artifacts in `web/data` are committed and shipped with the server functions (`outputFileTracingIncludes`). The LLM planner needs the Vercel AI Gateway, which needs a payment method on the Vercel account. Without it, every investigation uses the deterministic playbook. The weekly workflow `.github/workflows/refresh.yml` rebuilds the sanctions index and opens a pull request when the official lists change. When the repository does not let Actions open pull requests, it pushes the branch and links to it in the run summary.
 
 ## Layout
 
 ```
 pipeline/src/claimscope/   stats19, simulate, aml, law, models, fetch, manifest
 pipeline/tests/            626 tests
+web/e2e/                   Playwright and WCAG 2.2 AA checks
 dotnet/src/                ClaimScope.Scoring (scorer), ClaimScope.Api (HTTP)
 dotnet/tests/              xUnit: parity with the golden vectors and stored cases
 web/app/                   pages and API routes
