@@ -17,6 +17,7 @@ import {
   Scorecard,
   Stats19Summary,
 } from "@/lib/contracts";
+import { QualityReport } from "@/lib/quality/report";
 
 const DATA_DIR = join(__dirname, "..", "data");
 const REQUIRED = process.env.REQUIRE_ARTIFACTS === "1";
@@ -35,6 +36,7 @@ const ARTIFACTS: ReadonlyArray<readonly [string, z.ZodType]> = [
   ["law_chunks.json", z.array(LawChunk)],
   ["law_index.json", LawIndex],
   ["scorecard.json", Scorecard],
+  ["quality.json", QualityReport],
 ];
 
 function readArtifact(name: string): unknown {

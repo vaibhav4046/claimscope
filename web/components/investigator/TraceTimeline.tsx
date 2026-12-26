@@ -105,7 +105,7 @@ function ToolItem({ row }: { row: ToolRow }) {
 const OUTCOME_STYLE = {
   pass: { icon: "check", tag: "border-ok bg-ok-wash text-ok", marker: "bg-ok" },
   warn: { icon: "alert", tag: "border-dashed border-ink-3 bg-paper-2 text-ink", marker: "border border-dashed border-ink bg-paper" },
-  block: { icon: "close", tag: "border-signal bg-signal-wash font-bold text-signal-ink", marker: "bg-signal" },
+  block: { icon: "close", tag: "border-signal bg-signal-wash font-semibold text-signal-ink", marker: "bg-signal" },
 } as const satisfies Record<GuardrailRow["outcome"], { icon: IconName; tag: string; marker: string }>;
 
 /** Only quoted text in an instruction-like finding is untrusted text the harness flagged. */

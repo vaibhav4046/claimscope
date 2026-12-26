@@ -36,7 +36,7 @@ function PlannerOption({
 }) {
   const id = useId();
   return (
-    <label className="flex cursor-pointer gap-3 border border-s-4 border-rule-strong border-s-transparent bg-raised p-3 has-[:checked]:border-ink has-[:checked]:bg-paper-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70">
+    <label className="flex cursor-pointer gap-3 border border-rule-strong bg-raised p-3 has-[:checked]:border-ink has-[:checked]:bg-paper-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70">
       <input
         type="radio"
         name="planner"
