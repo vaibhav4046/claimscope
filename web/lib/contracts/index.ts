@@ -8,3 +8,4 @@ export * from "./harness";
 export * from "./metrics";
 export * from "./manifest";
 export type * from "./tools";
+export * from "./feedback";
