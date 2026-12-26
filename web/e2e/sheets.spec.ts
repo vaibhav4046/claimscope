@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { fontsReady } from "./support";
 
-test.describe("overview", () => {
+test.describe("road data", () => {
   test("opens with the collision map, the claims-book disclosure and the live sanctions panel", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/context");
     await expect(page.getByRole("img", { name: /^Map of Great Britain drawn only from police-recorded collisions/ })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "The claims book is simulated" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: /Sanctions lists, as of this build/ })).toBeVisible();

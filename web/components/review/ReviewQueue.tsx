@@ -88,22 +88,25 @@ function TokenForm({ wrong, onToken }: { wrong: boolean; onToken: (token: string
   );
 }
 
+/** What the page should show for this token. It never throws. */
+function readQueue(token: string): Promise<View> {
+  return fetch("/api/feedback", { headers: headers(token), cache: "no-store" })
+    .then(async (response): Promise<View> => {
+      const body = (await response.json()) as { items?: Feedback[]; error?: string };
+      if (response.ok && body.items) return { step: "ready", items: body.items };
+      if (response.status === 401) return { step: "token", wrong: token !== "" };
+      return { step: "off", reason: body.error ?? `the server answered ${response.status}` };
+    })
+    .catch((): View => ({ step: "off", reason: "the server could not be reached" }));
+}
+
 export function ReviewQueue() {
   const [token, setToken] = useState("");
   const [view, setView] = useState<View>({ step: "loading" });
   const [problem, setProblem] = useState("");
 
-  const load = useCallback(async (using: string) => {
-    try {
-      const response = await fetch("/api/feedback", { headers: headers(using), cache: "no-store" });
-      const body = (await response.json()) as { items?: Feedback[]; error?: string };
-      if (response.ok && body.items) setView({ step: "ready", items: body.items });
-      else if (response.status === 401) setView({ step: "token", wrong: using !== "" });
-      else setView({ step: "off", reason: body.error ?? `the server answered ${response.status}` });
-    } catch {
-      setView({ step: "off", reason: "the server could not be reached" });
-    }
-  }, []);
+  // Promise callbacks, not await: the state update then runs later, never inside the calling effect.
+  const load = useCallback((using: string) => readQueue(using).then(setView), []);
 
   useEffect(() => {
     void load("");

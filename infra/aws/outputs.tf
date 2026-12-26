@@ -4,6 +4,6 @@ output "url" {
 }
 
 output "repository_url" {
-  description = "Push the image here before the first apply of the service."
+  description = "Create this first (apply -target=aws_ecr_repository.web), push the image, then apply the rest."
   value       = aws_ecr_repository.web.repository_url
 }

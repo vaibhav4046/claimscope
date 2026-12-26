@@ -18,6 +18,6 @@ test("a finding marked wrong reaches the review queue and can be accepted", asyn
   await page.goto("/review");
   await expect(page.getByText("The reviewer should check this.").first()).toBeVisible();
   await page.getByRole("button", { name: /^Accept FB-/ }).first().click();
-  await expect(page.getByText("Accepted").first()).toBeVisible();
+  await expect(page.getByText("Accepted", { exact: true }).first()).toBeVisible();
   await expectNoAxeViolations(page);
 });

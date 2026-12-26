@@ -22,7 +22,7 @@ import type { CallResult, Investigation } from "./executor";
 import { noteUntrustedText } from "./guardrails";
 import { injectionPatterns, removeInjected } from "./injection";
 import { instructionsFor, modelView, promptFor } from "./llm-prompt";
-import { noteLine, plainNote } from "./model-note";
+import { MODEL_NOTE_MAX, noteLine, plainNote } from "./model-note";
 import { log } from "../obs/log";
 import { count } from "../obs/metrics";
 import { decide } from "./policy";

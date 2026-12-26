@@ -24,7 +24,9 @@ const CSP = [
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "upgrade-insecure-requests",
+  // Every source above is this origin, so this only matters on a host that is always HTTPS. The
+  // container image may sit behind a plain HTTP load balancer, where it would block every asset.
+  ...(process.env.CLAIMSCOPE_STANDALONE === "1" ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const SECURITY_HEADERS = [

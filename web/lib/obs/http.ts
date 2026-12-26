@@ -28,7 +28,8 @@ export function observed(route: string, handler: Handler): (request: Request) =>
     const status = String(response.status);
     count("claimscope_http_requests_total", { route, status });
     observeMs("claimscope_http_request_duration_ms", ms, { route });
-    log(response.status >= 500 ? "error" : "info", "request", { route, method: request.method, status: response.status, ms, trace_id: traceId });
+    // The handler has already logged the cause of a 5xx as an error; this line is the request record.
+    log(response.status >= 500 ? "warn" : "info", "request", { route, method: request.method, status: response.status, ms, trace_id: traceId });
     response.headers.set("x-trace-id", traceId);
     return response;
   };

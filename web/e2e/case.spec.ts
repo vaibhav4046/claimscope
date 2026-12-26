@@ -79,7 +79,8 @@ test.describe("investigator", () => {
     await expect(page.locator("#evidence-E1")).toBeFocused();
 
     await page.getByRole("button", { name: "Approve recommendation" }).click();
-    await expect(page.getByText("Recorded here only, not sent anywhere")).toBeVisible();
+    // Decisions now go to the review queue, which the server under test keeps.
+    await expect(page.getByText(/^Saved to the review queue as FB-/)).toBeVisible();
     await expect(page.getByText(/ClaimScope has not paid, declined or referred anything/)).toBeVisible();
     await page.getByRole("button", { name: "Change decision" }).click();
     await expect(page.getByRole("button", { name: "Override with my own decision" })).toBeVisible();

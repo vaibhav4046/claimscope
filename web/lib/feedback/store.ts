@@ -3,7 +3,7 @@
  * ponytail: one file on one instance's disk, read in full per request. Move to Postgres when there
  * is more than one instance or the file passes a few thousand lines.
  */
-import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { join, resolve } from "node:path";
 import { z } from "zod";
@@ -11,7 +11,9 @@ import { Feedback, FeedbackDecision, type FeedbackSubmission } from "../contract
 import { IsoDateTime } from "../contracts/common";
 import { log } from "../obs/log";
 
-export const MAX_ITEMS = 5000;
+/** Submissions need no token, so both the open backlog and the file on disk are bounded. */
+export const MAX_PENDING = 1000;
+export const MAX_BYTES = 5 * 1024 * 1024;
 
 const Line = z.discriminatedUnion("type", [
   z.object({ type: z.literal("submitted"), item: Feedback }),
@@ -64,10 +66,20 @@ export function fileStore(dir: string, now: () => Date = () => new Date()): Feed
     appendFileSync(path, `${JSON.stringify(line)}\n`, "utf8");
   }
 
+  function full(): boolean {
+    let bytes = 0;
+    try {
+      bytes = statSync(path).size;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+    return bytes >= MAX_BYTES || [...read().values()].filter((item) => item.status === "pending").length >= MAX_PENDING;
+  }
+
   return {
     list: () => [...read().values()],
     submit(submission) {
-      if (read().size >= MAX_ITEMS) return null;
+      if (full()) return null;
       const item: Feedback = {
         ...submission,
         id: `FB-${randomBytes(6).toString("hex")}`,
