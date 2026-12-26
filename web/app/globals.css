@@ -341,6 +341,13 @@
     color: var(--ink-2);
   }
 
+  /* Secondary actions inside a row, such as rating a finding. 32px keeps the WCAG 2.2 target size. */
+  .btn-small {
+    min-height: 2rem;
+    padding: 0.2rem 0.6rem;
+    font-size: var(--text-xs);
+  }
+
   .btn-signal {
     border-color: var(--signal);
     background: var(--signal);

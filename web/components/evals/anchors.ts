@@ -25,6 +25,10 @@ export const ANCHOR = {
   lawRetrieval: "law-retrieval",
   lawKinds: "law-kinds",
   lawActs: "law-acts",
+  quality: "quality",
+  qualityDecisions: "quality-decisions",
+  qualitySearch: "quality-search",
+  qualityFaithful: "quality-faithful",
 } as const;
 
 export interface JumpLink {
@@ -64,4 +68,5 @@ export const JUMP_LINKS: readonly JumpLink[] = [
   },
   { id: ANCHOR.aml, label: "AML screening" },
   { id: ANCHOR.law, label: "Law retrieval" },
+  { id: ANCHOR.quality, label: "Quality gate" },
 ];

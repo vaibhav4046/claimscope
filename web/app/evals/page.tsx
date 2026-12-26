@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EvalsBody } from "@/components/evals/EvalsBody";
 import { SheetSkeleton } from "@/components/ui/States";
-import { DataError, getAmlMetrics, getLawMetrics, getModelMetrics, getScorecard } from "@/lib/data";
+import { DataError, getAmlMetrics, getLawMetrics, getModelMetrics, getQuality, getScorecard } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Evals",
@@ -30,6 +30,7 @@ function EvalsContent() {
       models={attempt(getModelMetrics)}
       aml={attempt(getAmlMetrics)}
       law={attempt(getLawMetrics)}
+      quality={getQuality()}
     />
   );
 }

@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState, type FormEvent, type RefObject } from "react";
 import { Field } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
-import { RECOMMENDATIONS, type Recommendation } from "@/lib/contracts";
+import { RECOMMENDATIONS, type Planner, type Recommendation } from "@/lib/contracts";
+import { sendFeedback, type SendResult } from "@/lib/feedback/client";
 import { formatDateTime } from "@/lib/format";
 import { checkOverride, describeDecision, type Decision } from "./decision";
 import { OUTCOME_LABELS, RECOMMENDATION_LABELS } from "./reportCopy";
 
 /**
- * The human step. Choices are held in React state and nowhere else: no request is made, nothing is
- * stored, nothing is paid, declined or referred. The copy says so before and after the choice.
+ * The human step. The choice is sent to the review queue when the server keeps one, so a reviewer
+ * can turn it into an eval case. Nothing is paid, declined or referred either way, and the copy
+ * says so before and after the choice.
  */
 
 interface ControlProps<T> {
@@ -55,6 +57,7 @@ function ReasonBox({ value, onChange, error, controlRef }: ControlProps<HTMLText
           ref={controlRef}
           required
           rows={3}
+          maxLength={500}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           aria-invalid={invalid}
@@ -99,23 +102,34 @@ function OverrideForm({ onRecord, onCancel }: { onRecord: (outcome: Recommendati
   );
 }
 
-function Recorded({ decision, recommended, onChange }: { decision: Decision; recommended: Recommendation; onChange: () => void }) {
+interface RecordedProps {
+  decision: Decision;
+  recommended: Recommendation;
+  /** Undefined while the request is in flight. */
+  sent: SendResult | undefined;
+  onChange: () => void;
+}
+
+function Recorded({ decision, recommended, sent, onChange }: RecordedProps) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => ref.current?.focus(), []);
   return (
     <section ref={ref} tabIndex={-1} aria-labelledby="decision-title" className="mt-10 border-t border-ink pt-4">
       <div className="border-2 border-dashed border-ink bg-paper-2 p-4">
-        <p className="tag border-dashed text-ink">
+        <p role="status" className="tag border-dashed text-ink">
           <Icon name="shield" size={12} />
-          Recorded here only, not sent anywhere
+          {sent === undefined ? "Saving to the review queue" : sent.ok ? `Saved to the review queue as ${sent.id}` : "Recorded here only, not sent anywhere"}
         </p>
         <h3 id="decision-title" className="mt-2 font-serif text-lg font-medium text-ink">
           {describeDecision(decision, recommended)}
         </h3>
         {decision.kind === "overridden" ? <p className="doc-text mt-2 text-base">Your reason: {decision.reason}</p> : null}
         <p className="mt-3 max-w-[66ch] text-sm font-medium text-ink">
-          Recorded in this browser only. ClaimScope has not paid, declined or referred anything. Reload the page and this record is gone.
+          {sent?.ok
+            ? "A reviewer can turn this into an eval case. ClaimScope has not paid, declined or referred anything."
+            : "Recorded in this browser only. ClaimScope has not paid, declined or referred anything. Reload the page and this record is gone."}
         </p>
+        {sent && !sent.ok ? <p className="mt-1 text-xs text-ink-3">Not saved to the queue: {sent.reason}.</p> : null}
         <p className="num mt-2 text-xs text-ink-3">{formatDateTime(decision.at)}</p>
         <button type="button" className="btn btn-quiet mt-3" onClick={onChange}>
           Change decision
@@ -156,11 +170,24 @@ function ChoiceButtons({ recommendation, overriding, firstChoice, onDecide, onTo
   );
 }
 
-export function ApprovalBar({ recommendation }: { recommendation: Recommendation }) {
+export function ApprovalBar({ caseId, planner, recommendation }: { caseId: string; planner: Planner; recommendation: Recommendation }) {
   const [decision, setDecision] = useState<Decision | null>(null);
+  const [sent, setSent] = useState<SendResult>();
   const [overriding, setOverriding] = useState(false);
   const firstChoice = useRef<HTMLButtonElement>(null);
   const hadDecision = useRef(false);
+  const latestSend = useRef(0);
+
+  function record(next: Decision) {
+    setSent(undefined);
+    setDecision(next);
+    const sequence = ++latestSend.current;
+    const note = next.kind === "overridden" ? next.reason : "";
+    void sendFeedback({ kind: "decision", caseId, planner, recommended: recommendation, outcome: next.outcome, note }).then((result) => {
+      // A slow reply for an earlier choice must not describe the current one.
+      if (latestSend.current === sequence) setSent(result);
+    });
+  }
 
   // Changing a decision brings the choices back; put focus on the first of them.
   useEffect(() => {
@@ -168,7 +195,7 @@ export function ApprovalBar({ recommendation }: { recommendation: Recommendation
     hadDecision.current = decision !== null;
   }, [decision]);
 
-  if (decision) return <Recorded decision={decision} recommended={recommendation} onChange={() => setDecision(null)} />;
+  if (decision) return <Recorded decision={decision} recommended={recommendation} sent={sent} onChange={() => setDecision(null)} />;
 
   return (
     <section aria-labelledby="approval-title" className="mt-10 border-t border-ink pt-4">
@@ -176,8 +203,8 @@ export function ApprovalBar({ recommendation }: { recommendation: Recommendation
         Your decision
       </h3>
       <p className="mt-1 max-w-[66ch] text-sm text-ink-2">
-        ClaimScope recommends and a person decides. These buttons record your choice in this browser only: nothing is paid, declined or
-        referred.
+        ClaimScope recommends and a person decides. Your choice is saved to the review queue when this server keeps one. Nothing is
+        paid, declined or referred.
       </p>
       <p className="mt-3 text-sm text-ink">
         Recommendation on file: <strong className="font-semibold">{RECOMMENDATION_LABELS[recommendation]}</strong>
@@ -186,14 +213,14 @@ export function ApprovalBar({ recommendation }: { recommendation: Recommendation
         recommendation={recommendation}
         overriding={overriding}
         firstChoice={firstChoice}
-        onDecide={setDecision}
+        onDecide={record}
         onToggleOverride={() => setOverriding((open) => !open)}
       />
       {overriding ? (
         <OverrideForm
           onCancel={() => setOverriding(false)}
           onRecord={(outcome, reason) => {
-            setDecision({ kind: "overridden", outcome, reason, at: new Date().toISOString() });
+            record({ kind: "overridden", outcome, reason, at: new Date().toISOString() });
             setOverriding(false);
           }}
         />

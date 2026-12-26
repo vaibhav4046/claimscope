@@ -39,7 +39,7 @@ export function NavLinks() {
 
   return (
     <>
-      <nav aria-label="Sheets" className="hidden h-full md:block">
+      <nav aria-label="Sheets" className="hidden h-full lg:block">
         <ul className="flex h-full items-stretch gap-1">
           {SHEETS.map((sheet) => {
             const current = isCurrent(pathname, sheet.href);
@@ -65,7 +65,7 @@ export function NavLinks() {
       <button
         ref={buttonRef}
         type="button"
-        className="inline-flex h-9 items-center gap-2 rounded-control border border-rule-strong px-3 text-sm font-medium text-ink md:hidden"
+        className="inline-flex h-9 items-center gap-2 rounded-control border border-rule-strong px-3 text-sm font-medium text-ink lg:hidden"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
@@ -78,7 +78,7 @@ export function NavLinks() {
         id={panelId}
         aria-label="Sheets, small screens"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-40 border-b border-rule-strong bg-paper md:hidden"
+        className="absolute inset-x-0 top-full z-40 border-b border-rule-strong bg-paper lg:hidden"
       >
         <ul className="page-frame divide-y divide-rule py-1">
           {SHEETS.map((sheet) => {

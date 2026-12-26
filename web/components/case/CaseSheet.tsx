@@ -25,9 +25,9 @@ export interface CaseSheetProps {
 
 function navItems(hasRing: boolean): SheetNavItem[] {
   return [
+    { id: "investigator", label: "Investigator" },
     { id: "scenarios", label: "Scenarios" },
     { id: "score", label: "Score and what-if" },
-    { id: "investigator", label: "Investigator" },
     { id: "facts", label: "Claim facts" },
     { id: "documents", label: "Documents" },
     { id: "stats19", label: "STATS19 checks" },
@@ -88,13 +88,21 @@ function ScoreSection({ c, specs }: Pick<CaseSheetProps, "c" | "specs">) {
   );
 }
 
-/** Everything on one claim, in the order a reviewer reads it: the score, the evidence, the screen. */
+/** Everything on one claim, in the order a reviewer works it: the score, the investigation, then the evidence. */
 export function CaseSheet({ c, stats, ring, specs }: CaseSheetProps) {
   return (
     <>
       <Header c={c} />
       <ScoreSummary c={c} />
       <SheetNav items={navItems(ring !== null)} />
+      <Section
+        id="investigator"
+        title="Investigator"
+        caption="Plans, calls tools, checks every finding against evidence and writes a report. It recommends. It cannot pay or deny a claim."
+        aside={<Provenance kind="model" />}
+      >
+        <InvestigatorPanel caseId={c.id} />
+      </Section>
       <Section
         id="scenarios"
         title="Scenarios"
@@ -104,14 +112,6 @@ export function CaseSheet({ c, stats, ring, specs }: CaseSheetProps) {
         <ScenarioList scenarios={c.scenarios} />
       </Section>
       <ScoreSection c={c} specs={specs} />
-      <Section
-        id="investigator"
-        title="Investigator"
-        caption="Plans, calls tools, checks every finding against evidence and writes a report. It recommends. It cannot pay or deny a claim."
-        aside={<Provenance kind="model" />}
-      >
-        <InvestigatorPanel caseId={c.id} />
-      </Section>
       <Section id="facts" title="Claim facts" aside={<Provenance kind="simulated" />}>
         <ClaimFacts c={c} />
       </Section>
@@ -147,7 +147,7 @@ export function CaseSheet({ c, stats, ring, specs }: CaseSheetProps) {
       <div className="page-frame mt-16 pb-4">
         <p className="max-w-[70ch] border-t border-rule pt-4 text-sm text-ink-3">
           Every name, address, plate and document on this sheet is synthetic. Nothing here is paid or denied by the system: the
-          buttons in the investigator record a decision in this browser only.
+          buttons in the investigator record a decision for a person to review.
         </p>
       </div>
     </>

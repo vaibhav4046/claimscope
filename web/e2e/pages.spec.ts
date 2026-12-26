@@ -3,7 +3,9 @@ import { plainCase, ringCase } from "./fixtures";
 import { expectNoAxeViolations, fontsReady, horizontalOverflow, watchProblems } from "./support";
 
 const PAGES = [
-  { path: "/", heading: "Overview" },
+  { path: "/", heading: "Desk" },
+  { path: "/context", heading: "Road data" },
+  { path: "/review", heading: "Review" },
   { path: "/triage", heading: "Triage" },
   { path: "/network", heading: "Network" },
   { path: "/screen", heading: "Screen" },

@@ -87,7 +87,7 @@ test.describe("shell", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Sheets" }).click();
     const menu = page.getByRole("navigation", { name: "Sheets, small screens" });
-    await expect(menu.getByRole("link")).toHaveCount(7);
+    await expect(menu.getByRole("link")).toHaveCount(8);
     await menu.getByRole("link", { name: /Method/ }).click();
     await expect(page).toHaveURL(/\/method$/);
     await expect(menu.getByRole("link").first()).toBeHidden();

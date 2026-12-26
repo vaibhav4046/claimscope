@@ -4,6 +4,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { formatInt } from "@/lib/format";
 import { splitModelNote } from "@/lib/harness/model-note";
 import { EvidenceChip } from "./EvidenceChip";
+import { FindingFeedback } from "./FindingFeedback";
 import {
   CONFIDENCE_WORDS,
   PLANNER_LABELS,
@@ -57,7 +58,7 @@ function MetaCell({ label, children }: { label: string; children: ReactNode }) {
 function Headline({ report }: { report: InvestigationReport }) {
   const needsPeople = report.recommendation === "refer_siu" || report.recommendation === "escalate_human";
   return (
-    <header className={`border-s-4 ps-5 ${needsPeople ? "border-signal" : "border-ink"}`}>
+    <header className={`border p-4 @md:p-5 ${needsPeople ? "border-signal bg-signal-wash" : "border-rule-strong bg-paper-2"}`}>
       <p className="label">Recommendation for {report.caseId}</p>
       <div className="mt-1.5 flex items-start gap-3">
         <Icon
@@ -104,12 +105,16 @@ function SeverityTag({ severity }: { severity: Severity }) {
   );
 }
 
-function FindingRow({ finding }: { finding: Finding }) {
+function FindingRow({ finding, report, index }: { finding: Finding; report: InvestigationReport; index: number }) {
+  const statementId = `finding-${report.caseId}-${index}`;
   return (
     <li className={MARGIN_ROW}>
       <div className="@md:col-start-2 @md:row-start-1">
         <SeverityTag severity={finding.severity} />
-        <p className="doc-text mt-1.5 text-base">{finding.statement}</p>
+        <p id={statementId} className="doc-text mt-1.5 text-base">
+          {finding.statement}
+        </p>
+        <FindingFeedback caseId={report.caseId} planner={report.planner} finding={finding} statementId={statementId} />
       </div>
       <div className="flex flex-wrap content-start gap-1.5 @md:col-start-1 @md:row-start-1">
         <span className="sr-only">Evidence:</span>
@@ -187,12 +192,12 @@ function ApprovalStrip({ report }: { report: InvestigationReport }) {
   );
 }
 
-function FindingsList({ findings }: { findings: readonly Finding[] }) {
-  if (findings.length === 0) return <p className="text-sm text-ink-2">The harness recorded no findings for this case.</p>;
+function FindingsList({ report }: { report: InvestigationReport }) {
+  if (report.findings.length === 0) return <p className="text-sm text-ink-2">The harness recorded no findings for this case.</p>;
   return (
     <ol aria-label="Findings" className="divide-y divide-rule border-y border-rule">
-      {findings.map((finding, index) => (
-        <FindingRow key={`${index}-${finding.severity}`} finding={finding} />
+      {report.findings.map((finding, index) => (
+        <FindingRow key={`${index}-${finding.statement}`} finding={finding} report={report} index={index} />
       ))}
     </ol>
   );
@@ -241,8 +246,12 @@ export function ReportView({ report }: { report: InvestigationReport }) {
       <ApprovalStrip report={report} />
       <p className="doc-text mt-6">{report.summary}</p>
 
-      <Block id="findings" title="Findings" note="Each finding cites the evidence behind it. Select a citation to jump to that step in the trace.">
-        <FindingsList findings={report.findings} />
+      <Block
+        id="findings"
+        title="Findings"
+        note="Each finding cites the evidence behind it. Select a citation to jump to that step in the trace. Mark a finding right or wrong to send it to the review queue."
+      >
+        <FindingsList report={report} />
       </Block>
 
       <Block id="evidence" title="Evidence" note="What each tool returned. The data is exactly what the harness saw.">

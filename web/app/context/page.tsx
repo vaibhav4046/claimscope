@@ -16,7 +16,7 @@ import { formatDate, formatInt } from "@/lib/format";
 import { formatYearRange } from "@/lib/overview/derive";
 
 export const metadata: Metadata = {
-  title: "Overview",
+  title: "Road data",
   description:
     "Real police-recorded collisions drawn as a density map, when they happen, how severe they are by speed limit, and the public sanctions lists behind the payee check. The claims are simulated.",
 };
@@ -117,13 +117,13 @@ function LiveChapters({ live }: { live: Live }) {
   );
 }
 
-function OverviewContent() {
+function RoadDataContent() {
   const stats = getStats19();
   const live = getLive();
   const book = loadClaimsBook();
   return (
     <>
-      <PageHeader title="Overview" lede={LEDE} cells={titleCells(stats, live, book)} />
+      <PageHeader title="Road data" lede={LEDE} cells={titleCells(stats, live, book)} />
 
       <RealDataChapters stats={stats} />
 
@@ -134,10 +134,10 @@ function OverviewContent() {
   );
 }
 
-export default function OverviewPage() {
+export default function RoadDataPage() {
   return (
-    <Suspense fallback={<SheetSkeleton label="Loading the overview" />}>
-      <OverviewContent />
+    <Suspense fallback={<SheetSkeleton label="Loading the road data" />}>
+      <RoadDataContent />
     </Suspense>
   );
 }

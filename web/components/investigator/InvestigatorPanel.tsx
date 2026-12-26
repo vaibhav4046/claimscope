@@ -87,12 +87,12 @@ function ReportPlaceholder() {
   );
 }
 
-function ReportColumn({ state }: { state: TraceState }) {
+function ReportColumn({ caseId, state }: { caseId: string; state: TraceState }) {
   if (state.report) {
     return (
       <>
         <ReportView report={state.report} />
-        <ApprovalBar recommendation={state.report.recommendation} />
+        <ApprovalBar caseId={caseId} planner={state.report.planner} recommendation={state.report.recommendation} />
       </>
     );
   }
@@ -104,7 +104,7 @@ function ReportColumn({ state }: { state: TraceState }) {
   );
 }
 
-function RunBody({ state }: { state: TraceState }) {
+function RunBody({ caseId, state }: { caseId: string; state: TraceState }) {
   if (state.status === "idle") {
     return (
       <div className="mt-6">
@@ -128,7 +128,7 @@ function RunBody({ state }: { state: TraceState }) {
         </div>
       </section>
       <div id="investigation-report" tabIndex={-1} className="min-w-0">
-        <ReportColumn state={state} />
+        <ReportColumn caseId={caseId} state={state} />
       </div>
     </div>
   );
@@ -169,7 +169,7 @@ export function InvestigatorPanel({ caseId }: { caseId: string }) {
       )}
       <LiveLog lines={announcements(state)} />
       <Notices state={state} />
-      <RunBody state={state} />
+      <RunBody caseId={caseId} state={state} />
     </div>
   );
 }

@@ -23,10 +23,15 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `pnpm build && pnpm exec next start -p ${PORT}`,
+    command: `pnpm build && pnpm exec next start -H 127.0.0.1 -p ${PORT}`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,
-    env: { CLAIMSCOPE_DATA_DIR: join(process.cwd(), "tests", "fixtures", "data") },
+    env: {
+      CLAIMSCOPE_DATA_DIR: join(process.cwd(), "tests", "fixtures", "data"),
+      // A throwaway review queue, open because this server listens on loopback only.
+      CLAIMSCOPE_FEEDBACK_DIR: join(process.cwd(), "..", ".work", "e2e-feedback"),
+      CLAIMSCOPE_OPEN_REVIEW: "1",
+    },
   },
 });

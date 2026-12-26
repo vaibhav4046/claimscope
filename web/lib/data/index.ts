@@ -15,7 +15,8 @@ import {
   Stats19Summary,
 } from "../contracts";
 import { EvalScorecard } from "../harness/eval/scorecard";
-import { loadArtifact } from "./load";
+import { QualityReport } from "../quality/report";
+import { DataError, loadArtifact } from "./load";
 
 export { clearDataCache, dataDir, DataError } from "./load";
 export { getCase, getCases } from "./cases";
@@ -79,4 +80,14 @@ export function getManifest(): Manifest {
 /** The Scorecard contract plus the additive keys the evaluation writes (support, injection, run). */
 export function getScorecard(): EvalScorecard {
   return loadArtifact("scorecard.json", EvalScorecard);
+}
+
+/** The eval gate's last written report, or null when this build has none. */
+export function getQuality(): QualityReport | null {
+  try {
+    return loadArtifact("quality.json", QualityReport);
+  } catch (error) {
+    if (error instanceof DataError) return null;
+    throw error;
+  }
 }
