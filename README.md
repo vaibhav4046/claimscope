@@ -6,6 +6,28 @@ It runs on real public data (UK road collisions, UK and US sanctions lists, UK s
 
 Live site: https://claimscope-eta.vercel.app
 
+## The problem and who it is for
+
+A motor claims handler has more claims than time. Some are fraud, most are honest, and a wrong accusation harms a real customer. ClaimScope is for the handler or investigator who must decide which claim to open next, check it, and record why. It recommends. A person decides.
+
+## Try it in 60 seconds
+
+```
+docker compose up --build      # then open http://localhost:3000
+```
+
+1. The **Desk** lists the claims most worth opening, with the reason for each.
+2. Open one. Select **Run investigation**. The trace streams each tool call. The report cites evidence for every finding.
+3. On a finding, select **Mark wrong** and say why. Record your decision.
+4. Open **Review**. Accept or reject what was sent.
+5. Run `pnpm feedback:export`. Accepted items become eval cases that the gate counts.
+
+The compose file binds to 127.0.0.1 only, so its review queue needs no token. No API key is needed: the playbook planner is deterministic.
+
+## Measured results
+
+{{RESULTS}}
+
 ## What is in it
 
 | Piece | What it does |
@@ -16,16 +38,20 @@ Live site: https://claimscope-eta.vercel.app
 | Statute search | BM25F over 11 UK Acts and regulations, with an abstain gate and a quoted passage and source link for every hit |
 | Agent harness | 11 typed tools, a deterministic playbook planner and an optional LLM planner, step and tool budgets, guardrails, a grounded report builder and a verifier |
 | Evals | Trap-based scorecard, tool ablations, injection stability, leakage audit, feature-group ablation |
-| Web app | Overview, triage queue, case file with a streamed investigation, what-if scoring, network explorer, screening workbench, statute search, evals, method and limits |
+| Web app | Investigator desk, triage queue, case file with a streamed investigation, what-if scoring, network explorer, screening workbench, statute search, review queue, evals, method and limits, road data |
+| API | Typed JSON routes with an OpenAPI 3.1 document, health and metrics endpoints, JSON logs and a trace id on every request |
+| Eval gate | `pnpm eval:gate` measures decisions, retrieval, abstention and report faithfulness against plain baselines and fails CI on a drop |
+| Delivery | Dockerfile, compose file, GitHub Actions and Terraform for AWS ECS Fargate |
 
 ## Architecture
 
 ```
 public data ──► Python pipeline (uv, DuckDB, LightGBM) ──► JSON artifacts (web/data, committed)
                                                                   │
-                      Next.js 16 on Vercel, server-only data loaders
+                      Next.js 16 (Vercel or container), server-only data loaders
                                                                   │
-   /api/investigate  /api/score  /api/screen  /api/law   (each: size cap, rate limit, zod validation)
+   /api/investigate  /api/score  /api/screen  /api/law  /api/feedback   (size cap, rate limit, zod)
+   /api/health  /api/openapi  /api/metrics        ──► JSON log line and x-trace-id per request
                                                                   │
                          harness (TypeScript): tools ► evidence ledger ► policy ► builder ► verifier
 ```
@@ -135,6 +161,44 @@ Read the recall number first. The policy sends a claim to SIU only when at least
 
 Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 101 of 101 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner, which has only been exercised with a mock model in tests.
 
+## Review loop
+
+The loop improves the harness only through cases that a person accepts.
+
+1. An investigator marks a finding right or wrong, or records a decision.
+2. The item joins the review queue, a JSON-lines file in `CLAIMSCOPE_FEEDBACK_DIR`.
+3. A reviewer accepts or rejects it on the Review page.
+4. `pnpm feedback:export` writes accepted items to `web/evals/feedback_cases.json`.
+5. The eval gate counts the cases that the harness now satisfies. The count must not drop.
+
+No step changes code or thresholds by itself. A server with no queue directory, such as the Vercel deployment, keeps nothing and says so.
+
+## API and observability
+
+| Route | Purpose |
+| --- | --- |
+| `POST /api/investigate` | Stream one investigation as newline-delimited JSON trace events |
+| `POST /api/score` | Score a claim, with optional what-if overrides |
+| `POST /api/screen` | Screen a payee name |
+| `POST /api/law` | Search statutes, or abstain |
+| `POST /api/feedback`, `GET /api/feedback`, `POST /api/feedback/decide` | Send, list and settle review items |
+| `GET /api/health` | 200 when every data artifact loads, 503 when one does not |
+| `GET /api/openapi` | OpenAPI 3.1, generated from the zod schemas the routes use |
+| `GET /api/metrics` | Prometheus text: requests, latency, tool calls, investigations, model tokens (needs `CLAIMSCOPE_METRICS=1`) |
+
+Logs are one JSON object per line. Each request line carries a trace id (from `traceparent` when the caller sends one). Each tool call in an investigation logs a span with that id. Logs hold ids, counts and times, never claim text.
+
+## Settings
+
+| Variable | Effect |
+| --- | --- |
+| `CLAIMSCOPE_LLM_BASE_URL`, `CLAIMSCOPE_LLM_MODEL` | Use a local OpenAI-compatible server for the model planner |
+| `CLAIMSCOPE_FEEDBACK_DIR` | Keep a review queue in this folder |
+| `CLAIMSCOPE_REVIEW_TOKEN` | Require this bearer token to read and settle the queue |
+| `CLAIMSCOPE_OPEN_REVIEW=1` | Allow review without a token, for a private server only |
+| `CLAIMSCOPE_METRICS=1` | Serve `/api/metrics` |
+| `CLAIMSCOPE_TRUSTED_PROXY_HOPS` | Count the client address from the end of `x-forwarded-for`, 1 behind an AWS load balancer |
+
 ## Harness design
 
 - **Tools** (typed with zod, pure over the loaded artifacts): `get_case`, `score_claim`, `run_scenarios`, `ring_report`, `verify_collision`, `plausibility`, `screen_payee`, `similar_claims`, `search_law`, `draft_referral`, `request_human_review`.
@@ -170,10 +234,12 @@ dotnet run --project dotnet/src/ClaimScope.Api       # reads web/data/model.json
 - The external benchmark in the original plan (a public vehicle-claims file) was not run: no stable source without credentials was found.
 - Statute search misses abstract questions and does not include every schedule (the Road Traffic Act, Money Laundering Regulations and Proceeds of Crime Act schedules are not ingested).
 - The harness recommends. It is not a decision system, and nothing here is legal advice.
+- The review queue is one file on one server. It has no user accounts. More than one server needs a database.
+- The eval gate measures regressions on simulated data. A pass does not show fraud detection skill on real claims.
 
 ## Reproduce
 
-Requirements: Python 3.13 with uv, Node 24 with pnpm, no Docker. The .NET 9 SDK is needed only for the optional C# service.
+Requirements: Python 3.13 with uv, Node 24 with pnpm. Docker is needed only for the compose start. The .NET 9 SDK is needed only for the optional C# service.
 
 ```
 cd pipeline
@@ -188,6 +254,7 @@ uv run python -m claimscope.models             # features, models, rings, cases 
 cd ../web
 pnpm install
 pnpm eval                                      # harness scorecard on the real artifacts
+pnpm eval:gate                                 # the CI gate, add --write to refresh web/data/quality.json
 pnpm dev
 ```
 
@@ -195,7 +262,7 @@ Checks:
 
 ```
 cd pipeline && uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
-cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && node ../scripts/check-style.mjs && pnpm build
+cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && pnpm eval:gate && node ../scripts/check-style.mjs && pnpm build && pnpm exec playwright test
 cd dotnet && dotnet test && dotnet format --verify-no-changes
 ```
 
@@ -203,7 +270,19 @@ Current state of those checks: 626 Python tests, 1,516 web tests and 392 .NET te
 
 ## Deploy
 
-The app is in `web/`. From that folder: `vercel deploy --prod`. The data artifacts in `web/data` are committed and shipped with the server functions (`outputFileTracingIncludes`). The LLM planner needs the Vercel AI Gateway, which needs a payment method on the Vercel account. Without it, every investigation uses the deterministic playbook. The weekly workflow `.github/workflows/refresh.yml` rebuilds the sanctions index and opens a pull request when the official lists change; the repository setting "Allow GitHub Actions to create pull requests" must be on for that step.
+Two targets exist. The AWS one is written and validated, and has not been applied.
+
+**AWS (`infra/aws`)**: ECS Fargate behind an application load balancer in `eu-west-2`, with health checks, a deployment circuit breaker, CPU autoscaling and 30-day logs. It keeps no review queue, because tasks do not share a disk. Set `certificate_arn` for HTTPS.
+
+```
+cd infra/aws
+terraform init
+terraform apply -target=aws_ecr_repository.web -var image_tag=$TAG
+docker build -t "$(terraform output -raw repository_url):$TAG" ../../web && docker push "$(terraform output -raw repository_url):$TAG"
+terraform apply -var image_tag=$TAG
+```
+
+**Vercel**: the app is in `web/`. From that folder: `vercel deploy --prod`. The data artifacts in `web/data` are committed and shipped with the server functions (`outputFileTracingIncludes`). The LLM planner needs the Vercel AI Gateway, which needs a payment method on the Vercel account. Without it, every investigation uses the deterministic playbook. The weekly workflow `.github/workflows/refresh.yml` rebuilds the sanctions index and opens a pull request when the official lists change; the repository setting "Allow GitHub Actions to create pull requests" must be on for that step.
 
 ## Layout
 
@@ -214,7 +293,10 @@ dotnet/src/                ClaimScope.Scoring (scorer), ClaimScope.Api (HTTP)
 dotnet/tests/              xUnit: parity with the golden vectors and stored cases
 web/app/                   pages and API routes
 web/components/            interface
-web/lib/                   contracts, harness, aml, law, model, data, http, evals
+web/lib/                   contracts, harness, aml, law, model, data, http, evals, quality, feedback, obs
+web/evals/                 gate floors and reviewed eval cases
+infra/aws/                 Terraform for ECS Fargate
+compose.yaml               one-command local start
 web/data/                  built artifacts (JSON), served only on the server
 web/tests/                 vitest suites, golden vectors, fixtures
 scripts/check-style.mjs    style gate

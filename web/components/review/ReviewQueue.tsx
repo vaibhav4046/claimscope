@@ -151,7 +151,7 @@ export function ReviewQueue() {
   }
   if (view.items.length === 0) {
     return (
-      <EmptyState title="Nothing is waiting.">
+      <EmptyState title="Nothing is waiting">
         Run an investigation on a case file, then mark a finding right or wrong, or record a decision. It appears here.
       </EmptyState>
     );

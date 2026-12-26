@@ -6,7 +6,7 @@ export interface Sheet {
 
 /** The sheets in the main navigation, in the order an investigator meets them. The case file is reached from the queue. */
 export const SHEETS: readonly Sheet[] = [
-  { href: "/", label: "Desk", summary: "What to open next and what is waiting" },
+  { href: "/", label: "Desk", summary: "Home: claims to open next" },
   { href: "/triage", label: "Triage", summary: "Ranked claims queue" },
   { href: "/network", label: "Network", summary: "Rings of linked claims" },
   { href: "/screen", label: "Screen", summary: "Sanctions screening of payees" },
