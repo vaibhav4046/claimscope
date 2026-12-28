@@ -36,8 +36,9 @@ GOLDEN_PATH: Final = REPO_ROOT / "web" / "tests" / "fixtures" / "model_golden.js
 SANCTIONS_INDEX_PATH: Final = WEB_DATA_DIR / "sanctions_index.json"
 
 # Fixed so a rebuild is byte-identical. Fitting uses the train and valid splits only, which are
-# chosen by loss date. Some valid claims were reported after the valid split ends (431 in the
-# shipped book), so a few facts dated 2024 do reach early stopping and calibration.
+# chosen by loss date. The trees see no claim reported after 2023-09-02. But 431 valid claims in
+# the shipped book were reported from January to March 2024, so a few facts dated 2024 do reach
+# early stopping, the blend weights, calibration, the band cuts and the review rate.
 TRAINED_AT: Final = "2024-01-01T00:00:00Z"
 
 # Calibration and conformal prediction.
