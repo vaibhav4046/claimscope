@@ -8,6 +8,7 @@ import io
 import json
 import re
 from collections.abc import Iterator
+from pathlib import Path
 from typing import Any
 
 import polars as pl
@@ -16,22 +17,27 @@ from models_fixtures import SCHEMA, claim
 
 from claimscope.models.scenarios import SCENARIO_CODES
 from claimscope.paths import REPO_ROOT
-from claimscope.powerbi.export import check_keys, expected_values, star_schema
-from claimscope.powerbi.project import MEASURES, PAGES, QUEUE_PAGE, project_files
+from claimscope.powerbi import export
+from claimscope.powerbi.export import check_keys, expected_values, queue_rings, star_schema
+from claimscope.powerbi.project import (
+    MEASURES,
+    PAGES,
+    QUALITY_PAGE,
+    QUEUE_PAGE,
+    project_files,
+)
 from claimscope.powerbi.schema import TABLES, TRUTH_TABLES, table
 
 COMMITTED = REPO_ROOT / "powerbi"
 BLOCK = {"value": 0.5, "low": 0.4, "high": 0.6}
 
 
-def inputs() -> dict[str, Any]:
-    claims = pl.DataFrame(
-        [
-            claim(i, split="test" if i else "train", truth_is_fraud=i == 1, narrative=f"n{i}")
-            for i in range(5)
-        ],
-        schema=SCHEMA,
-    )
+def inputs(book: pl.DataFrame | None = None) -> dict[str, Any]:
+    rows = [
+        claim(i, split="test" if i else "train", truth_is_fraud=i == 1, narrative=f"n{i}")
+        for i in range(5)
+    ]
+    claims = pl.DataFrame(rows, schema=SCHEMA) if book is None else book
     ids = claims["claim_id"]
     scores = pl.DataFrame(
         {
@@ -193,3 +199,57 @@ def test_the_committed_data_joins_up_and_matches_the_expected_values() -> None:
     check_keys(tables)
     committed = json.loads((COMMITTED / "expected_values.json").read_text(encoding="utf-8"))
     assert committed == expected_values(tables)
+
+
+def linked_book() -> pl.DataFrame:
+    """Two test claims share a phone. One test claim shares a bank account with a train claim."""
+    rows = [
+        claim(0),
+        claim(1, split="test", phone_id="PHONE-shared"),
+        claim(2, split="test", phone_id="PHONE-shared", truth_is_fraud=True),
+        claim(3, bank_id="BANK-shared"),
+        claim(4, split="test", bank_id="BANK-shared", truth_trap="guilt_by_association"),
+    ]
+    return pl.DataFrame(rows, schema=SCHEMA)
+
+
+def test_ring_membership_never_reads_the_simulated_truth() -> None:
+    book = linked_book()
+    truth = [c for c in book.columns if c.startswith("truth_")]
+    rings = queue_rings(book)
+    assert [r["claimIds"] for r in rings] == [["CLM-000002", "CLM-000003"], ["CLM-000005"]]
+    assert [r["size"] for r in rings] == [2, 2]
+    assert queue_rings(book.drop(truth)) == rings
+    assert queue_rings(book.with_columns(pl.col(truth).reverse())) == rings
+
+
+def test_the_export_takes_rings_from_the_claims_not_from_the_web_sample(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = inputs(linked_book())
+    for name in ("claims", "scores", "features"):
+        data[name].write_parquet(tmp_path / f"{name}.parquet")
+        monkeypatch.setattr(export, f"{name.upper()}_PATH", tmp_path / f"{name}.parquet")
+    for name in ("metrics", "comparison"):
+        (tmp_path / f"{name}.json").write_text(json.dumps(data[name]), encoding="utf-8")
+    (tmp_path / "rings.json").write_text("[]", encoding="utf-8")
+    monkeypatch.setattr(export, "METRICS_PATH", tmp_path / "metrics.json")
+    monkeypatch.setattr(export, "RINGS_PATH", tmp_path / "rings.json", raising=False)
+    fact = export.load_and_build(tmp_path / "comparison.json")["FactClaim"]
+    ring = dict(zip(fact["claim_id"].to_list(), fact["ring_id"].to_list(), strict=True))
+    assert ring["CLM-000002"] == ring["CLM-000003"] != "None"
+    assert ring["CLM-000005"] not in ("None", ring["CLM-000002"])
+
+
+def test_the_calibration_chart_x_axis_is_a_sorted_bin_label() -> None:
+    visual = next(v for v in QUALITY_PAGE if v.title.startswith("Calibration"))
+    [(_, entity, prop)] = references(visual.roles["Category"])
+    axis = next(c for c in table(entity).columns if c.name == prop)
+    assert (axis.kind, axis.sort_by) == ("string", "bin")
+    assert visual.sort is not None
+    assert list(references(visual.sort)) == [("Column", entity, prop)]
+    data = inputs()
+    point = {"meanPredicted": 0.5, "observedRate": 0.5, "n": 1}
+    data["metrics"]["calibration"] = [{"bin": b, **point} for b in (0, 3, 8)]
+    built = star_schema(**data)[entity].filter(pl.col("model") == "LightGBM (deployed)")
+    assert built[prop].to_list() == ["0-1%", "10-20%", "95-100%"]

@@ -11,8 +11,15 @@ table CalibrationBin
 
 	column bin
 		dataType: int64
+		isHidden
 		summarizeBy: none
 		sourceColumn: bin
+
+	column bin_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bin_label
+		sortByColumn: bin
 
 	column mean_predicted
 		dataType: double
@@ -37,6 +44,6 @@ table CalibrationBin
 				    Text = Binary.Decompress(Packed, Compression.GZip),
 				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
-				    Typed = Table.TransformColumnTypes(Headed, {{"model", type text}, {"bin", Int64.Type}, {"mean_predicted", type number}, {"observed_rate", type number}, {"claims", Int64.Type}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Headed, {{"model", type text}, {"bin", Int64.Type}, {"bin_label", type text}, {"mean_predicted", type number}, {"observed_rate", type number}, {"claims", Int64.Type}}, "en-US")
 				in
 				    Typed

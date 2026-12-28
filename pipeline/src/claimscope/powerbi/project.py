@@ -360,11 +360,12 @@ def chart(
     value: dict[str, Any],
     *,
     series: dict[str, Any] | None = None,
+    sort: dict[str, Any] | None = None,
 ) -> Visual:
     roles = {"Category": [category], "Y": [value]}
     if series:
         roles["Series"] = [series]
-    return Visual(name, kind, box, roles, title=name)
+    return Visual(name, kind, box, roles, title=name, sort=sort)
 
 
 def grid(
@@ -482,9 +483,10 @@ QUALITY_PAGE = (
         "Calibration: observed rate by predicted probability (SIMULATED)",
         "lineChart",
         (16, 392, 616, 312),
-        column("CalibrationBin", "bin"),
+        column("CalibrationBin", "bin_label"),
         measure("Observed Fraud Rate"),
         series=column("CalibrationBin", "model"),
+        sort=column("CalibrationBin", "bin_label"),
     ),
     chart(
         "Recall on fraud types left out of training (SIMULATED)",

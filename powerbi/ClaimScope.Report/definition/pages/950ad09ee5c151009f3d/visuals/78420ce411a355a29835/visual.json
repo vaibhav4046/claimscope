@@ -23,11 +23,11 @@
                       "Entity": "CalibrationBin"
                     }
                   },
-                  "Property": "bin"
+                  "Property": "bin_label"
                 }
               },
-              "queryRef": "CalibrationBin.bin",
-              "nativeQueryRef": "bin"
+              "queryRef": "CalibrationBin.bin_label",
+              "nativeQueryRef": "bin_label"
             }
           ]
         },
@@ -67,6 +67,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CalibrationBin"
+                  }
+                },
+                "Property": "bin_label"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "visualContainerObjects": {

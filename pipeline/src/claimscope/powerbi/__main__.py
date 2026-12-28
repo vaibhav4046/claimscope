@@ -12,7 +12,13 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from claimscope.paths import REPO_ROOT
-from claimscope.powerbi.export import check_keys, expected_values, load_and_build, write_csv_gz
+from claimscope.powerbi.export import (
+    NONE,
+    check_keys,
+    expected_values,
+    load_and_build,
+    write_csv_gz,
+)
 from claimscope.powerbi.project import write_project
 from claimscope.powerbi.schema import TABLES
 
@@ -35,6 +41,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     for spec in TABLES:
         write_csv_gz(tables[spec.name], args.out / "data" / spec.file)
         print(f"{spec.name}: {tables[spec.name].height} rows")
+    linked = tables["FactClaim"].join(tables["FactOutcome"], on="claim_id")
+    linked = linked.filter(linked["ring_id"] != NONE)
+    print(f"claims in a ring: {linked.height}, fraud (simulated): {linked['is_fraud'].sum()}")
     values = expected_values(tables)
     (args.out / "expected_values.json").write_text(
         json.dumps(values, indent=2) + "\n", encoding="utf-8"

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import gzip
 import json
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -15,17 +16,20 @@ import polars as pl
 
 from claimscope.models.calibration import BANDS
 from claimscope.models.constants import (
+    CALIBRATION_EDGES,
     CLAIMS_PATH,
     FEATURES_PATH,
     METRICS_PATH,
-    RINGS_PATH,
     SCORES_PATH,
 )
+from claimscope.models.loading import as_of_order
+from claimscope.models.rings import STRONG_KINDS, find_groups, shared_entities
 from claimscope.models.scenarios import SCENARIOS
 from claimscope.powerbi.schema import RELATIONSHIPS, TABLES, table
 
 NONE = "None"
 REASONS_SHOWN = 3
+BIN_LABELS = [f"{low * 100:g}-{high * 100:g}%" for low, high in pairwise(CALIBRATION_EDGES)]
 POLARS_KINDS = {"string": pl.String, "int64": pl.Int64, "double": pl.Float64, "dateTime": pl.Date}
 
 
@@ -53,6 +57,32 @@ def named_dimension(claims: pl.DataFrame, key: str, label: str) -> pl.DataFrame:
         .unique(subset=key)
         .sort(key)
     )
+
+
+def queue_rings(claims: pl.DataFrame) -> list[dict[str, Any]]:
+    """The rings of the claim queue, from the truth-free ring finder over the whole book.
+
+    web/data/rings.json is not an input: the web demo picks that subset with the simulated truth,
+    so it would tell the queue which claims are fraud. `claimIds` are the test claims of a ring
+    and `size` counts all its claims. The ids differ from the web demo's RING- ids on purpose.
+    """
+    frame = as_of_order(claims)
+    in_test = (frame["split"] == "test").to_numpy()
+    rings: list[dict[str, Any]] = []
+    for group in find_groups(frame):
+        rows = group.rows[in_test[group.rows]]
+        if not len(rows):
+            continue
+        shared = shared_entities(frame[group.rows.tolist()])
+        rings.append(
+            {
+                "id": f"LINK-{len(rings) + 1:04d}",
+                "claimIds": frame["claim_id"].gather(rows.tolist()).to_list(),
+                "size": len(group.rows),
+                "weakLinksOnly": not any(kind in shared for kind in STRONG_KINDS),
+            }
+        )
+    return rings
 
 
 def ring_members(rings: list[dict[str, Any]]) -> dict[str, str]:
@@ -201,6 +231,7 @@ def model_tables(metrics: dict[str, Any], comparison: dict[str, Any]) -> dict[st
                 {
                     "model": names[m],
                     "bin": b["bin"],
+                    "bin_label": BIN_LABELS[b["bin"]],
                     "mean_predicted": b["meanPredicted"],
                     "observed_rate": b["observedRate"],
                     "claims": b["n"],
@@ -265,11 +296,12 @@ def write_csv_gz(frame: pl.DataFrame, path: Path) -> None:
 
 
 def load_and_build(comparison_path: Path) -> dict[str, pl.DataFrame]:
+    claims = pl.read_parquet(CLAIMS_PATH)
     return star_schema(
-        claims=pl.read_parquet(CLAIMS_PATH),
+        claims=claims,
         scores=pl.read_parquet(SCORES_PATH),
         features=pl.read_parquet(FEATURES_PATH),
-        rings=json.loads(RINGS_PATH.read_text(encoding="utf-8")),
+        rings=queue_rings(claims),
         metrics=json.loads(METRICS_PATH.read_text(encoding="utf-8")),
         comparison=json.loads(comparison_path.read_text(encoding="utf-8")),
     )

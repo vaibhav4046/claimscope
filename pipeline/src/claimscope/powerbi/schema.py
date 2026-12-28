@@ -148,12 +148,13 @@ TABLES: tuple[Table, ...] = (
     Table(
         "CalibrationBin",
         "calibration_bin.csv.gz",
-        cols(
-            ("model", STRING),
-            ("bin", INTEGER),
-            ("mean_predicted", DECIMAL),
-            ("observed_rate", DECIMAL),
-            ("claims", INTEGER),
+        (
+            Column("model", STRING),
+            Column("bin", INTEGER, hidden=True),
+            Column("bin_label", STRING, sort_by="bin"),
+            Column("mean_predicted", DECIMAL),
+            Column("observed_rate", DECIMAL),
+            Column("claims", INTEGER),
         ),
         ("model", "bin"),
     ),
