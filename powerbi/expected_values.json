@@ -1,9 +1,9 @@
 {
   "note": "Simulated claims. Values the report measures should show with no filter.",
   "Claims": 77964,
-  "High or Critical Claims": 1765,
-  "Amount Claimed GBP": 231632657.89,
+  "High or Critical Claims": 1780,
+  "Amount Claimed GBP": 232652136.23,
   "Fraud Claims (simulated)": 3052,
-  "Precision High or Critical (simulated)": 0.9881,
-  "Recall High or Critical (simulated)": 0.5714
+  "Precision High or Critical (simulated)": 0.9871,
+  "Recall High or Critical (simulated)": 0.5757
 }
