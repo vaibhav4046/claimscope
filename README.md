@@ -4,7 +4,7 @@ ClaimScope is an investigation harness for UK motor insurance claims. An agent c
 
 It runs on real public data (UK road collisions, UK and US sanctions lists, UK statutes) and on a **simulated** claims book with planted fraud and adversarial test cases. Nothing here is real claimant data. All scores are benchmarks on injected patterns, not fraud rates, and the [limits](#limits-and-how-to-read-the-numbers) section says exactly what that means.
 
-Live site: https://claimscope-eta.vercel.app. It runs an **older build than this repository**: on 28 December 2026 `/`, `/triage` and `/evals` answered, while `/api/health`, `/api/openapi`, `/review` and `/context` returned 404.
+Live site: https://claimscope-eta.vercel.app. On 28 December 2026 it was deployed from `main` at `e3e0b19`; `/`, `/triage`, `/evals`, `/review`, `/context`, `/api/health` and `/api/openapi` answered. The health check reported that no language model is available there.
 
 ## The problem and who it is for
 
