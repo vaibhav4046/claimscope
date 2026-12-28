@@ -12,7 +12,10 @@ export interface MemberRow {
   lossDate: string | null;
 }
 
-/** The claims of one ring. Amounts and loss dates appear only when at least one row has them. */
+/**
+ * The claims of one ring. A ring lists every member, but only sampled claims have a case file, so a
+ * row without case facts has no link. Amounts and loss dates appear only when at least one row has them.
+ */
 export function RingMembers({ ringId, rows }: { ringId: string; rows: readonly MemberRow[] }) {
   const hasAmount = rows.some((row) => row.amountClaimed !== null);
   const hasDate = rows.some((row) => row.lossDate !== null);
@@ -38,9 +41,15 @@ export function RingMembers({ ringId, rows }: { ringId: string; rows: readonly M
           {rows.map((row) => (
             <tr key={row.claimId}>
               <td>
-                <Link href={`/case/${row.claimId}`} className="num">
-                  {row.claimId}
-                </Link>
+                {row.amountClaimed === null ? (
+                  <>
+                    <span className="num">{row.claimId}</span> <span className="text-ink-3">no case file</span>
+                  </>
+                ) : (
+                  <Link href={`/case/${row.claimId}`} className="num">
+                    {row.claimId}
+                  </Link>
+                )}
               </td>
               <td className="text-ink-2">
                 {row.sharedKinds.length > 0
