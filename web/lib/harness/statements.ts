@@ -7,7 +7,7 @@
  */
 import type { Finding, Severity } from "../contracts";
 import { STRONG_LINK_KINDS, STRONG_SCENARIO_COUNT } from "./constants";
-import { fmtGbp, fmtNum, fmtPct } from "./numfmt";
+import { fmtGbp, fmtNum, fmtPct, fmtProbability } from "./numfmt";
 import type { Assessment, FamilyId } from "./signals";
 import { ringIsStrong } from "./signals";
 
@@ -43,7 +43,7 @@ function modelFindings(a: Assessment): Finding[] {
   const severity: Severity = out.band === "critical" || out.band === "high" ? "high" : out.band === "medium" ? "medium" : "info";
   return [
     {
-      statement: `Calibrated fraud probability is ${fmtPct(out.probability)} (band ${out.band}, conformal ${out.conformal}), expected loss ${fmtGbp(out.expectedLoss)}${driver}.`,
+      statement: `Calibrated fraud probability is ${fmtProbability(out.probability)} (band ${out.band}, conformal ${out.conformal}), expected loss ${fmtGbp(out.expectedLoss)}${driver}.`,
       severity,
       evidenceIds: [id],
     },

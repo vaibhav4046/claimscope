@@ -10,7 +10,7 @@
  */
 import type { Evidence, InvestigationReport, LawCitation, Planner, Recommendation } from "../contracts";
 import type { Decision } from "./policy";
-import { fmtNum, fmtPct } from "./numfmt";
+import { fmtNum, fmtProbability } from "./numfmt";
 import { assess, type Assessment, type FamilyId } from "./signals";
 import { buildFindings } from "./statements";
 import type { SearchLawOutput } from "./tools/knowledge";
@@ -130,7 +130,7 @@ function citationsFor(a: Assessment): LawCitation[] {
 }
 
 export function summaryFor(decision: Decision, a: Assessment): string {
-  const probability = a.score === undefined ? "" : ` Calibrated fraud probability ${fmtPct(a.score.out.probability)}.`;
+  const probability = a.score === undefined ? "" : ` Calibrated fraud probability ${fmtProbability(a.score.out.probability)}.`;
   return `Recommend ${decision.recommendation}: ${decision.reasons.join("; ")}.${probability}`;
 }
 

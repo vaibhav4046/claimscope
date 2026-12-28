@@ -1,6 +1,6 @@
 import type { ScoreResult } from "@/lib/contracts";
 import { BandMeter, ConformalTag } from "@/components/ui/RiskMarks";
-import { formatPercent, humanise, plural } from "@/lib/format";
+import { formatPercent, humanise, plural, formatProbability } from "@/lib/format";
 import { ContributionBars } from "./ContributionBars";
 import { formatFeatureValue } from "./contributionLayout";
 import { bandShift, formatPointsChange, type FeatureChange, type WhatIfBaseline } from "./whatIfLogic";
@@ -48,8 +48,8 @@ function BeforeAfterTable({ baseline, result }: { baseline: WhatIfBaseline; resu
         <tbody>
           <tr>
             <th scope="row">Fraud probability</th>
-            <td className="num">{formatPercent(baseline.probability)}</td>
-            <td className="num">{formatPercent(result.probability)}</td>
+            <td className="num">{formatProbability(baseline.probability)}</td>
+            <td className="num">{formatProbability(result.probability)}</td>
             <td className="num">{change}</td>
           </tr>
           <tr>
