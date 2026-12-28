@@ -119,7 +119,7 @@ Every model figure is on the 2024 test split (77,964 simulated claims, 3.9% frau
 | IsolationForest | 0.272 | 0.826 | 0.411 / 0.210 | 0.286 / 0.365 |
 | LightGBM (deployed) | 0.902 | 0.989 | 0.996 / 0.509 | 0.696 / 0.889 |
 
-The hybrid blend selected weights of 1, 0, 0, so it equals LightGBM and is not listed separately. Using the stated assumptions (GBP 150 per review, 70% recovery of the fraud value caught), the review rate chosen on the **valid** split is 7.5%, barely ahead of 5% (GBP 5.699m against GBP 5.698m on valid). At that rate the simulated 2024 test book saves GBP 11.1m after review costs. That is simulated money and only shows the shape of the cost curve.
+The hybrid blend selected weights of 1, 0, 0, so it equals LightGBM and is not listed separately. Using the stated assumptions (GBP 150 per review, 70% recovery of the fraud value caught), the review rate chosen on the **valid** split is 7.5%, barely ahead of 5% (GBP 5.699m against GBP 5.698m on valid; `uv run python -m claimscope.models review_rate` prints the curve). At that rate the simulated 2024 test book saves GBP 11.1m after review costs. That is simulated money and only shows the shape of the cost curve.
 
 Weaknesses, as measured:
 
@@ -142,6 +142,8 @@ A small PyTorch network (45 inputs, layers of 64 and 32, seed 20260101) was trai
 
 Brackets are 95% intervals from 2,000 cluster bootstrap samples: whole rings, or whole claimants, are resampled, and both models are scored on each sample, so the difference is paired. The full report is `pipeline/eval/pytorch_comparison.json`.
 
+The bootstrap clusters are the planted ring id, or else the claimant id, only. Other claims that depend on each other stay apart, so the intervals may be slightly narrow. The intervals also exclude training-seed variance: each model was trained once.
+
 **Leakage check.** No `truth_*` column is a feature, the splits do not overlap in loss date, each claim is in one split, the network's input scaling is fitted on train only, and no narrative appears in both train and test. Three things still flatter the scores:
 
 - 13.8% of test fraud claims share a phone, email, bank account, vehicle or address with a train fraud claim, and no honest claim does. Without those 420 claims, PR-AUC falls to 0.891 (LightGBM) and 0.848 (PyTorch). The ranking does not change.
@@ -151,6 +153,8 @@ Brackets are 95% intervals from 2,000 cluster bootstrap samples: whole rings, or
 ### Power BI report (UNVERIFIED in Power BI Desktop)
 
 `powerbi/ClaimScope.pbip` is a Power BI project over a star schema of the 77,964 **simulated** 2024 test claims, with three pages: claim queue, fraud patterns, model quality. The simulated truth sits in its own table, and a test fails if the claim queue page uses it.
+
+The queue gets its rings from the ring finder over all claims, which does not read the truth, and a test fails if the ring ids change with the truth columns. 8,231 of the test claims are in 5,630 rings, and 1,249 of those claims are fraud (15%, against 3.9% overall). `uv run python -m claimscope.powerbi` prints these counts. The `LINK-` ids here do not match the `RING-` ids of the web demo.
 
 Checked without Power BI: the 34 JSON files passed Microsoft's published schemas, Microsoft's Tabular Object Model loads the semantic model (CI does this), and tests check the keys and every field the visuals name. **Not checked:** that Power BI Desktop opens it, that the DAX and Power Query run, and how the pages look.
 
@@ -318,6 +322,7 @@ dotnet run --project dotnet/src/ClaimScope.Api       # reads web/data/model.json
 - The rules scenarios and the simulator were written by the same author, so their thresholds are not independent.
 - Train and validation case risks in `cases.json` are in-sample. Only test-split figures are quoted above.
 - Trap cohorts are sampled, not shipped complete, because of the 25 MB artifact cap on `cases.json`.
+- The web demo ships a subset of the rings, and the build picks that subset with the simulated truth (`models/sampling.py`). A ring link on a web case is therefore a hint about the truth. The harness uses that link as evidence, so its referral figures are not independent of the truth.
 - The external benchmark in the original plan (a public vehicle-claims file) was not run: no stable source without credentials was found.
 - Statute search misses abstract questions and does not include every schedule (the Road Traffic Act, Money Laundering Regulations and Proceeds of Crime Act schedules are not ingested).
 - The harness recommends. It is not a decision system, and nothing here is legal advice.
@@ -355,7 +360,7 @@ cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && pnpm eval:gate && 
 cd dotnet && dotnet test && dotnet format --verify-no-changes
 ```
 
-Current state of those checks: 657 Python tests (8 need data files that are not committed), 1,538 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README and `LEARN.md`.
+Current state of those checks: 661 Python tests (8 need data files that are not committed), 1,538 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README and `LEARN.md`.
 
 ## Deploy
 
@@ -377,7 +382,7 @@ terraform apply -var image_tag=$TAG
 
 ```
 pipeline/src/claimscope/   stats19, simulate, aml, law, models, challenger, powerbi, fetch, manifest
-pipeline/tests/            657 tests
+pipeline/tests/            661 tests
 web/e2e/                   Playwright and WCAG 2.2 AA checks
 dotnet/src/                ClaimScope.Scoring (scorer), ClaimScope.Api (HTTP)
 dotnet/tests/              xUnit: parity with the golden vectors and stored cases
