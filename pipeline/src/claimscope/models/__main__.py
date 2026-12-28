@@ -8,6 +8,7 @@ rerun alone. With no argument, or ``all``, every stage runs.
     golden    golden vectors for the TypeScript parity test
     rings     retrospective rings, web/data/rings.json
     cases     stratified case sample, web/data/cases.json
+    review_rate  cost curve on the valid split, and the review rate it chooses
     holdout   hold-one-typology-out refits (slow)
     ablation  leave-one-feature-group-out LightGBM refits (slow)
     metrics   web/data/metrics_model.json, with the leakage audit of the claims book
@@ -20,7 +21,12 @@ import time
 from collections.abc import Callable, Sequence
 
 from claimscope.models.stages import stage_features, stage_golden, stage_train
-from claimscope.models.stages_metrics import stage_ablation, stage_holdout, stage_metrics
+from claimscope.models.stages_metrics import (
+    stage_ablation,
+    stage_holdout,
+    stage_metrics,
+    stage_review_rate,
+)
 from claimscope.models.stages_ship import stage_cases, stage_rings
 from claimscope.paths import ensure_dirs
 
@@ -30,6 +36,7 @@ STAGES: dict[str, Callable[[], None]] = {
     "golden": stage_golden,
     "rings": stage_rings,
     "cases": stage_cases,
+    "review_rate": stage_review_rate,
     "holdout": stage_holdout,
     "ablation": stage_ablation,
     "metrics": stage_metrics,

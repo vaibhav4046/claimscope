@@ -80,6 +80,22 @@ def stage_ablation() -> None:
     write_json(ABLATION_PATH, ablation_rows(loaded.inputs, loaded.splits), 2)
 
 
+def stage_review_rate() -> None:
+    """Choose the review rate on the valid split: the rate with the largest net saving there."""
+    loaded = load_all()
+    rows = loaded.splits.valid
+    curve = ev.cost_curve(
+        pl.read_parquet(SCORES_PATH)["raw"].to_numpy()[rows],
+        loaded.inputs.is_fraud[rows],
+        loaded.frame["amount_claimed"].to_numpy()[rows],
+    )
+    chosen = max(curve, key=lambda row: row["netSavingGbp"])
+    for row in curve:
+        print(f"valid {row['reviewPct']:g}%: net saving GBP {row['netSavingGbp']:,.0f}")
+    print(f"chosen on valid: {chosen['reviewPct']:g}% (simulated claims)")
+    update_report("reviewRate", {"split": "valid", "chosen": chosen, "curve": curve})
+
+
 def dataset_block(loaded: Loaded) -> JsonDict:
     frame, fraud = loaded.frame, loaded.inputs.is_fraud
     splits: JsonDict = {}
