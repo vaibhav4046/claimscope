@@ -55,7 +55,7 @@ export function Trust() {
         </table>
       </div>
       <p className="mt-3 text-sm text-ink-2">
-        The claims are simulated, so these measure how the harness handles planted patterns, not real fraud.{" "}
+        The claims are simulated, so these measure how it handles planted patterns, not real fraud.{" "}
         <Link href="/evals">See every measure and its interval</Link>
       </p>
     </>

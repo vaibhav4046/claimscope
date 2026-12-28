@@ -395,7 +395,7 @@ cd dotnet && dotnet test && dotnet format --verify-no-changes
 
 **What another machine gives.** The committed model figures were built on a Linux cloud VM. The STATS19 files downloaded there matched the hashes in the manifest. The code before the late-report rule gave LightGBM PR-AUC 0.902 both there and in the earlier laptop build, but not the same digits, and PyTorch 0.827 there against 0.861 on the laptop. Expect the third decimal to move for LightGBM, more for PyTorch, and a slightly different case sample.
 
-Current state of those checks: 663 Python tests (8 need data files that are not committed), 1,539 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README and `LEARN.md`.
+Current state of those checks: 668 Python tests (8 need data files that are not committed), 1,556 web tests (1 skipped), 124 browser tests and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README and `LEARN.md`.
 
 ## Deploy
 
@@ -417,7 +417,7 @@ terraform apply -var image_tag=$TAG
 
 ```
 pipeline/src/claimscope/   stats19, simulate, aml, law, models, challenger, powerbi, fetch, manifest
-pipeline/tests/            663 tests
+pipeline/tests/            668 tests
 web/e2e/                   Playwright and WCAG 2.2 AA checks
 dotnet/src/                ClaimScope.Scoring (scorer), ClaimScope.Api (HTTP)
 dotnet/tests/              xUnit: parity with the golden vectors and stored cases
