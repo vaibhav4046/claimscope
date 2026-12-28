@@ -69,14 +69,12 @@ describe("cross-artifact consistency", () => {
   it.skipIf(!have("cases.json", "rings.json"))("rings and cases reference each other", () => {
     const cases = z.array(CaseFile).parse(readArtifact("cases.json"));
     const rings = z.array(Ring).parse(readArtifact("rings.json"));
-    const caseIds = new Set(cases.map((c) => c.id));
-    const ringIds = new Set(rings.map((r) => r.id));
-    for (const c of cases) {
-      if (c.ringId !== null) expect(ringIds.has(c.ringId), `${c.id} -> ${c.ringId}`).toBe(true);
-    }
-    for (const r of rings) {
-      for (const id of r.claimIds) expect(caseIds.has(id), `${r.id} -> ${id}`).toBe(true);
-    }
+    // A ring lists every member the ring finder gave it, with or without a case of its own.
+    const ringOf = new Map(rings.flatMap((r) => r.claimIds.map((id) => [id, r.id] as const)));
+    expect(ringOf.size).toBe(rings.reduce((sum, r) => sum + r.claimIds.length, 0));
+    for (const c of cases) expect(c.ringId, c.id).toBe(ringOf.get(c.id) ?? null);
+    const withCases = new Set(cases.map((c) => c.ringId));
+    for (const r of rings) expect(withCases.has(r.id), r.id).toBe(true);
   });
 
   it.skipIf(!have("law_chunks.json", "law_index.json"))("law index matches chunk count", () => {

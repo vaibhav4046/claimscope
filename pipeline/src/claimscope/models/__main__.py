@@ -6,7 +6,7 @@ rerun alone. With no argument, or ``all``, every stage runs.
     features  as-of features and scenarios for every claim
     train     fit the four models, calibrate, export web/data/model.json
     golden    golden vectors for the TypeScript parity test
-    rings     retrospective rings, web/data/rings.json
+    rings     retrospective rings of the sampled claims, web/data/rings.json
     cases     stratified case sample, web/data/cases.json
     review_rate  cost curve on the valid split, and the review rate it chooses
     holdout   hold-one-typology-out refits (slow)

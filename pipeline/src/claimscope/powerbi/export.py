@@ -62,8 +62,8 @@ def named_dimension(claims: pl.DataFrame, key: str, label: str) -> pl.DataFrame:
 def queue_rings(claims: pl.DataFrame) -> list[dict[str, Any]]:
     """The rings of the claim queue, from the truth-free ring finder over the whole book.
 
-    web/data/rings.json is not an input: the web demo picks that subset with the simulated truth,
-    so it would tell the queue which claims are fraud. `claimIds` are the test claims of a ring
+    web/data/rings.json is not an input: it holds only the rings of the sampled cases, and the
+    sample is drawn with the simulated truth. `claimIds` are the test claims of a ring
     and `size` counts all its claims. The ids differ from the web demo's RING- ids on purpose.
     """
     frame = as_of_order(claims)

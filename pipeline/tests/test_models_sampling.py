@@ -5,18 +5,20 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
+import polars as pl
 import pytest
 from models_fixtures import claim, claims_frame
 
 from claimscope.models.constants import SPLITS, TRAPS, TYPOLOGIES
-from claimscope.models.rings import RingGroup
+from claimscope.models.rings import RingGroup, find_groups
 from claimscope.models.sampling import (
-    HONEST_RING_CLAIMS,
     MIN_HOUSEHOLDS,
+    RING_CLAIMS,
     TRAP_MINIMUMS,
     check_minimums,
     default_targets,
     draw_sample,
+    groups_of,
     select_rings,
     stable_key,
     stratum_labels,
@@ -136,28 +138,45 @@ def group(start: int, size: int) -> RingGroup:
     return RingGroup(np.arange(start, start + size, dtype=np.int64))
 
 
-def test_select_rings_ships_fraud_and_household_groups_and_only_test_claims() -> None:
-    rows = [claim(i, split="test") for i in range(14)]
-    rows[0] = {**rows[0], "truth_is_fraud": True, "truth_typology": "crash_for_cash_ring"}
-    rows[2] = {**rows[2], "truth_trap": "guilt_by_association"}
+def test_select_rings_ships_only_groups_of_test_claims() -> None:
+    rows = [claim(i, split="test") for i in range(8)]
     rows[6] = {**rows[6], "split": "valid"}
     frame = claims_frame(rows)
-    groups = [group(0, 2), group(2, 2), group(4, 2), group(6, 2), group(8, 3)]
-    chosen = select_rings(frame, groups)
-    starts = [int(g.rows[0]) for g in chosen]
-    assert 0 in starts
-    assert 2 in starts
-    assert 6 not in starts
-    assert starts == sorted(starts)
+    chosen = select_rings(frame, [group(0, 2), group(2, 2), group(4, 2), group(6, 2)])
+    assert [int(g.rows[0]) for g in chosen] == [0, 2, 4]
 
 
-def test_select_rings_caps_the_honest_claims_it_ships() -> None:
-    count = 2 * (HONEST_RING_CLAIMS // 2 + 10)
+def test_select_rings_caps_the_claims_it_ships() -> None:
+    count = RING_CLAIMS + 20
     frame = claims_frame([claim(i, split="test") for i in range(count)])
     groups = [group(i, 2) for i in range(0, count, 2)]
     chosen = select_rings(frame, groups)
-    shipped = sum(len(g.rows) for g in chosen)
-    assert 0 < shipped <= HONEST_RING_CLAIMS
-    assert select_rings(frame, groups) == chosen or [
-        g.rows.tolist() for g in select_rings(frame, groups)
-    ] == [g.rows.tolist() for g in chosen]
+    assert sum(len(g.rows) for g in chosen) == RING_CLAIMS
+    again = select_rings(frame, groups)
+    assert [g.rows.tolist() for g in again] == [g.rows.tolist() for g in chosen]
+
+
+def test_groups_of_lists_each_group_with_a_shipped_claim_in_full() -> None:
+    found = groups_of([group(0, 2), group(2, 3), group(5, 2)], np.array([3, 9], dtype=np.int64))
+    assert [g.rows.tolist() for g in found] == [[2, 3, 4]]
+
+
+def test_ring_membership_does_not_change_when_the_truth_is_shuffled_or_dropped() -> None:
+    rows = [claim(i, split="test", phone_id=f"PH-{i // 2}") for i in range(600)]
+    for i in range(0, 120, 2):
+        rows[i] = {**rows[i], "truth_is_fraud": True, "truth_typology": "crash_for_cash_ring"}
+    for i in range(120, 140, 2):
+        rows[i] = {**rows[i], "truth_trap": "guilt_by_association"}
+    frame = claims_frame(rows)
+    truth = [c for c in frame.columns if c.startswith("truth_")]
+
+    def membership(claims: pl.DataFrame) -> list[list[int]]:
+        groups = find_groups(claims)
+        listed = [*select_rings(claims, groups), *groups_of(groups, np.array([7, 130, 599]))]
+        return [g.rows.tolist() for g in listed]
+
+    shuffled = frame.with_columns(pl.col(c).shuffle(seed=1) for c in truth)
+    expected = membership(frame)
+    assert expected
+    assert membership(shuffled) == expected
+    assert membership(frame.drop(truth)) == expected
