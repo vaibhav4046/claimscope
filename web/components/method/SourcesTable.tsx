@@ -16,7 +16,7 @@ export function SourcesTable({ manifest }: { manifest: Manifest | null }) {
     );
   }
   return (
-    <div role="region" aria-label="Data sources and licences" tabIndex={0} className="overflow-x-auto">
+    <div role="region" aria-label="Table of data sources" tabIndex={0} className="overflow-x-auto">
       <table className="ledger min-w-[56rem]">
         <caption className="sr-only">Data sources with licence, retrieval date, size and content hash</caption>
         <thead>

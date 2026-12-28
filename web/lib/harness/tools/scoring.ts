@@ -8,7 +8,7 @@
 import { z } from "zod";
 import { Band, ConformalLabel, Contribution, Scenario, Unit } from "../../contracts";
 import { STRONG_SCENARIO_SEVERITY } from "../constants";
-import { fmtNum, fmtPct } from "../numfmt";
+import { fmtNum, fmtPct, fmtProbability } from "../numfmt";
 import { defineTool, NoInput, ToolError } from "./types";
 
 const MAX_OVERRIDES = 8;
@@ -75,7 +75,7 @@ export const scoreClaimTool = defineTool({
   summarise(o) {
     const lead = o.topContributions[0];
     const driver = lead === undefined ? "" : `; top driver ${lead.feature} (${lead.contribution >= 0 ? "+" : "-"}${fmtNum(Math.abs(lead.contribution))})`;
-    const base = `fraud probability ${fmtPct(o.probability)} (band ${o.band}, conformal ${o.conformal})${driver}`;
+    const base = `fraud probability ${fmtProbability(o.probability)} (band ${o.band}, conformal ${o.conformal})${driver}`;
     return o.whatIf ? `what-if: ${base}, baseline ${fmtPct(o.baselineProbability)}` : base;
   },
 });

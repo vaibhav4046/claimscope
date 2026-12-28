@@ -29,18 +29,29 @@ def linked_to_train_fraud(frame: pl.DataFrame) -> BoolArray:
     return np.asarray(linked & (frame["split"] != "train").to_numpy(), dtype=bool)
 
 
-def hard_checks(frame: pl.DataFrame, feature_names: Sequence[str]) -> dict[str, bool]:
+def hard_checks(
+    frame: pl.DataFrame,
+    feature_names: Sequence[str],
+    *,
+    fit_rows: NDArray[np.intp] | None = None,
+) -> dict[str, bool]:
+    """`fit_rows` are the rows that trained, stopped or calibrated a model."""
     bounds = {name: frame.filter(pl.col("split") == name)["loss_date"] for name in SPLIT_ORDER}
     ordered = all(
         len(bounds[a]) > 0 and len(bounds[b]) > 0 and bounds[a].max() < bounds[b].min()  # type: ignore[operator]
         for a, b in (("train", "valid"), ("valid", "test"))
     )
-    return {
+    checks = {
         "noTruthColumnIsAFeature": not any(name.startswith("truth") for name in feature_names),
         "splitsAreOrderedByLossDate": ordered,
         "everyClaimIsInExactlyOneSplit": frame["claim_id"].n_unique() == frame.height
         and bool(frame["split"].is_in(list(SPLIT_ORDER)).all()),
     }
+    if fit_rows is not None:
+        test_start = bounds["test"].min()
+        reported = frame["reported_date"].gather(fit_rows.tolist())
+        checks["noFitClaimReportedInTheTestPeriod"] = bool((reported < test_start).all())
+    return checks
 
 
 def findings(frame: pl.DataFrame) -> dict[str, float]:

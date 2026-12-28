@@ -32,7 +32,8 @@ const post = (summary: string, request: z.ZodType, ok: ReturnType<typeof reply>)
 const Health = z.object({
   status: z.enum(["ok", "unavailable"]),
   checks: z.record(z.string(), z.enum(["ok", "failed"])),
-  llm: z.enum(["ready", "unavailable"]),
+  planner: z.literal("playbook").describe("The planner that always works. It needs no language model."),
+  llm: z.enum(["ready", "unavailable"]).describe("Whether the optional language-model planner can be chosen."),
   uptimeSec: z.number().int(),
 });
 
@@ -42,7 +43,7 @@ export function openApiDocument() {
     info: {
       title: "ClaimScope API",
       version: "1.0.0",
-      description: "Investigation harness for UK motor claims. Claims are simulated; a person approves every outcome.",
+      description: "A desk for checking UK motor claims. Claims are simulated; a person approves every outcome.",
     },
     paths: {
       "/api/health": { get: { summary: "Readiness of the data artifacts", responses: { "200": reply("Ready.", Health), "503": reply("Not ready.", Health) } } },

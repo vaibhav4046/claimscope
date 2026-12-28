@@ -5,6 +5,7 @@ import { CaseSheet, type CaseSheetProps } from "@/components/case/CaseSheet";
 import { ErrorPanel, SheetSkeleton } from "@/components/ui/States";
 import { DataError, getCase, getRing, getStats19 } from "@/lib/data";
 import { getFeatureSpecs } from "@/lib/case/specs";
+import { resolveLlm } from "@/lib/harness/llm-config";
 
 type Params = Promise<{ id: string }>;
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /** Everything the sheet reads, or null when an artifact is missing. An unknown id is a 404. */
-function loadSheet(id: string): CaseSheetProps | null {
+function loadSheet(id: string): Omit<CaseSheetProps, "llmReady"> | null {
   if (!CASE_ID.test(id)) notFound();
   try {
     const c = getCase(id);
@@ -45,7 +46,8 @@ async function CaseContent({ params }: { params: Params }) {
       </div>
     );
   }
-  return <CaseSheet {...sheet} />;
+  const llmReady = (await resolveLlm()).kind === "ready";
+  return <CaseSheet {...sheet} llmReady={llmReady} />;
 }
 
 export default function CasePage({ params }: { params: Params }) {

@@ -5,11 +5,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { AmlSection } from "@/components/evals/AmlSection";
 import { EvalsBody } from "@/components/evals/EvalsBody";
-import { READING_RULES } from "@/components/evals/EvalsHeader";
+import { readingRules } from "@/components/evals/EvalsHeader";
 import { runNotice } from "@/components/evals/RunNotice";
 import { NoHits } from "@/components/law/NoHits";
 import { Guardrails, HonestLimits } from "@/components/method/Limits";
-import { AmlMetrics, LawMetrics } from "@/lib/contracts";
+import { AmlMetrics, LawMetrics, ModelMetrics } from "@/lib/contracts";
 import { amlHeadline } from "@/lib/evals/headlines";
 import { formatPercent } from "@/lib/format";
 import { DEFAULT_LIMITS } from "@/lib/harness/constants";
@@ -76,12 +76,15 @@ const html = (scorecard: EvalScorecard | null): string =>
   renderToStaticMarkup(createElement(EvalsBody, { scorecard, models: null, aml: null, law: null }));
 
 describe("How to read these numbers", () => {
-  const text = READING_RULES.map((rule) => `${rule.lead} ${rule.body}`).join(" ");
+  const audit = ModelMetrics.parse(JSON.parse(read("data", "metrics_model.json"))).leakageAudit ?? [];
+  const auc = (probe: string): string => audit.find((row) => row.probe === probe)!.auc.toFixed(2);
+  const joined = (rules: ReturnType<typeof readingRules>): string => rules.map((rule) => `${rule.lead} ${rule.body}`).join(" ");
+  const text = joined(readingRules(audit));
 
   it("is on the page whether or not a scorecard loaded, with every rule's heading", () => {
     for (const page of [html(card()), html(null)]) {
       expect(page).toContain('aria-label="How to read these numbers"');
-      READING_RULES.forEach((rule) => expect(page).toContain(rule.lead));
+      readingRules(undefined).forEach((rule) => expect(page).toContain(rule.lead));
     }
   });
 
@@ -89,7 +92,25 @@ describe("How to read these numbers", () => {
     expect(text).toMatch(/simulator defines the fraud/i);
     expect(text).toMatch(/phone, email, bank account, vehicle/);
     expect(text).toMatch(/narratives carry information about the fraud label/);
-    expect(text).toMatch(/separate stream is reducing that leakage/);
+  });
+
+  it("takes the leak figures from the stored audit, not from a typed sentence", () => {
+    const idProbes = audit.filter((row) => row.probe.startsWith("id_numeric:")).map((row) => row.auc);
+    expect(text).toContain(`${Math.min(...idProbes).toFixed(2)} to ${Math.max(...idProbes).toFixed(2)}`);
+    expect(text).toContain(`AUC of ${auc("narrative_text")}`);
+    expect(text).toContain(`documents ${auc("documents_text")}`);
+  });
+
+  it("quotes no leak figure when no audit is stored", () => {
+    const bare = joined(readingRules(undefined));
+    expect(bare).toMatch(/narratives carry information about the fraud label/);
+    expect(bare).not.toMatch(/AUC of \d/);
+  });
+
+  it("carries no internal note about work that is still to be done", () => {
+    for (const rules of [readingRules(audit), readingRules(undefined)]) {
+      expect(joined(rules)).not.toMatch(/separate stream|until it lands/i);
+    }
   });
 
   it("says ablations are not retrainings and masked rows are not independent", () => {
@@ -105,6 +126,15 @@ describe("How to read these numbers", () => {
 
   it("uses no em dash or en dash", () => {
     expect(text).not.toMatch(DASHES);
+  });
+});
+
+describe("the sheet's title block", () => {
+  it("calls the fixed metrics date the data's as-of date, never a generation time", () => {
+    const models = ModelMetrics.parse(JSON.parse(read("data", "metrics_model.json")));
+    const page = renderToStaticMarkup(createElement(EvalsBody, { scorecard: null, models, aml: null, law: null }));
+    expect(page).toContain("Simulated data as of");
+    expect(page).not.toContain("Model metrics generated");
   });
 });
 

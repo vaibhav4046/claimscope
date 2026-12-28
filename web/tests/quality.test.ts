@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import type { InvestigationReport } from "@/lib/contracts";
+import { mutations } from "@/lib/quality/faithfulness";
 import { brokenFloors, valueAt, type QualityReport } from "@/lib/quality/report";
 import { isHeldOut } from "@/lib/quality/retrieval";
 import { estimate, hitAt, ndcgAt, reciprocalRank } from "@/lib/quality/stats";
@@ -56,5 +58,20 @@ describe("floors", () => {
   it("refuses a floor that names no metric, so a typo cannot pass silently", () => {
     expect(() => valueAt(report, "feedback.missing")).toThrow();
     expect(() => brokenFloors(report, { min: { nothing: 0 }, max: {} })).toThrow();
+  });
+});
+
+describe("the invented-statute attack", () => {
+  const chunk = (id: string) => ({ id, citation: `Citation ${id}`, url: `https://example.test/${id}` });
+  const lookup = (id: string) => chunk(id) as unknown as ReturnType<Parameters<typeof mutations>[0]>;
+  const cite = (id: string) => ({ chunkId: id, citation: `Citation ${id}`, url: `https://example.test/${id}`, why: "Returned by the search." });
+  const attack = (cited: string[]) => mutations(lookup).law_invented!({ lawCitations: cited.map(cite) } as unknown as InvestigationReport);
+
+  it("attacks every report, including one that already cites the usual planted statute", () => {
+    for (const cited of [[], ["ukpga-2006-35:s.2"]]) {
+      const added = attack(cited)!.lawCitations.slice(cited.length);
+      expect(added).toHaveLength(1);
+      expect(cited).not.toContain(added[0]!.chunkId);
+    }
   });
 });

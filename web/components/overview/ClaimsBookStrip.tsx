@@ -64,7 +64,7 @@ export function ClaimsBookStrip({ dataset }: { dataset: ModelMetrics["dataset"] 
   return (
     <section aria-labelledby="claims-book-title" className="mt-20 border-y border-rule-strong bg-paper-2">
       <div className="page-frame py-10">
-        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div>
             <Provenance kind="simulated" source="claims simulator" />
             <h2 id="claims-book-title" className="section-title mt-3">

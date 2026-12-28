@@ -71,7 +71,7 @@ export function NavLinks() {
         onClick={() => setOpen(!open)}
       >
         <Icon name={open ? "close" : "menu"} size={16} />
-        Sheets
+        <span className="max-[359px]:sr-only">Sheets</span>
       </button>
 
       <nav

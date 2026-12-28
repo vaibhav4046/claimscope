@@ -1,0 +1,286 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "harness": {
+    "split": "test",
+    "cases": 100,
+    "system": {
+      "accuracy": {
+        "value": 0.8,
+        "low": 0.7000000000000001,
+        "high": 0.9,
+        "n": 100
+      },
+      "referralPrecision": {
+        "value": 0.8,
+        "low": 0.7000000000000001,
+        "high": 0.9,
+        "n": 100
+      },
+      "referralRecall": {
+        "value": 0.5,
+        "low": 0.4,
+        "high": 0.6,
+        "n": 100
+      },
+      "firmShare": {
+        "value": 0.8,
+        "low": 0.7000000000000001,
+        "high": 0.9,
+        "n": 100
+      },
+      "firmAccuracy": {
+        "value": 0.8,
+        "low": 0.7000000000000001,
+        "high": 0.9,
+        "n": 100
+      },
+      "honestReferred": {
+        "value": 0,
+        "low": -0.1,
+        "high": 0.1,
+        "n": 100
+      }
+    },
+    "baseline": {
+      "accuracy": {
+        "value": 0.9,
+        "low": 0.8,
+        "high": 1,
+        "n": 100
+      },
+      "referralPrecision": {
+        "value": 0.9,
+        "low": 0.8,
+        "high": 1,
+        "n": 100
+      },
+      "referralRecall": {
+        "value": 0.6000000000000001,
+        "low": 0.5000000000000001,
+        "high": 0.7000000000000001,
+        "n": 100
+      },
+      "firmShare": {
+        "value": 0.9,
+        "low": 0.8,
+        "high": 1,
+        "n": 100
+      },
+      "firmAccuracy": {
+        "value": 0.9,
+        "low": 0.8,
+        "high": 1,
+        "n": 100
+      },
+      "honestReferred": {
+        "value": 0,
+        "low": -0.1,
+        "high": 0.1,
+        "n": 100
+      }
+    },
+    "latencyMs": {
+      "p50": 1,
+      "p95": 2
+    }
+  },
+  "retrieval": {
+    "tune": {
+      "system": {
+        "answerable": 80,
+        "outOfScope": 20,
+        "recallAt1": {
+          "value": 0.49999999999999994,
+          "low": 0.3999999999999999,
+          "high": 0.6,
+          "n": 100
+        },
+        "recallAt5": {
+          "value": 0.7,
+          "low": 0.6,
+          "high": 0.7999999999999999,
+          "n": 100
+        },
+        "mrr": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "ndcgAt5": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "rejectedOutOfScope": {
+          "value": 0.7,
+          "low": 0.6,
+          "high": 0.7999999999999999,
+          "n": 100
+        },
+        "answeredAnswerable": {
+          "value": 0.7,
+          "low": 0.6,
+          "high": 0.7999999999999999,
+          "n": 100
+        },
+        "latencyMs": {
+          "p50": 1,
+          "p95": 2
+        }
+      },
+      "baseline": {
+        "answerable": 80,
+        "outOfScope": 20,
+        "recallAt1": {
+          "value": 0.39999999999999997,
+          "low": 0.29999999999999993,
+          "high": 0.5,
+          "n": 100
+        },
+        "recallAt5": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "mrr": {
+          "value": 0.5,
+          "low": 0.4,
+          "high": 0.6,
+          "n": 100
+        },
+        "ndcgAt5": {
+          "value": 0.5,
+          "low": 0.4,
+          "high": 0.6,
+          "n": 100
+        },
+        "rejectedOutOfScope": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "answeredAnswerable": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "latencyMs": {
+          "p50": 1,
+          "p95": 2
+        }
+      }
+    },
+    "heldOut": {
+      "system": {
+        "answerable": 80,
+        "outOfScope": 20,
+        "recallAt1": {
+          "value": 0.49999999999999994,
+          "low": 0.3999999999999999,
+          "high": 0.6,
+          "n": 100
+        },
+        "recallAt5": {
+          "value": 0.7,
+          "low": 0.6,
+          "high": 0.7999999999999999,
+          "n": 100
+        },
+        "mrr": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "ndcgAt5": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "rejectedOutOfScope": {
+          "value": 0.7,
+          "low": 0.6,
+          "high": 0.7999999999999999,
+          "n": 100
+        },
+        "answeredAnswerable": {
+          "value": 0.7,
+          "low": 0.6,
+          "high": 0.7999999999999999,
+          "n": 100
+        },
+        "latencyMs": {
+          "p50": 1,
+          "p95": 2
+        }
+      },
+      "baseline": {
+        "answerable": 80,
+        "outOfScope": 20,
+        "recallAt1": {
+          "value": 0.39999999999999997,
+          "low": 0.29999999999999993,
+          "high": 0.5,
+          "n": 100
+        },
+        "recallAt5": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "mrr": {
+          "value": 0.5,
+          "low": 0.4,
+          "high": 0.6,
+          "n": 100
+        },
+        "ndcgAt5": {
+          "value": 0.5,
+          "low": 0.4,
+          "high": 0.6,
+          "n": 100
+        },
+        "rejectedOutOfScope": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "answeredAnswerable": {
+          "value": 0.6,
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100
+        },
+        "latencyMs": {
+          "p50": 1,
+          "p95": 2
+        }
+      }
+    }
+  },
+  "faithfulness": {
+    "reports": 100,
+    "verifierFalseAlarms": 0,
+    "baselineFalseAlarms": 0,
+    "rows": [
+      {
+        "mutation": "number_changed",
+        "reports": 100,
+        "verifierCaught": 100,
+        "baselineCaught": 100
+      }
+    ]
+  },
+  "feedback": {
+    "cases": 0,
+    "satisfied": 0
+  }
+}

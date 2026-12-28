@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { BAND_COLOUR, BandMeter, ConformalTag } from "@/components/ui/RiskMarks";
 import type { CaseSummary } from "@/lib/data";
 import type { CaseSort } from "@/lib/data/case-list";
-import { formatDate, formatGbp, formatPercent } from "@/lib/format";
+import { formatDate, formatGbp, formatProbability } from "@/lib/format";
 import { CLAIM_TYPE_LABEL, scenarioLabel } from "@/lib/triage/labels";
 import { sortedBy, triageHref, type TriageState } from "@/lib/triage/query";
 
@@ -34,7 +34,7 @@ function Probability({ item }: { item: CaseSummary }) {
       <span className="h-1.5 w-12 bg-paper-2" aria-hidden="true">
         <span className="block h-full" style={{ width: `${Math.max(2, item.probability * 100)}%`, background: BAND_COLOUR[item.band] }} />
       </span>
-      <span className="num">{formatPercent(item.probability)}</span>
+      <span className="num">{formatProbability(item.probability)}</span>
     </span>
   );
 }

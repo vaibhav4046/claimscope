@@ -30,6 +30,14 @@ export function formatPercent(share: number, digits = 1): string {
   return `${(share * 100).toFixed(digits)}%`;
 }
 
+/**
+ * A fraud probability. The model is capped just short of 0 and 1 (99.95% at the top), so the two
+ * ends get a second decimal: one decimal would print the cap as a certain 100.0%.
+ */
+export function formatProbability(share: number): string {
+  return formatPercent(share, share >= 0.999 || share <= 0.001 ? 2 : 1);
+}
+
 /** Fixed decimals for model scores such as PR-AUC. */
 export function formatScore(value: number, digits = 3): string {
   return value.toFixed(digits);

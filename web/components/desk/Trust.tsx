@@ -23,7 +23,7 @@ export function Trust() {
   return (
     <>
       <div role="region" aria-label="Measured results" tabIndex={0} className="overflow-x-auto">
-        <table className="ledger min-w-[34rem]">
+        <table className="ledger max-sm:[&_td]:px-2 max-sm:[&_th]:px-2 max-sm:[&_th]:whitespace-normal sm:min-w-[34rem]">
           <caption className="sr-only">ClaimScope against a plain baseline on each measure</caption>
           <thead>
             <tr>
@@ -34,7 +34,9 @@ export function Trust() {
               <th scope="col" className="is-num">
                 Plain baseline
               </th>
-              <th scope="col">Measured on</th>
+              <th scope="col" className="hidden sm:table-cell">
+                Measured on
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -42,17 +44,18 @@ export function Trust() {
               <tr key={label}>
                 <th scope="row" className="!bg-transparent !font-medium whitespace-normal">
                   {label}
+                  <span className="mt-0.5 block text-xs font-normal text-ink-3 sm:hidden">{on}</span>
                 </th>
                 <td className="is-num num">{formatPercent(system)}</td>
                 <td className="is-num num text-ink-3">{formatPercent(baseline)}</td>
-                <td className="text-ink-3">{on}</td>
+                <td className="hidden text-ink-3 sm:table-cell">{on}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p className="mt-3 text-sm text-ink-2">
-        The claims are simulated, so these measure how the harness handles planted patterns, not real fraud.{" "}
+        The claims are simulated, so these measure how it handles planted patterns, not real fraud.{" "}
         <Link href="/evals">See every measure and its interval</Link>
       </p>
     </>

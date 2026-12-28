@@ -31,5 +31,6 @@ export const GET = observed("/api/health", async (request, traceId) => {
   }
   const ready = Object.values(checks).every((c) => c === "ok");
   const llm = (await resolveLlm()).kind;
-  return json({ status: ready ? "ok" : "unavailable", checks, llm, uptimeSec: Math.round(process.uptime()) }, ready ? 200 : 503);
+  // The playbook needs no model, so an unavailable language model is not a fault.
+  return json({ status: ready ? "ok" : "unavailable", checks, planner: "playbook", llm, uptimeSec: Math.round(process.uptime()) }, ready ? 200 : 503);
 });

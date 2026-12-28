@@ -23,7 +23,9 @@ from claimscope.models.train import Splits
 
 def inputs() -> tuple[ReferenceModel, np.ndarray, Splits]:
     _, _, x, _ = mini_model()
-    splits = Splits(np.arange(0, 3000), np.arange(3000, 4500), np.arange(4500, 6000))
+    splits = Splits(
+        np.arange(0, 3000), np.arange(3000, 4500), np.arange(4500, 6000), np.arange(3000, 4500)
+    )
     return ReferenceModel(mini_bundle()), x, splits
 
 
@@ -81,6 +83,6 @@ def test_extreme_rows_cover_constant_and_out_of_range_vectors() -> None:
 
 def test_too_few_distinct_vectors_is_an_error() -> None:
     model, x, _ = inputs()
-    tiny = Splits(np.arange(0, 3), np.arange(3, 6), np.arange(6, 9))
+    tiny = Splits(np.arange(0, 3), np.arange(3, 6), np.arange(6, 9), np.arange(3, 6))
     with pytest.raises(ValueError, match="200"):
         build_golden(model, x[:9], tiny)

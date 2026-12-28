@@ -5,7 +5,7 @@ import { BandMeter, ConformalTag } from "@/components/ui/RiskMarks";
 import { ErrorPanel, Skeleton } from "@/components/ui/States";
 import { ApiError, scoreWithOverrides } from "@/lib/api-client";
 import type { FeatureSpec, ScoreResult } from "@/lib/contracts";
-import { formatPercent, plural } from "@/lib/format";
+import { plural, formatProbability } from "@/lib/format";
 import { WhatIfInputs } from "./WhatIfInputs";
 import { WhatIfResult } from "./WhatIfResult";
 import { parseDrafts, type FeatureChange, type WhatIfBaseline } from "./whatIfLogic";
@@ -58,7 +58,7 @@ function BaselineStrip({ baseline }: { baseline: WhatIfBaseline }) {
     <dl className="titleblock mt-4">
       <div>
         <dt className="label">Baseline probability</dt>
-        <dd className="num mt-1 text-sm text-ink">{formatPercent(baseline.probability)}</dd>
+        <dd className="num mt-1 text-sm text-ink">{formatProbability(baseline.probability)}</dd>
       </div>
       <div>
         <dt className="label">Baseline band</dt>

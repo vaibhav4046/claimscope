@@ -21,6 +21,8 @@ export interface CaseSheetProps {
   stats: Stats19Summary;
   ring: Ring | null;
   specs: readonly FeatureSpec[] | undefined;
+  /** Whether this server has a language model the investigator could use. */
+  llmReady: boolean;
 }
 
 function navItems(hasRing: boolean): SheetNavItem[] {
@@ -89,7 +91,7 @@ function ScoreSection({ c, specs }: Pick<CaseSheetProps, "c" | "specs">) {
 }
 
 /** Everything on one claim, in the order a reviewer works it: the score, the investigation, then the evidence. */
-export function CaseSheet({ c, stats, ring, specs }: CaseSheetProps) {
+export function CaseSheet({ c, stats, ring, specs, llmReady }: CaseSheetProps) {
   return (
     <>
       <Header c={c} />
@@ -98,10 +100,10 @@ export function CaseSheet({ c, stats, ring, specs }: CaseSheetProps) {
       <Section
         id="investigator"
         title="Investigator"
-        caption="Plans, calls tools, checks every finding against evidence and writes a report. It recommends. It cannot pay or deny a claim."
+        caption="Runs the checks, ties every finding to its evidence and writes a report. It recommends. It cannot pay or deny a claim."
         aside={<Provenance kind="model" />}
       >
-        <InvestigatorPanel caseId={c.id} />
+        <InvestigatorPanel caseId={c.id} llmReady={llmReady} />
       </Section>
       <Section
         id="scenarios"

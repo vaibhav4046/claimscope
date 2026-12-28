@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BandMeter } from "@/components/ui/RiskMarks";
 import { getCase, listCases, type CaseSummary } from "@/lib/data";
-import { formatGbp, formatPercent } from "@/lib/format";
+import { formatGbp, formatProbability } from "@/lib/format";
 import { CLAIM_TYPE_LABEL, scenarioLabel } from "@/lib/triage/labels";
 
 const SHOWN = 8;
@@ -35,7 +35,7 @@ function Row({ item }: { item: CaseSummary }) {
       <div className="flex items-center gap-3 md:block">
         <BandMeter band={item.band} />
         <p className="text-xs text-ink-3 md:mt-1">
-          <span className="num text-ink">{formatPercent(item.probability)}</span> fraud probability
+          <span className="num text-ink">{formatProbability(item.probability)}</span> fraud probability
         </p>
       </div>
       <ul aria-label={`Why ${item.id} is listed`} className="flex flex-wrap content-start gap-1">

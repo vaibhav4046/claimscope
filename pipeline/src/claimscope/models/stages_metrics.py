@@ -83,7 +83,7 @@ def stage_ablation() -> None:
 def stage_review_rate() -> None:
     """Choose the review rate on the valid split: the rate with the largest net saving there."""
     loaded = load_all()
-    rows = loaded.splits.valid
+    rows = loaded.splits.fit_valid
     curve = ev.cost_curve(
         pl.read_parquet(SCORES_PATH)["raw"].to_numpy()[rows],
         loaded.inputs.is_fraud[rows],

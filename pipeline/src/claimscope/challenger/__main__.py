@@ -32,6 +32,8 @@ from claimscope.paths import REPO_ROOT
 
 REPORT_PATH = REPO_ROOT / "pipeline" / "eval" / "pytorch_comparison.json"
 DRAWS = 2000
+# Networks trained with other seeds, to show how far training luck moves the score.
+SEEDS = 5
 
 FloatArray = NDArray[np.float64]
 BoolArray = NDArray[np.bool_]
@@ -67,9 +69,10 @@ def compare(
     scores: pl.DataFrame,
     *,
     draws: int = DRAWS,
+    seeds: int = SEEDS,
 ) -> dict[str, Any]:
     """Both models on the same claims. `scores` is the LightGBM score table, claim for claim."""
-    train, valid, test = splits.train, splits.valid, splits.test
+    train, valid, test = splits.train, splits.fit_valid, splits.test
     if scores["claim_id"].to_list() != frame["claim_id"].to_list():
         raise ValueError("LightGBM scores do not match the claims; rerun the train stage")
 
@@ -114,7 +117,13 @@ def compare(
         seed=SEED,
     )
 
-    checks = leakage.hard_checks(frame, FEATURE_NAMES)
+    run_seeds = [SEED + offset for offset in range(seeds)]
+    by_seed = [ev.rounded(ev.pr_auc(raw["pytorch"][test], y[test]))]
+    for other in run_seeds[1:]:
+        again = fit_network(x[train], y[train], x[valid], y[valid], seed=other)
+        by_seed.append(ev.rounded(ev.pr_auc(again.logits(x[test]), y[test])))
+
+    checks = leakage.hard_checks(frame, FEATURE_NAMES, fit_rows=np.concatenate([train, valid]))
     if not all(checks.values()):
         raise ValueError(f"leakage check failed: {checks}")
     unlinked = test[~leakage.linked_to_train_fraud(frame)[test]]
@@ -125,7 +134,12 @@ def compare(
         "those patterns and say nothing about performance on real claims.",
         "split": {
             name: {"claims": len(rows), "fraud": int(y[rows].sum())}
-            for name, rows in (("train", train), ("valid", valid), ("test", test))
+            for name, rows in (
+                ("train", train),
+                ("valid", splits.valid),
+                ("validUsedForFitting", valid),
+                ("test", test),
+            )
         },
         "seed": SEED,
         "torchVersion": torch.__version__,
@@ -138,6 +152,14 @@ def compare(
             "validPrAuc": ev.rounded(fitted.valid_pr_auc),
         },
         "test": result,
+        "seedSpread": {
+            "note": "PyTorch test PR-AUC when only the training seed changes. The bootstrap "
+            "intervals do not include this.",
+            "seeds": run_seeds,
+            "testPrAuc": by_seed,
+            "min": min(by_seed),
+            "max": max(by_seed),
+        },
         "calibrationOnTest": calibrated,
         "prCurves": curves,
         "calibrationBins": bins,
@@ -153,6 +175,7 @@ def compare(
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m claimscope.challenger", description=__doc__)
     parser.add_argument("--draws", type=int, default=DRAWS, help="bootstrap samples")
+    parser.add_argument("--seeds", type=int, default=SEEDS, help="training seeds to try")
     parser.add_argument("--out", type=Path, default=REPORT_PATH)
     args = parser.parse_args(argv)
     loaded = load_all()
@@ -163,11 +186,14 @@ def main(argv: Sequence[str] | None = None) -> None:
         loaded.splits,
         pl.read_parquet(SCORES_PATH),
         draws=args.draws,
+        seeds=args.seeds,
     )
     write_json(args.out, report, 2)
     for name, block in report["test"]["models"].items():
         value = block["prAuc"]
         print(f"{name}: test PR-AUC {value['value']} [{value['low']}, {value['high']}]")
+    spread = report["seedSpread"]
+    print(f"pytorch across {args.seeds} seeds: PR-AUC {spread['min']} to {spread['max']}")
     print(report["verdict"], "(simulated claims)")
 
 

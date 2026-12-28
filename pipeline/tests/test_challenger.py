@@ -165,3 +165,55 @@ def test_the_comparison_runs_end_to_end_and_says_the_data_is_simulated() -> None
     assert report["split"]["test"] == {"claims": 300, "fraud": 30}
     with pytest.raises(ValueError, match="do not match"):
         compare(frame, x, labels, split_rows(frame), scores.reverse(), draws=5)
+
+
+def test_leakage_checks_fail_when_a_fit_reads_a_claim_reported_in_the_test_period() -> None:
+    frame = book(20)
+    test_start = frame.filter(pl.col("split") == "test")["loss_date"].min()
+    on_time = frame.with_columns(pl.col("loss_date").alias("reported_date"))
+    rows = np.flatnonzero(on_time["split"].to_numpy() != "test")
+    assert leakage.hard_checks(on_time, [], fit_rows=rows)["noFitClaimReportedInTheTestPeriod"]
+    late = on_time.with_columns(pl.lit(test_start).alias("reported_date"))
+    assert not leakage.hard_checks(late, [], fit_rows=rows)["noFitClaimReportedInTheTestPeriod"]
+
+
+def test_the_comparison_ignores_the_labels_of_late_reports() -> None:
+    frame = book()
+    test_start = frame.filter(pl.col("split") == "test")["loss_date"].min()
+    valid = np.flatnonzero(frame["split"].to_numpy() == "valid")
+    late = np.zeros(frame.height, dtype=bool)
+    late[valid[:7]] = True
+    frame = frame.with_columns(
+        pl.when(pl.Series(late))
+        .then(pl.lit(test_start))
+        .otherwise(pl.col("loss_date"))
+        .alias("reported_date")
+    )
+    labels = frame["truth_is_fraud"].to_numpy()
+    flipped = labels.copy()
+    flipped[late] = ~flipped[late]
+    x = np.random.default_rng(5).normal(size=(frame.height, 45))
+    x[:, 0] += 2.0 * labels
+    scores = pl.DataFrame({"claim_id": frame["claim_id"], "raw": 3.0 * x[:, 0]})
+    splits = split_rows(frame)
+    first = compare(frame, x, labels, splits, scores, draws=5)
+    second = compare(frame, x, flipped, splits, scores, draws=5)
+    for block in ("network", "calibrationOnTest"):
+        assert first[block] == second[block]
+    assert first["split"]["validUsedForFitting"]["claims"] == len(valid) - 7
+
+
+def test_the_report_shows_how_far_the_training_seed_moves_the_network() -> None:
+    frame = book()
+    labels = frame["truth_is_fraud"].to_numpy()
+    x = np.random.default_rng(5).normal(size=(frame.height, 45))
+    x[:, 0] += 2.0 * labels
+    scores = pl.DataFrame({"claim_id": frame["claim_id"], "raw": 3.0 * x[:, 0]})
+    report = compare(frame, x, labels, split_rows(frame), scores, draws=5, seeds=3)
+    spread = report["seedSpread"]
+    assert len(set(spread["seeds"])) == 3
+    assert len(spread["testPrAuc"]) == 3
+    # The first run is the one the rest of the report describes.
+    assert spread["testPrAuc"][0] == report["test"]["models"]["pytorch"]["prAuc"]["value"]
+    assert spread["min"] == min(spread["testPrAuc"])
+    assert spread["max"] == max(spread["testPrAuc"])

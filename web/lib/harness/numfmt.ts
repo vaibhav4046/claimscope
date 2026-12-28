@@ -9,6 +9,9 @@ export const fmtNum = (value: number, decimals = 2): string => String(roundTo(va
 
 export const fmtPct = (share: number, decimals = 1): string => `${roundTo(share * 100, decimals)}%`;
 
+/** A fraud probability, with the same two-decimal ends as the interface (format.ts). */
+export const fmtProbability = (share: number): string => fmtPct(share, share >= 0.999 || share <= 0.001 ? 2 : 1);
+
 export function fmtGbp(value: number): string {
   const whole = roundTo(Math.abs(value), 0);
   const grouped = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");

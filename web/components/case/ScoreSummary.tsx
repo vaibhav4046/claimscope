@@ -1,7 +1,7 @@
 import { TruthReveal } from "@/components/case/TruthReveal";
 import { BandMeter, ConformalTag } from "@/components/ui/RiskMarks";
 import type { CaseFile } from "@/lib/contracts";
-import { formatGbp, formatInt, formatPercent } from "@/lib/format";
+import { formatGbp, formatInt, formatPercent, formatProbability } from "@/lib/format";
 
 function Cell({ label, children, note }: { label: string; children: React.ReactNode; note?: string }) {
   return (
@@ -36,7 +36,7 @@ export function ScoreSummary({ c }: { c: CaseFile }) {
         <dl className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
           <Cell label="Fraud probability" note="Calibrated on held-out simulated claims.">
             <span className="num text-4xl font-medium leading-none text-ink" data-testid="case-probability">
-              {formatPercent(risk.probability)}
+              {formatProbability(risk.probability)}
             </span>
           </Cell>
           <Cell label="Risk band">

@@ -10,6 +10,7 @@ import {
   SanctionsIndex, Stats19Summary,
   type Risk, type ScoreResult,
 } from "../../lib/contracts";
+import { QualityReport } from "../../lib/quality/report";
 import { makeReferenceLawSearch, makeReferenceScorer, makeReferenceScreener } from "../../tests/fixtures/reference-deps";
 import { assembleCase } from "./assemble";
 import { buildAmlMetrics, buildLawMetrics } from "./aux-metrics";
@@ -19,6 +20,7 @@ import { buildLawChunks, buildLawIndex } from "./law";
 import { buildModelMetrics } from "./metrics";
 import { anomalyScores, buildModel, withConformal } from "./model";
 import { buildPlan } from "./plan";
+import { buildQuality } from "./quality";
 import { buildRings, ringIdFor } from "./rings";
 import { buildLive, buildSanctionsIndex } from "./sanctions";
 import { buildScenarios } from "./scenarios";
@@ -161,6 +163,7 @@ export function generateFixtures(): Record<string, string> {
     "sanctions_index.json": serialise(validated(SanctionsIndex, sanctions, "sanctions_index.json")),
     "law_chunks.json": serialise(validated(LawChunk.array(), chunks, "law_chunks.json")),
     "law_index.json": serialise(validated(LawIndex, buildLawIndex(chunks), "law_index.json")),
+    "quality.json": serialise(validated(QualityReport, buildQuality(), "quality.json"), 2),
   };
   const manifest = buildManifest(files, [
     { id: "fixture-cases", name: "Synthetic claims (fixture)", file: "cases.json", rows: cases.length },

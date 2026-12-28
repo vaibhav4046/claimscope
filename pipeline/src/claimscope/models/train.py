@@ -50,11 +50,14 @@ BLEND_STEP = 0.1
 
 @dataclass(frozen=True)
 class Splits:
-    """Row indices of the three loss-date splits."""
+    """Row indices of the three loss-date splits, and the valid rows a fit may read."""
 
     train: IntArray
     valid: IntArray
     test: IntArray
+    # Valid claims reported before the test period began. A claim reported later was not known
+    # when the model would have been built, so nothing is stopped, calibrated or chosen on it.
+    fit_valid: IntArray
 
     def of(self, name: str) -> IntArray:
         return {"train": self.train, "valid": self.valid, "test": self.test}[name]
@@ -65,7 +68,12 @@ def split_rows(frame: pl.DataFrame) -> Splits:
     found = {name: np.flatnonzero(labels == name) for name in SPLITS}
     if any(len(rows) == 0 for rows in found.values()):
         raise ValueError("every split (train, valid, test) must contain claims")
-    return Splits(found["train"], found["valid"], found["test"])
+    test_start = frame["loss_date"].gather(found["test"].tolist()).min()
+    on_time = (frame["reported_date"] < test_start).to_numpy()
+    fit_valid = found["valid"][on_time[found["valid"]]]
+    if len(fit_valid) == 0:
+        raise ValueError("no valid claim was reported before the test period")
+    return Splits(found["train"], found["valid"], found["test"], fit_valid)
 
 
 def train_lightgbm(

@@ -134,7 +134,7 @@ function RunBody({ caseId, state }: { caseId: string; state: TraceState }) {
   );
 }
 
-export function InvestigatorPanel({ caseId }: { caseId: string }) {
+export function InvestigatorPanel({ caseId, llmReady }: { caseId: string; llmReady: boolean }) {
   const [planner, setPlanner] = useState<Planner>("playbook");
   const { state, run, cancel } = useInvestigation(caseId);
   const running = state.status === "running";
@@ -151,7 +151,7 @@ export function InvestigatorPanel({ caseId }: { caseId: string }) {
 
   return (
     <div className="@container">
-      <PlannerChoice value={planner} onChange={setPlanner} disabled={running} />
+      <PlannerChoice value={planner} onChange={setPlanner} disabled={running} llmReady={llmReady} />
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <button ref={runButton} type="button" className="btn btn-primary" disabled={running} onClick={() => void run(planner)}>
           <Icon name="play" size={14} />
