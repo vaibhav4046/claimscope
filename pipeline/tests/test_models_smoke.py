@@ -86,13 +86,16 @@ def test_trap_cohorts_and_households_meet_their_minimums(cases: list[dict[str, A
     assert len(set(address[trap == "guilt_by_association"].tolist())) >= MIN_HOUSEHOLDS
 
 
-def test_rings_validate_and_every_member_is_a_case(cases: list[dict[str, Any]]) -> None:
+def test_rings_validate_and_agree_with_the_cases(cases: list[dict[str, Any]]) -> None:
+    """A ring lists every member the ring finder gave it, with or without a case of its own."""
     rings = read_json(RINGS_PATH)
     validate_rings(rings)
-    ids = {case["id"] for case in cases}
-    members = {claim for ring in rings for claim in ring["claimIds"]}
-    assert members <= ids
-    assert {case["id"] for case in cases if case["ringId"] is not None} == members
+    ring_of = {claim: ring["id"] for ring in rings for claim in ring["claimIds"]}
+    assert len(ring_of) == sum(len(ring["claimIds"]) for ring in rings)
+    for case in cases:
+        assert case["ringId"] == ring_of.get(case["id"])
+    with_cases = {case["ringId"] for case in cases} - {None}
+    assert with_cases == {ring["id"] for ring in rings}
 
 
 def test_every_case_probability_follows_from_its_raw_score(

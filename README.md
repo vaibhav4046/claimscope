@@ -28,13 +28,13 @@ The compose file binds to 127.0.0.1 only, so its review queue needs no token. No
 
 Run `pnpm eval:gate` in `web/` to reproduce these. The full report, with 95% bootstrap intervals, is `web/data/quality.json` and the Evals page.
 
-**Decisions on 2,244 held-out test claims** (simulated claims, weighted to the 2024 test population)
+**Decisions on 2,245 held-out test claims** (simulated claims, weighted to the 2024 test population)
 
 | Measure | ClaimScope | Model band alone |
 | --- | --- | --- |
-| Recommendation is an acceptable action | 94.8% | 97.0% |
-| Referrals that were fraud | 96.0% | 99.1% |
-| Fraud that was referred | 23.8% | 55.5% |
+| Recommendation is an acceptable action | 95.7% | 97.0% |
+| Referrals that were fraud | 97.5% | 99.1% |
+| Fraud that was referred | 40.9% | 55.7% |
 | Honest claims referred | 0.0% | 0.0% |
 
 **The model alone beats the harness on three of these rows.** The harness refers a claim only when two different kinds of evidence agree, so a claim that only the score marks is queried or escalated instead. The rule stays because a referral affects a real person, and because this model was trained on patterns that the simulator planted, so its score here is far better than a real one would be. The cost of the rule is now measured, and it is the first thing to revisit with real data.
@@ -48,9 +48,9 @@ Run `pnpm eval:gate` in `web/` to reproduce these. The full report, with 95% boo
 | nDCG at five | 55.7% | 45.4% |
 | Off-topic questions refused | 60.7% | 0.0% |
 
-**Unfaithful reports.** 300 real reports were corrupted nine ways, 2,669 corrupted copies in all. The verifier rejected 2,669 of them and 0 of the untouched reports. A check that only asks whether cited numbers and ids exist rejected 300. The verifier rebuilds each report from its evidence, so this result follows from its design; the test guards that design.
+**Unfaithful reports.** 300 real reports were corrupted nine ways, 2,675 corrupted copies in all. The verifier rejected 2,675 of them and 0 of the untouched reports. A check that only asks whether cited numbers and ids exist rejected 300. The verifier rebuilds each report from its evidence, so this result follows from its design; the test guards that design.
 
-**Latency** on the development laptop: one playbook investigation takes 4.1 ms at the median and 9.6 ms at the 95th percentile, one statute search 0.3 ms.
+**Latency** on the development laptop: one playbook investigation takes 3.9 ms at the median and 8.8 ms at the 95th percentile, one statute search 0.3 ms.
 
 **Tried and rejected** (tune questions only): query expansion (RM3) made ranking worse. Character n-gram fusion gained 2.5 points of recall at five on 164 questions, which is within noise. A learned refusal gate refused 49 of 57 off-topic questions in cross-validation, but it did so by question length, because the off-topic questions in this set are short. The current gate shares that weakness: with the off-topic questions doubled in length it refuses 22 of 57, not 36.
 
@@ -179,7 +179,7 @@ cd web && pnpm build && pnpm start
 k6 run scripts/load/claimscope.k6.js      # from the repository root, in a second terminal
 ```
 
-Measured on 28 December 2026: 10 users, 60 seconds for each route, 2,779 cases of **simulated** claims.
+Measured on 28 December 2026: 10 users, 60 seconds for each route, 2,779 cases of **simulated** claims (the case book before the ring fix; the load test was not run again).
 Server and k6 shared one 4-CPU Xeon 2.1 GHz virtual machine with 15.7 GiB. No hosted model was used.
 
 | Route | Requests/s | p95 | Errors |
@@ -236,20 +236,20 @@ Compare the name-only row with the baseline, not the headline. 457 of the 1,200 
 
 ### Agent harness
 
-Evaluated on a population-weighted sample of 2,244 test-split cases using the deterministic playbook planner and the real model:
+Evaluated on a population-weighted sample of 2,245 test-split cases using the deterministic playbook planner and the real model:
 
 | Measure | Value |
 | --- | --- |
-| Decision accuracy (acceptable set per case type) | 94.8% |
-| Referral precision | 96.0% |
-| Referral recall (population weighted) | 23.8% |
+| Decision accuracy (acceptable set per case type) | 95.7% |
+| Referral precision | 97.5% |
+| Referral recall (population weighted) | 40.9% |
 | Evidence recall (required tools run) | 100% |
 | Numeric grounding (numbers, dates and ids traceable to evidence) | 100% |
 | Valid law citations | 100% |
 
-Read the recall number first. The policy sends a claim to SIU only when at least two distinct strong signal families agree, so it favours precision. In the sample, 453 of 907 fraud cases ended as a request for information, 367 as a referral, 26 as an escalation and 61 as a pay. A person decides every case.
+Read the recall number first. The policy sends a claim to SIU only when at least two distinct strong signal families agree, so it favours precision. In the sample, 378 of 770 fraud cases ended as a request for information, 325 as a referral, 10 as an escalation and 57 as a pay. A person decides every case.
 
-Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 101 of 101 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner, which is tested with a mock model and with a fake OpenAI-compatible server, and has not yet been measured with a real model.
+Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 100 of 100 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner, which is tested with a mock model and with a fake OpenAI-compatible server, and has not yet been measured with a real model.
 
 ## Review loop
 
@@ -297,7 +297,7 @@ Logs are one JSON object per line. Each request line carries a trace id (from `t
 
 ## .NET scoring service
 
-`dotnet/` holds the same scorer in C# (.NET 9) with a small ASP.NET API around it. It is not deployed and the web app does not call it. It shows that `web/data/model.json` is a portable contract, and it is held to the same numbers: its tests score the 244 golden vectors and every case stored in `cases.json` (2,779) and match the recorded raw score, probability, band, conformal label and per-feature attributions to 1e-9.
+`dotnet/` holds the same scorer in C# (.NET 9) with a small ASP.NET API around it. It is not deployed and the web app does not call it. It shows that `web/data/model.json` is a portable contract, and it is held to the same numbers: its tests score the 244 golden vectors and every case stored in `cases.json` (2,780) and match the recorded raw score, probability, band, conformal label and per-feature attributions to 1e-9.
 
 - `ClaimScope.Scoring` loads the bundle and applies the same validation as `web/lib/model/validate.ts`, so a malformed bundle refuses to load. Scoring is pure and thread-safe.
 - `ClaimScope.Api` serves `GET /health`, `GET /v1/model` and `POST /v1/score` with `{"features": {...}}`. A missing, unknown or non-finite feature is a 400 problem document that names it. Bodies over 64 KB are refused. It has no authentication and no rate limiting, so run it behind a gateway.
@@ -313,7 +313,7 @@ dotnet run --project dotnet/src/ClaimScope.Api       # reads web/data/model.json
 - Production CSP, HSTS, frame, referrer, permissions and cross-origin headers are set in `web/next.config.ts`. The CSP allows inline scripts because Next injects its bootstrap inline and nonces would need per-request rendering. The app renders no user-supplied HTML.
 - The rate limiter is in memory per serverless instance, so its real ceiling is looser under load. A Vercel firewall rule and a gateway budget are the controls that should back it for any LLM use.
 - Pipeline downloads have a byte cap, a deadline, an https-only redirect rule and an optional hash check. The weekly sanctions refresh opens a pull request, and fails if the lists shrink by more than 10%.
-- On 28 December 2026 `pip-audit` reported one advisory in the Python pipeline, CVE-2026-92786 in lightgbm 4.7.0 (crafted model files), with no fixed version listed. Load only model files this pipeline wrote. It reported none for PyTorch.
+- On 28 December 2026 `pip-audit` reported one advisory in the Python pipeline, CVE-2026-92786 in lightgbm 4.7.0 (a crafted text model file can write out of bounds during SHAP prediction). It reported none for PyTorch. No fixed version exists: 4.7.0 is the latest release on PyPI and OSV lists it as affected. Load only model files this pipeline wrote. The pipeline loads one file, `data/interim/model/lightgbm.txt`, which its own train stage writes. The web app and the C# service read `model.json` with their own code and do not use LightGBM.
 - An independent security review and a correctness review were run against this code. Their findings are fixed and covered by tests.
 
 ## Limits and how to read the numbers
@@ -322,7 +322,8 @@ dotnet run --project dotnet/src/ClaimScope.Api       # reads web/data/model.json
 - The rules scenarios and the simulator were written by the same author, so their thresholds are not independent.
 - Train and validation case risks in `cases.json` are in-sample. Only test-split figures are quoted above.
 - Trap cohorts are sampled, not shipped complete, because of the 25 MB artifact cap on `cases.json`.
-- The web demo ships a subset of the rings, and the build picks that subset with the simulated truth (`models/sampling.py`). A ring link on a web case is therefore a hint about the truth. The harness uses that link as evidence, so its referral figures are not independent of the truth.
+- Ring membership comes from the ring finder (`models/rings.py`), which reads no simulated truth. The case sample is stratified with the truth, and each case carries the weight that corrects for this. A ring lists every member, but only sampled members have a case file.
+- Rings use the whole book. A ring can contain claims reported after the case under investigation, so a handler on the day of the report would see less. The referral figures include this advantage.
 - The external benchmark in the original plan (a public vehicle-claims file) was not run: no stable source without credentials was found.
 - Statute search misses abstract questions and does not include every schedule (the Road Traffic Act, Money Laundering Regulations and Proceeds of Crime Act schedules are not ingested).
 - The harness recommends. It is not a decision system, and nothing here is legal advice.
@@ -360,7 +361,7 @@ cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && pnpm eval:gate && 
 cd dotnet && dotnet test && dotnet format --verify-no-changes
 ```
 
-Current state of those checks: 661 Python tests (8 need data files that are not committed), 1,538 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README and `LEARN.md`.
+Current state of those checks: 663 Python tests (8 need data files that are not committed), 1,539 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README and `LEARN.md`.
 
 ## Deploy
 
@@ -382,7 +383,7 @@ terraform apply -var image_tag=$TAG
 
 ```
 pipeline/src/claimscope/   stats19, simulate, aml, law, models, challenger, powerbi, fetch, manifest
-pipeline/tests/            661 tests
+pipeline/tests/            663 tests
 web/e2e/                   Playwright and WCAG 2.2 AA checks
 dotnet/src/                ClaimScope.Scoring (scorer), ClaimScope.Api (HTTP)
 dotnet/tests/              xUnit: parity with the golden vectors and stored cases

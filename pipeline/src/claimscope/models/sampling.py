@@ -3,11 +3,16 @@
 The file is capped at 25 MB, so it holds a sample, not the book. The design is a stratified
 Horvitz-Thompson sample whose inclusion probabilities are known exactly:
 
-1. Certainty set. A deterministic choice of retrospective rings, each shipped complete, so an
-   investigator who opens a ring finds every member. These claims have inclusion probability 1.
+1. Certainty set. Whole retrospective rings of test claims, taken in a fixed pseudo-random
+   order up to RING_CLAIMS claims, so an investigator who opens one finds every member's case.
+   These claims have inclusion probability 1. The choice reads no truth_* column.
 2. Strata over all other claims, partitioned by split and then, in priority order, trap cohort,
    fraud typology, or (for honest claims) risk band. Each stratum is drawn by simple random
    sampling of a fixed size, so every claim in it has inclusion probability n/N exactly.
+
+Ring membership comes from the ring finder alone (rings.py). The demo lists every ring that has a
+sampled claim, with all its members, so some members of a ring outside the certainty set have no
+case of their own.
 
 sampleWeight is the inverse inclusion probability: N/n in a stratum, 1 in the certainty set. The
 weights of the sampled test claims add up to the test split's size, so weighted metrics describe
@@ -46,11 +51,7 @@ TRAP_MINIMUMS = {
 }
 MIN_HOUSEHOLDS = 12
 
-BIG_FRAUD_RING_CLAIMS = 380
-SMALL_FRAUD_RING_CLAIMS = 140
-BIG_RING_SIZE = 4
-HOUSEHOLD_RINGS = 24
-HONEST_RING_CLAIMS = 150
+RING_CLAIMS = 660
 
 
 def stable_key(claim_id: str) -> int:
@@ -62,47 +63,30 @@ def _ordered(groups: list[RingGroup], ids: list[str]) -> list[RingGroup]:
     return sorted(groups, key=lambda g: stable_key(ids[int(g.rows[0])]))
 
 
-def _take(groups: list[RingGroup], budget: int | None, limit: int | None) -> list[RingGroup]:
+def _take(groups: list[RingGroup], budget: int) -> list[RingGroup]:
     chosen: list[RingGroup] = []
     claims = 0
     for group in groups:
-        if limit is not None and len(chosen) >= limit:
-            break
-        if budget is not None and claims + len(group.rows) > budget:
-            continue
-        chosen.append(group)
-        claims += len(group.rows)
+        if claims + len(group.rows) <= budget:
+            chosen.append(group)
+            claims += len(group.rows)
     return chosen
 
 
 def select_rings(frame: pl.DataFrame, groups: list[RingGroup]) -> list[RingGroup]:
-    """Rings that ship complete. Fraud rings (larger ones first in the budget, then pairs),
-    guilt-by-association households, and ordinary honest groups, all from the test split."""
+    """Rings whose every member ships as a case: all-test groups in the stable order, up to
+    RING_CLAIMS claims. Reads no truth_* column."""
     ids = frame["claim_id"].to_list()
     in_test = (frame["split"] == "test").to_numpy()
-    fraud = frame["truth_is_fraud"].to_numpy()
-    trap = frame["truth_trap"].fill_null("").to_numpy()
     test_groups = [g for g in groups if in_test[g.rows].all()]
-    fraudulent = [g for g in test_groups if fraud[g.rows].any()]
-    households = [
-        g
-        for g in test_groups
-        if not fraud[g.rows].any() and (trap[g.rows] == "guilt_by_association").any()
-    ]
-    honest = [
-        g
-        for g in test_groups
-        if not fraud[g.rows].any() and not (trap[g.rows] == "guilt_by_association").any()
-    ]
-    big = [g for g in _ordered(fraudulent, ids) if len(g.rows) >= BIG_RING_SIZE]
-    small = [g for g in _ordered(fraudulent, ids) if len(g.rows) < BIG_RING_SIZE]
-    chosen = [
-        *_take(big, BIG_FRAUD_RING_CLAIMS, None),
-        *_take(small, SMALL_FRAUD_RING_CLAIMS, None),
-        *_take(_ordered(households, ids), None, HOUSEHOLD_RINGS),
-        *_take(_ordered(honest, ids), HONEST_RING_CLAIMS, None),
-    ]
+    chosen = _take(_ordered(test_groups, ids), RING_CLAIMS)
     return sorted(chosen, key=lambda g: int(g.rows[0]))
+
+
+def groups_of(groups: list[RingGroup], rows: IntArray) -> list[RingGroup]:
+    """Every group that holds at least one of `rows`, complete and in the given order."""
+    wanted = set(rows.tolist())
+    return [g for g in groups if not wanted.isdisjoint(g.rows.tolist())]
 
 
 def stratum_labels(

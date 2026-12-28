@@ -9,6 +9,8 @@ import type { PlacedNode, RingLayout } from "./ring-layout";
 interface RingGraphProps {
   layout: RingLayout;
   weakLinksOnly: boolean;
+  /** Claims that have a case file. A claim mark outside this set opens nothing. */
+  openable: ReadonlySet<string>;
 }
 
 interface NodeHandlers {
@@ -29,19 +31,31 @@ function HitArea({ node }: { node: PlacedNode }) {
   return <circle cx={node.x} cy={node.y} r={node.r * 1.4 + 8} className="fill-transparent" />;
 }
 
-function ClaimNode({ node, handlers, ring }: { node: PlacedNode; handlers: NodeHandlers; ring: boolean }) {
-  return (
-    <Link
-      href={`/case/${node.claimId}`}
-      aria-label={`${nodeAriaLabel(node.kind, node.label, node.degree)}. Opens the case file.`}
-      onPointerEnter={handlers.onEnter}
-      onPointerLeave={handlers.onLeave}
-      onFocus={handlers.onFocus}
-      onBlur={handlers.onBlur}
-    >
+function ClaimNode({ node, handlers, ring, opens }: { node: PlacedNode; handlers: NodeHandlers; ring: boolean; opens: boolean }) {
+  const label = nodeAriaLabel(node.kind, node.label, node.degree);
+  const events = {
+    onPointerEnter: handlers.onEnter,
+    onPointerLeave: handlers.onLeave,
+    onFocus: handlers.onFocus,
+    onBlur: handlers.onBlur,
+  };
+  const mark = (
+    <>
       <HitArea node={node} />
       {ring ? <circle cx={node.x} cy={node.y} r={node.r + 5} className="fill-none stroke-focus" strokeWidth={2} /> : null}
       <NodeMark kind={node.kind} x={node.x} y={node.y} r={node.r} />
+    </>
+  );
+  if (!opens) {
+    return (
+      <g role="img" tabIndex={0} aria-label={`${label}. No case file.`} {...events}>
+        {mark}
+      </g>
+    );
+  }
+  return (
+    <Link href={`/case/${node.claimId}`} aria-label={`${label}. Opens the case file.`} {...events}>
+      {mark}
     </Link>
   );
 }
@@ -102,7 +116,7 @@ function Readout({ layout, activeId, pinnedId, onClear }: ReadoutProps) {
         </>
       ) : (
         <p className="max-w-[70ch] text-ink-3">
-          Hover, focus or press a shared item to see which claims it joins. A claim mark opens its case file.
+          Hover, focus or press a shared item to see which claims it joins. A claim mark opens its case file if it has one.
         </p>
       )}
       {pinnedId ? (
@@ -119,7 +133,7 @@ function Readout({ layout, activeId, pinnedId, onClear }: ReadoutProps) {
  * decides what is bright. Hovering or focusing a node brightens it, its neighbours and the links
  * between them, and shows the edge labels that were hidden to avoid overlap.
  */
-export function RingGraph({ layout, weakLinksOnly }: RingGraphProps) {
+export function RingGraph({ layout, weakLinksOnly, openable }: RingGraphProps) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
@@ -162,7 +176,7 @@ export function RingGraph({ layout, weakLinksOnly }: RingGraphProps) {
               return (
                 <g key={node.id} className={dim}>
                   {node.claimId ? (
-                    <ClaimNode node={node} handlers={handlersFor(node.id)} ring={ring} />
+                    <ClaimNode node={node} handlers={handlersFor(node.id)} ring={ring} opens={openable.has(node.claimId)} />
                   ) : (
                     <SharedNode
                       node={node}

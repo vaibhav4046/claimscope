@@ -11,7 +11,7 @@ import { describeLinks, membersOf, ringHeadline, type LinkRow } from "./ring-des
 import { KIND_NAME, STRENGTH_COPY } from "./ring-kinds";
 import { LAYOUT_TICKS, layoutRing } from "./ring-layout";
 
-/** Case facts that are cheap to attach to a member claim. Absent claims simply show no extra columns. */
+/** Case facts of a member claim that has a case file. A claim without them has no case to open. */
 export interface MemberFacts {
   amountClaimed: number;
   lossDate: string;
@@ -106,7 +106,7 @@ export function RingDetail({ ring, facts, isDefault }: RingDetailProps) {
           }
           table={<LinkTable rows={describeLinks(ring)} />}
         >
-          <RingGraph layout={layout} weakLinksOnly={ring.weakLinksOnly} />
+          <RingGraph layout={layout} weakLinksOnly={ring.weakLinksOnly} openable={new Set(facts.keys())} />
           <div className="mt-5 border-t border-rule pt-4">
             <GraphLegend layout={layout} />
           </div>
