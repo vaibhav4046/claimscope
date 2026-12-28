@@ -35,10 +35,9 @@ METRICS_PATH: Final = WEB_DATA_DIR / "metrics_model.json"
 GOLDEN_PATH: Final = REPO_ROOT / "web" / "tests" / "fixtures" / "model_golden.json"
 SANCTIONS_INDEX_PATH: Final = WEB_DATA_DIR / "sanctions_index.json"
 
-# Fixed so a rebuild is byte-identical. Fitting uses the train and valid splits only, which are
-# chosen by loss date. The trees see no claim reported after 2023-09-02. But 431 valid claims in
-# the shipped book were reported from January to March 2024, so a few facts dated 2024 do reach
-# early stopping, the blend weights, calibration, the band cuts and the review rate.
+# Fixed so a rebuild is byte-identical. Fitting uses the train split and the valid claims that
+# were reported before the test period (train.Splits.fit_valid). Labels are still known at once in
+# the simulator, which a real insurer would not have.
 TRAINED_AT: Final = "2024-01-01T00:00:00Z"
 
 # Calibration and conformal prediction.

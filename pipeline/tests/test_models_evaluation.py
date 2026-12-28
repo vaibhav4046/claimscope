@@ -216,7 +216,7 @@ def test_the_review_rate_is_chosen_on_the_valid_split_only(
     loaded = SimpleNamespace(
         frame=pl.DataFrame({"amount_claimed": np.full(200, 10_000.0)}),
         inputs=SimpleNamespace(is_fraud=fraud),
-        splits=SimpleNamespace(valid=np.arange(100)),
+        splits=SimpleNamespace(valid=np.arange(200), fit_valid=np.arange(100)),
     )
     reports: dict[str, Any] = {}
     monkeypatch.setattr(stages_metrics, "load_all", lambda: loaded)

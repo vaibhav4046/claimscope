@@ -103,7 +103,7 @@ def ablation_row(group: str, inputs: ModelInputs, splits: Splits) -> JsonDict:
     keep = kept_columns(group)
     names = [FEATURE_NAMES[index] for index in keep]
     x, y = inputs.x[:, keep], inputs.is_fraud
-    valid = (x[splits.valid], y[splits.valid])
+    valid = (x[splits.fit_valid], y[splits.fit_valid])
     booster = train_lightgbm(x[splits.train], y[splits.train], names, valid)
     scores = raw_scores(booster, x[splits.test])
     fraud: NDArray[np.bool_] = y[splits.test]

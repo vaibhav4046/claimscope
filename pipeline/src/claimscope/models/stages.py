@@ -163,11 +163,11 @@ def train_report(
 def stage_train() -> None:
     loaded = load_all()
     inputs, splits = loaded.inputs, loaded.splits
-    suite = fit_suite(inputs, splits.train, splits.valid)
-    valid_frame = loaded.frame[splits.valid.tolist()]
-    raw_valid = suite.booster.predict(inputs.x[splits.valid], raw_score=True)
+    suite = fit_suite(inputs, splits.train, splits.fit_valid)
+    valid_frame = loaded.frame[splits.fit_valid.tolist()]
+    raw_valid = suite.booster.predict(inputs.x[splits.fit_valid], raw_score=True)
     calibration = fit_calibration(
-        np.asarray(raw_valid), inputs.is_fraud[splits.valid], valid_frame["loss_date"]
+        np.asarray(raw_valid), inputs.is_fraud[splits.fit_valid], valid_frame["loss_date"]
     )
     bundle = build_bundle(suite.booster, calibration)
     write_json(MODEL_PATH, bundle)

@@ -63,7 +63,7 @@ def toy_inputs() -> tuple[ModelInputs, Splits]:
     fraud = (2.5 * x[:, SIGNAL_COLUMN] + rng.normal(scale=0.8, size=rows)) > 2.4
     inputs = ModelInputs(x, fraud, np.zeros((rows, 13), dtype=np.bool_), np.zeros((rows, 13)))
     index = np.arange(rows, dtype=np.int64)
-    return inputs, Splits(index[:3600], index[3600:4400], index[4400:])
+    return inputs, Splits(index[:3600], index[3600:4400], index[4400:], index[3600:4400])
 
 
 @pytest.fixture(scope="module")

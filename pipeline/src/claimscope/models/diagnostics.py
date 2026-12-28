@@ -172,12 +172,15 @@ def holdout_rows(
     for name in TYPOLOGIES:
         drop = typology[name]
         suite = fit_suite(
-            inputs, splits.train[~drop[splits.train]], splits.valid[~drop[splits.valid]], rounds
+            inputs,
+            splits.train[~drop[splits.train]],
+            splits.fit_valid[~drop[splits.fit_valid]],
+            rounds,
         )
         scores = score_rows(suite, inputs, splits.test)
         member = drop[splits.test]
         cut = np.quantile(
-            raw_scores(suite.booster, inputs.x[splits.valid]), 1.0 - HOLDOUT_FLAG_PERCENT / 100
+            raw_scores(suite.booster, inputs.x[splits.fit_valid]), 1.0 - HOLDOUT_FLAG_PERCENT / 100
         )
         rows.append(
             {
