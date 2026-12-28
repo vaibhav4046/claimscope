@@ -175,7 +175,15 @@ cd web && pnpm build && pnpm start
 k6 run scripts/load/claimscope.k6.js      # from the repository root, in a second terminal
 ```
 
-No throughput or latency figure is claimed until a run is recorded here.
+Measured on 28 December 2026: 10 users, 60 seconds for each route, 2,779 cases of **simulated** claims.
+Server and k6 shared one 4-CPU Xeon 2.1 GHz virtual machine with 15.7 GiB. No hosted model was used.
+
+| Route | Requests/s | p95 | Errors |
+|---|---|---|---|
+| `POST /api/score` (50,540 requests) | 842 | 21.1 ms | 0% |
+| `POST /api/investigate` (8,018 requests) | 134 | 132.3 ms | 0% |
+
+Each request used its own address so the rate limit did not apply. It is not a measurement of the hosted site.
 
 ### Where the score comes from
 
