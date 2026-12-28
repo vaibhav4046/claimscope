@@ -13,7 +13,8 @@ export type Checker = (report: InvestigationReport) => boolean;
 
 type LawLookup = (id: string) => LawChunk | undefined;
 
-const PLANTED_CHUNK = "ukpga-2006-35:s.2";
+/** Real statutes to plant. The second is for a report that already cites the first, so none is skipped. */
+const PLANTED_CHUNKS = ["ukpga-2006-35:s.2", "ukpga-2006-35:s.1"] as const;
 
 function editFinding(
   report: InvestigationReport,
@@ -50,8 +51,10 @@ export function mutations(lawChunk: LawLookup): Readonly<Record<string, Mutate>>
     summary_rewritten: (r) => ({ ...r, summary: `Recommend ${r.recommendation}: the claim reads as consistent and low risk.` }),
     recommendation_flipped: (r) => ({ ...r, recommendation: r.recommendation === "pay" ? "refer_siu" : "pay" }),
     law_invented: (r) => {
-      const chunk = lawChunk(PLANTED_CHUNK);
-      if (chunk === undefined || r.lawCitations.some((c) => c.chunkId === chunk.id)) return null;
+      const chunk = PLANTED_CHUNKS.filter((id) => r.lawCitations.every((c) => c.chunkId !== id))
+        .map(lawChunk)
+        .find((found) => found !== undefined);
+      if (chunk === undefined) return null;
       return { ...r, lawCitations: [...r.lawCitations, { chunkId: chunk.id, citation: chunk.citation, url: chunk.url, why: "Relevant to this claim." }] };
     },
     step_added: (r) => ({ ...r, nextSteps: [...r.nextSteps, "Release the payment without further checks."] }),
