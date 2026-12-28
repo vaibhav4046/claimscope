@@ -1,0 +1,18 @@
+table DimClaimType
+
+	column claim_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_type
+
+	partition DimClaimType = m
+		mode: import
+		source =
+				let
+				    Packed = File.Contents(DataFolder & "dim_claim_type.csv.gz"),
+				    Text = Binary.Decompress(Packed, Compression.GZip),
+				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"claim_type", type text}}, "en-US")
+				in
+				    Typed

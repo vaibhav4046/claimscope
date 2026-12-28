@@ -1,0 +1,188 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "d301990ad0e858cf9b4a",
+  "position": {
+    "x": 16,
+    "y": 248,
+    "z": 8,
+    "width": 1248,
+    "height": 456,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "queue_rank"
+                }
+              },
+              "queryRef": "FactClaim.queue_rank",
+              "nativeQueryRef": "queue_rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "claim_id"
+                }
+              },
+              "queryRef": "FactClaim.claim_id",
+              "nativeQueryRef": "claim_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimBand"
+                    }
+                  },
+                  "Property": "band"
+                }
+              },
+              "queryRef": "DimBand.band",
+              "nativeQueryRef": "band"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "probability"
+                }
+              },
+              "queryRef": "FactClaim.probability",
+              "nativeQueryRef": "probability"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "amount_claimed"
+                }
+              },
+              "queryRef": "FactClaim.amount_claimed",
+              "nativeQueryRef": "amount_claimed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimClaimType"
+                    }
+                  },
+                  "Property": "claim_type"
+                }
+              },
+              "queryRef": "DimClaimType.claim_type",
+              "nativeQueryRef": "claim_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "DimRegion.region",
+              "nativeQueryRef": "region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "top_reasons"
+                }
+              },
+              "queryRef": "FactClaim.top_reasons",
+              "nativeQueryRef": "top_reasons"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "ring_id"
+                }
+              },
+              "queryRef": "FactClaim.ring_id",
+              "nativeQueryRef": "ring_id"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactClaim"
+                  }
+                },
+                "Property": "queue_rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Claims to check first (SIMULATED scores)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

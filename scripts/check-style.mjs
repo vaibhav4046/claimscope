@@ -1,4 +1,4 @@
-// Repository hygiene gate: no em dash anywhere, and README.md is the only Markdown file.
+// Repository hygiene gate: no em dash anywhere, and the only Markdown files are the two listed.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -8,6 +8,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const EM_DASH = String.fromCharCode(0x2014);
 const BINARY = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf|zip|gz|parquet|lock)$/i;
 const MARKDOWN = /\.(md|mdx|markdown)$/i;
+// LEARN.md is the study guide; every other piece of documentation belongs in README.md.
+const ALLOWED_MARKDOWN = new Set(["README.md", "LEARN.md"]);
 
 const listed = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], {
   cwd: root,
@@ -19,8 +21,8 @@ const listed = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "-
 
 const problems = [];
 for (const file of listed) {
-  if (MARKDOWN.test(file) && file !== "README.md") {
-    problems.push(`${file}: only the root README.md may be a Markdown file`);
+  if (MARKDOWN.test(file) && !ALLOWED_MARKDOWN.has(file)) {
+    problems.push(`${file}: only the root README.md and LEARN.md may be Markdown files`);
     continue;
   }
   if (BINARY.test(file)) continue;

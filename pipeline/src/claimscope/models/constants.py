@@ -35,7 +35,9 @@ METRICS_PATH: Final = WEB_DATA_DIR / "metrics_model.json"
 GOLDEN_PATH: Final = REPO_ROOT / "web" / "tests" / "fixtures" / "model_golden.json"
 SANCTIONS_INDEX_PATH: Final = WEB_DATA_DIR / "sanctions_index.json"
 
-# Fixed so a rebuild is byte-identical. The model sees nothing dated after the valid split.
+# Fixed so a rebuild is byte-identical. Fitting uses the train and valid splits only, which are
+# chosen by loss date. Some valid claims were reported after the valid split ends (431 in the
+# shipped book), so a few facts dated 2024 do reach early stopping and calibration.
 TRAINED_AT: Final = "2024-01-01T00:00:00Z"
 
 # Calibration and conformal prediction.

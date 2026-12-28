@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "15c586e768ac51e6b51f",
+  "position": {
+    "x": 964,
+    "y": 64,
+    "z": 4,
+    "width": 300,
+    "height": 96,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "Probability Weighted Amount GBP"
+                }
+              },
+              "queryRef": "FactClaim.Probability Weighted Amount GBP",
+              "nativeQueryRef": "Probability Weighted Amount GBP"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

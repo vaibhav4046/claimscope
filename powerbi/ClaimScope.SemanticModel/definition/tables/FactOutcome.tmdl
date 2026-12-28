@@ -1,0 +1,53 @@
+table FactOutcome
+
+	/// Claims the simulator planted as fraud.
+	measure 'Fraud Claims (simulated)' = CALCULATE(COUNTROWS(FactOutcome), FactOutcome[is_fraud] = 1)
+		formatString: #,0
+
+	/// Share of claims planted as fraud.
+	measure 'Fraud Rate (simulated)' = DIVIDE([Fraud Claims (simulated)], COUNTROWS(FactOutcome))
+		formatString: 0.0%
+
+	/// Of the flagged claims, the share planted as fraud.
+	measure 'Precision High or Critical (simulated)' = DIVIDE(CALCULATE([Fraud Claims (simulated)], KEEPFILTERS(DimBand[band] IN {"high", "critical"})), [High or Critical Claims])
+		formatString: 0.0%
+
+	/// Of the planted fraud, the share flagged.
+	measure 'Recall High or Critical (simulated)' = DIVIDE(CALCULATE([Fraud Claims (simulated)], KEEPFILTERS(DimBand[band] IN {"high", "critical"})), [Fraud Claims (simulated)])
+		formatString: 0.0%
+
+	/// Planted fraud inside linked rings.
+	measure 'Ring Fraud Claims (simulated)' = CALCULATE([Fraud Claims (simulated)], KEEPFILTERS(DimRing[ring_size] > 0))
+		formatString: #,0
+
+	column claim_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column is_fraud
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_fraud
+
+	column typology
+		dataType: string
+		summarizeBy: none
+		sourceColumn: typology
+
+	column trap
+		dataType: string
+		summarizeBy: none
+		sourceColumn: trap
+
+	partition FactOutcome = m
+		mode: import
+		source =
+				let
+				    Packed = File.Contents(DataFolder & "fact_outcome.csv.gz"),
+				    Text = Binary.Decompress(Packed, Compression.GZip),
+				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"claim_id", type text}, {"is_fraud", Int64.Type}, {"typology", type text}, {"trap", type text}}, "en-US")
+				in
+				    Typed

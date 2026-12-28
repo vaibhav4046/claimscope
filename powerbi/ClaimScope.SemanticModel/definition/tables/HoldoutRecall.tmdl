@@ -1,0 +1,32 @@
+table HoldoutRecall
+
+	/// Recall on a fraud type left out of training. Simulated claims.
+	measure 'Holdout Recall' = AVERAGE(HoldoutRecall[recall])
+		formatString: 0.0%
+
+	column typology
+		dataType: string
+		summarizeBy: none
+		sourceColumn: typology
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+
+	column recall
+		dataType: double
+		summarizeBy: none
+		sourceColumn: recall
+
+	partition HoldoutRecall = m
+		mode: import
+		source =
+				let
+				    Packed = File.Contents(DataFolder & "holdout_recall.csv.gz"),
+				    Text = Binary.Decompress(Packed, Compression.GZip),
+				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"typology", type text}, {"model", type text}, {"recall", type number}}, "en-US")
+				in
+				    Typed

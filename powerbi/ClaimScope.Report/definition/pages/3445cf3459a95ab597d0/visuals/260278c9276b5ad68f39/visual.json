@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "260278c9276b5ad68f39",
+  "position": {
+    "x": 648,
+    "y": 168,
+    "z": 6,
+    "width": 616,
+    "height": 264,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "DimRegion.region",
+              "nativeQueryRef": "region"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactOutcome"
+                    }
+                  },
+                  "Property": "Fraud Rate (simulated)"
+                }
+              },
+              "queryRef": "FactOutcome.Fraud Rate (simulated)",
+              "nativeQueryRef": "Fraud Rate (simulated)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Planted fraud rate by region (SIMULATED)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

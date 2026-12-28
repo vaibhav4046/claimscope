@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+from typing import Any
+
 import numpy as np
+import polars as pl
 import pytest
 
+from claimscope.models import stages_metrics
 from claimscope.models.constants import INVESTIGATION_COST_GBP, PR_CURVE_POINTS, RECOVERY_SHARE
 from claimscope.models.diagnostics import (
     SCORE_DRIFT_NAME,
@@ -199,3 +204,29 @@ def test_recall_at_budget_uses_the_flag_budget() -> None:
     member = np.zeros(200, dtype=bool)
     member[-5:] = True
     assert recall_at_budget(scores, member) == 0.0
+
+
+def test_the_review_rate_is_chosen_on_the_valid_split_only(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Valid: the five top scores are fraud, so 5% pays best. Test: every claim is fraud, so a
+    choice that looked at test claims would pick 100%."""
+    raw = np.concatenate([np.linspace(1.0, 0.0, 100), np.linspace(1.0, 0.0, 100)])
+    fraud = np.r_[np.arange(100) < 5, np.ones(100, dtype=bool)]
+    loaded = SimpleNamespace(
+        frame=pl.DataFrame({"amount_claimed": np.full(200, 10_000.0)}),
+        inputs=SimpleNamespace(is_fraud=fraud),
+        splits=SimpleNamespace(valid=np.arange(100)),
+    )
+    reports: dict[str, Any] = {}
+    monkeypatch.setattr(stages_metrics, "load_all", lambda: loaded)
+    monkeypatch.setattr(pl, "read_parquet", lambda _: pl.DataFrame({"raw": raw}))
+    monkeypatch.setattr(stages_metrics, "update_report", reports.__setitem__)
+    stages_metrics.stage_review_rate()
+    assert reports["reviewRate"]["split"] == "valid"
+    assert reports["reviewRate"]["chosen"] == {
+        "reviewPct": 5.0,
+        "fraudValueCaughtShare": 1.0,
+        "netSavingGbp": 34250.0,
+    }
+    assert "chosen on valid: 5%" in capsys.readouterr().out

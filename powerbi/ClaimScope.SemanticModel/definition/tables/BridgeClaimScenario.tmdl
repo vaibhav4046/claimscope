@@ -1,0 +1,33 @@
+table BridgeClaimScenario
+
+	/// Times a rule scenario fired.
+	measure 'Scenario Hits' = COUNTROWS(BridgeClaimScenario)
+		formatString: #,0
+
+	/// Share of the claims where the scenario fired that were planted as fraud.
+	measure 'Fraud Share When Fired (simulated)' =
+			VAR fired = VALUES(BridgeClaimScenario[claim_id])
+			RETURN CALCULATE([Fraud Rate (simulated)], TREATAS(fired, FactOutcome[claim_id]))
+		formatString: 0.0%
+
+	column claim_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column scenario_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario_code
+
+	partition BridgeClaimScenario = m
+		mode: import
+		source =
+				let
+				    Packed = File.Contents(DataFolder & "bridge_claim_scenario.csv.gz"),
+				    Text = Binary.Decompress(Packed, Compression.GZip),
+				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"claim_id", type text}, {"scenario_code", type text}}, "en-US")
+				in
+				    Typed

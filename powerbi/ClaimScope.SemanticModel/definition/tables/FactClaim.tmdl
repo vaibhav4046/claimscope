@@ -1,0 +1,121 @@
+table FactClaim
+
+	/// Claims in the 2024 queue.
+	measure Claims = COUNTROWS(FactClaim)
+		formatString: #,0
+
+	/// Claims in the two highest risk bands.
+	measure 'High or Critical Claims' = CALCULATE([Claims], KEEPFILTERS(DimBand[band] IN {"high", "critical"}))
+		formatString: #,0
+
+	/// Total claimed. Simulated money.
+	measure 'Amount Claimed GBP' = SUM(FactClaim[amount_claimed])
+		formatString: \£#,0
+
+	/// Amount claimed weighted by the model probability. Not a loss estimate.
+	measure 'Probability Weighted Amount GBP' = SUMX(FactClaim, FactClaim[probability] * FactClaim[amount_claimed])
+		formatString: \£#,0
+
+	/// Mean calibrated probability.
+	measure 'Fraud Probability' = AVERAGE(FactClaim[probability])
+		formatString: 0.0%
+
+	/// Claims that belong to a linked ring.
+	measure 'Ring Claims' = CALCULATE([Claims], KEEPFILTERS(DimRing[ring_size] > 0))
+		formatString: #,0
+
+	/// Amount claimed inside linked rings. Simulated money.
+	measure 'Ring Amount Claimed GBP' = CALCULATE([Amount Claimed GBP], KEEPFILTERS(DimRing[ring_size] > 0))
+		formatString: \£#,0
+
+	column claim_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column queue_rank
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: queue_rank
+
+	column date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column claim_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_type
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	column band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: band
+
+	column claimant_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claimant_id
+
+	column repairer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: repairer_id
+
+	column solicitor_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: solicitor_id
+
+	column ring_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ring_id
+
+	column probability
+		dataType: double
+		summarizeBy: none
+		sourceColumn: probability
+
+	column conformal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: conformal
+
+	column amount_claimed
+		dataType: double
+		summarizeBy: none
+		sourceColumn: amount_claimed
+
+	column amount_benchmark
+		dataType: double
+		summarizeBy: none
+		sourceColumn: amount_benchmark
+
+	column scenarios_fired
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: scenarios_fired
+
+	column top_reasons
+		dataType: string
+		summarizeBy: none
+		sourceColumn: top_reasons
+
+	partition FactClaim = m
+		mode: import
+		source =
+				let
+				    Packed = File.Contents(DataFolder & "fact_claim.csv.gz"),
+				    Text = Binary.Decompress(Packed, Compression.GZip),
+				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"claim_id", type text}, {"queue_rank", Int64.Type}, {"date_key", Int64.Type}, {"claim_type", type text}, {"region", type text}, {"band", type text}, {"claimant_id", type text}, {"repairer_id", type text}, {"solicitor_id", type text}, {"ring_id", type text}, {"probability", type number}, {"conformal", type text}, {"amount_claimed", type number}, {"amount_benchmark", type number}, {"scenarios_fired", Int64.Type}, {"top_reasons", type text}}, "en-US")
+				in
+				    Typed

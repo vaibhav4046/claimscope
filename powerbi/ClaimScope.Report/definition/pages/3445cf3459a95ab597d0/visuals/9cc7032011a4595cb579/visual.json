@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9cc7032011a4595cb579",
+  "position": {
+    "x": 16,
+    "y": 168,
+    "z": 5,
+    "width": 616,
+    "height": 264,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactOutcome"
+                    }
+                  },
+                  "Property": "typology"
+                }
+              },
+              "queryRef": "FactOutcome.typology",
+              "nativeQueryRef": "typology"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactOutcome"
+                    }
+                  },
+                  "Property": "Fraud Claims (simulated)"
+                }
+              },
+              "queryRef": "FactOutcome.Fraud Claims (simulated)",
+              "nativeQueryRef": "Fraud Claims (simulated)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Planted fraud by type (SIMULATED)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

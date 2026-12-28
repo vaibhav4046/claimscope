@@ -1,0 +1,32 @@
+table PrCurve
+
+	/// Simulated claims.
+	measure Precision = AVERAGE(PrCurve[precision])
+		formatString: 0.0%
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+
+	column recall
+		dataType: double
+		summarizeBy: none
+		sourceColumn: recall
+
+	column precision
+		dataType: double
+		summarizeBy: none
+		sourceColumn: precision
+
+	partition PrCurve = m
+		mode: import
+		source =
+				let
+				    Packed = File.Contents(DataFolder & "pr_curve.csv.gz"),
+				    Text = Binary.Decompress(Packed, Compression.GZip),
+				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"model", type text}, {"recall", type number}, {"precision", type number}}, "en-US")
+				in
+				    Typed

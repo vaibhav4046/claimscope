@@ -29,6 +29,19 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
+# The PyTorch challenger. Optional: the production pipeline does not need it.
+torch = [
+    "torch>=2.9.0",
+]
+
+[tool.uv.sources]
+# CPU wheels only: the default PyPI build for Linux pulls several GB of CUDA libraries.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

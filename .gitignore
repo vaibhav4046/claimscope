@@ -24,3 +24,8 @@ Thumbs.db
 # .NET build output
 dotnet/**/bin/
 dotnet/**/obj/
+
+# Power BI Desktop's local settings and data cache
+powerbi/**/.pbi/
+powerbi/validate/bin/
+powerbi/validate/obj/
