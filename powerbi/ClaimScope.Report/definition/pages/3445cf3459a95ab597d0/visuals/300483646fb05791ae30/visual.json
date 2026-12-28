@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "300483646fb05791ae30",
+  "position": {
+    "x": 16,
+    "y": 440,
+    "z": 7,
+    "width": 616,
+    "height": 264,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimScenario"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "DimScenario.scenario",
+              "nativeQueryRef": "scenario"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BridgeClaimScenario"
+                    }
+                  },
+                  "Property": "Scenario Hits"
+                }
+              },
+              "queryRef": "BridgeClaimScenario.Scenario Hits",
+              "nativeQueryRef": "Scenario Hits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BridgeClaimScenario"
+                    }
+                  },
+                  "Property": "Fraud Share When Fired (simulated)"
+                }
+              },
+              "queryRef": "BridgeClaimScenario.Fraud Share When Fired (simulated)",
+              "nativeQueryRef": "Fraud Share When Fired (simulated)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "BridgeClaimScenario"
+                  }
+                },
+                "Property": "Scenario Hits"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rule scenarios (SIMULATED)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

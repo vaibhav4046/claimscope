@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ClaimScope"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "51cacf95-c58c-56d6-96c9-b9d02b058715"
+  }
+}

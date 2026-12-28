@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ClaimScope"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8a8d2114-9aa6-5f0f-86de-1471371edd6c"
+  }
+}

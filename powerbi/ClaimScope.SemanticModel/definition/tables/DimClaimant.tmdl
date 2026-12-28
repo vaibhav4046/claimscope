@@ -1,0 +1,23 @@
+table DimClaimant
+
+	column claimant_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claimant_id
+
+	column age_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_band
+
+	partition DimClaimant = m
+		mode: import
+		source =
+				let
+				    Packed = File.Contents(DataFolder & "dim_claimant.csv.gz"),
+				    Text = Binary.Decompress(Packed, Compression.GZip),
+				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"claimant_id", type text}, {"age_band", type text}}, "en-US")
+				in
+				    Typed

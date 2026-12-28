@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "78420ce411a355a29835",
+  "position": {
+    "x": 16,
+    "y": 392,
+    "z": 3,
+    "width": 616,
+    "height": 312,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CalibrationBin"
+                    }
+                  },
+                  "Property": "bin"
+                }
+              },
+              "queryRef": "CalibrationBin.bin",
+              "nativeQueryRef": "bin"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CalibrationBin"
+                    }
+                  },
+                  "Property": "Observed Fraud Rate"
+                }
+              },
+              "queryRef": "CalibrationBin.Observed Fraud Rate",
+              "nativeQueryRef": "Observed Fraud Rate"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CalibrationBin"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "CalibrationBin.model",
+              "nativeQueryRef": "model"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibration: observed rate by predicted probability (SIMULATED)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

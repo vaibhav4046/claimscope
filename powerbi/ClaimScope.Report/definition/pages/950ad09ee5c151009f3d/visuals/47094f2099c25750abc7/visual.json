@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "47094f2099c25750abc7",
+  "position": {
+    "x": 648,
+    "y": 64,
+    "z": 2,
+    "width": 616,
+    "height": 320,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PrCurve"
+                    }
+                  },
+                  "Property": "recall"
+                }
+              },
+              "queryRef": "PrCurve.recall",
+              "nativeQueryRef": "recall"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PrCurve"
+                    }
+                  },
+                  "Property": "Precision"
+                }
+              },
+              "queryRef": "PrCurve.Precision",
+              "nativeQueryRef": "Precision"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PrCurve"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "PrCurve.model",
+              "nativeQueryRef": "model"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Precision against recall (SIMULATED)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

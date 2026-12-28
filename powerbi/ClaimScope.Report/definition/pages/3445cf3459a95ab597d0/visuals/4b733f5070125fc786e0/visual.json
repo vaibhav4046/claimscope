@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "4b733f5070125fc786e0",
+  "position": {
+    "x": 648,
+    "y": 440,
+    "z": 8,
+    "width": 616,
+    "height": 264,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRing"
+                    }
+                  },
+                  "Property": "ring_id"
+                }
+              },
+              "queryRef": "DimRing.ring_id",
+              "nativeQueryRef": "ring_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRing"
+                    }
+                  },
+                  "Property": "ring_size"
+                }
+              },
+              "queryRef": "DimRing.ring_size",
+              "nativeQueryRef": "ring_size"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRing"
+                    }
+                  },
+                  "Property": "weak_links_only"
+                }
+              },
+              "queryRef": "DimRing.weak_links_only",
+              "nativeQueryRef": "weak_links_only"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "Ring Claims"
+                }
+              },
+              "queryRef": "FactClaim.Ring Claims",
+              "nativeQueryRef": "Ring Claims"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "Ring Amount Claimed GBP"
+                }
+              },
+              "queryRef": "FactClaim.Ring Amount Claimed GBP",
+              "nativeQueryRef": "Ring Amount Claimed GBP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactOutcome"
+                    }
+                  },
+                  "Property": "Ring Fraud Claims (simulated)"
+                }
+              },
+              "queryRef": "FactOutcome.Ring Fraud Claims (simulated)",
+              "nativeQueryRef": "Ring Fraud Claims (simulated)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactOutcome"
+                  }
+                },
+                "Property": "Ring Fraud Claims (simulated)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Linked claim rings (SIMULATED)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

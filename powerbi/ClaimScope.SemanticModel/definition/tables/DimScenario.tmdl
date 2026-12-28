@@ -1,0 +1,23 @@
+table DimScenario
+
+	column scenario_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario_code
+
+	column scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario
+
+	partition DimScenario = m
+		mode: import
+		source =
+				let
+				    Packed = File.Contents(DataFolder & "dim_scenario.csv.gz"),
+				    Text = Binary.Decompress(Packed, Compression.GZip),
+				    Rows = Csv.Document(Text, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"scenario_code", type text}, {"scenario", type text}}, "en-US")
+				in
+				    Typed

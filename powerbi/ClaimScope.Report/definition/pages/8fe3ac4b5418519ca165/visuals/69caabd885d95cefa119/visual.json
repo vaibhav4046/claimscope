@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "69caabd885d95cefa119",
+  "position": {
+    "x": 16,
+    "y": 64,
+    "z": 1,
+    "width": 300,
+    "height": 96,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactClaim"
+                    }
+                  },
+                  "Property": "Claims"
+                }
+              },
+              "queryRef": "FactClaim.Claims",
+              "nativeQueryRef": "Claims"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

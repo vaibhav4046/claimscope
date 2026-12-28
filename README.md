@@ -4,7 +4,7 @@ ClaimScope is an investigation harness for UK motor insurance claims. An agent c
 
 It runs on real public data (UK road collisions, UK and US sanctions lists, UK statutes) and on a **simulated** claims book with planted fraud and adversarial test cases. Nothing here is real claimant data. All scores are benchmarks on injected patterns, not fraud rates, and the [limits](#limits-and-how-to-read-the-numbers) section says exactly what that means.
 
-Live site: https://claimscope-eta.vercel.app
+Live site: https://claimscope-eta.vercel.app. It runs an **older build than this repository**: on 28 December 2026 `/`, `/triage` and `/evals` answered, while `/api/health`, `/api/openapi`, `/review` and `/context` returned 404.
 
 ## The problem and who it is for
 
@@ -73,6 +73,9 @@ Run `pnpm eval:gate` in `web/` to reproduce these. The full report, with 95% boo
 
 ```
 public data ──► Python pipeline (uv, DuckDB, LightGBM) ──► JSON artifacts (web/data, committed)
+                     │                                            │
+                     ├─► PyTorch challenger (offline)             │
+                     └─► star schema ──► Power BI project         │
                                                                   │
                       Next.js 16 (Vercel or container), server-only data loaders
                                                                   │
@@ -116,14 +119,63 @@ Every model figure is on the 2024 test split (77,964 simulated claims, 3.9% frau
 | IsolationForest | 0.272 | 0.826 | 0.411 / 0.210 | 0.286 / 0.365 |
 | LightGBM (deployed) | 0.902 | 0.989 | 0.996 / 0.509 | 0.696 / 0.889 |
 
-The hybrid blend selected weights of 1, 0, 0, so it equals LightGBM and is not listed separately. Using the stated assumptions (GBP 150 per review, 70% recovery of the fraud value caught), the best net saving on the simulated 2024 book is at a 7.5% review rate. That figure is in simulated money and only shows the shape of the cost curve.
+The hybrid blend selected weights of 1, 0, 0, so it equals LightGBM and is not listed separately. Using the stated assumptions (GBP 150 per review, 70% recovery of the fraud value caught), the review rate chosen on the **valid** split is 7.5%, barely ahead of 5% (GBP 5.699m against GBP 5.698m on valid). At that rate the simulated 2024 test book saves GBP 11.1m after review costs. That is simulated money and only shows the shape of the cost curve.
 
 Weaknesses, as measured:
 
 - **It does not generalise to unseen typologies.** Recall at a 5% flag budget when the typology is held out of training: ring 0.52, phantom passengers 0.58, inflated repair 0.53, identity inconsistency 0.33, location mismatch 0.08, whiplash tariff gaming 0.04, early claim 0.01. The untrained rules baseline does better on several (inflated repair 0.85, phantom passengers 0.83). A model trained on known patterns finds known patterns.
-- **Conformal coverage is 0.879 on test** against a 0.90 target, with 12% of claims left "uncertain". Coverage is marginal, so it says nothing about any one typology.
+- **Conformal coverage is 0.879 on simulated test claims** against a 0.90 target, with 12% of claims left "uncertain". That average hides the important part: **coverage is 0.506 for fraud claims** and 0.894 for honest ones. For about half of the planted fraud, the prediction set does not contain "fraud".
 - **Calibration over-predicts in the middle bins** (for example 0.46 predicted against 0.34 observed, and 0.66 against 0.56) and is close at the extremes. The reliability bins are in `metrics_model.json`.
 - Largest feature drift on the last test quarter (population stability index) is 0.21, for `address_prior_claims`.
+
+### PyTorch challenger (simulated claims)
+
+A small PyTorch network (45 inputs, layers of 64 and 32, seed 20260101) was trained on the same train split, stopped and calibrated on the same valid split, and scored once on the same 77,964 simulated test claims. Its settings were fixed before the test split was scored. **It loses, so LightGBM stays in production.**
+
+| Simulated test claims | LightGBM | PyTorch | PyTorch minus LightGBM |
+| --- | --- | --- | --- |
+| PR-AUC | 0.902 [0.891, 0.911] | 0.861 [0.846, 0.874] | -0.041 [-0.048, -0.035] |
+| ROC-AUC | 0.989 [0.987, 0.991] | 0.984 [0.981, 0.986] | -0.005 [-0.007, -0.004] |
+| Precision, top 2% | 0.996 [0.986, 0.999] | 0.987 [0.968, 0.996] | -0.008 [-0.020, -0.001] |
+| Recall, top 2% | 0.509 [0.478, 0.540] | 0.504 [0.476, 0.532] | -0.004 [-0.011, -0.001] |
+| Brier score (lower is better) | 0.0106 | 0.0139 | |
+
+Brackets are 95% intervals from 2,000 cluster bootstrap samples: whole rings, or whole claimants, are resampled, and both models are scored on each sample, so the difference is paired. The full report is `pipeline/eval/pytorch_comparison.json`.
+
+**Leakage check.** No `truth_*` column is a feature, the splits do not overlap in loss date, each claim is in one split, the network's input scaling is fitted on train only, and no narrative appears in both train and test. Three things still flatter the scores:
+
+- 13.8% of test fraud claims share a phone, email, bank account, vehicle or address with a train fraud claim, and no honest claim does. Without those 420 claims, PR-AUC falls to 0.891 (LightGBM) and 0.848 (PyTorch). The ranking does not change.
+- 1 of 324 planted rings appears in two splits.
+- 431 valid-split claims were reported in 2024, after the test period starts, and labels are known at once in the simulator. A real insurer learns them months later.
+
+### Power BI report (UNVERIFIED in Power BI Desktop)
+
+`powerbi/ClaimScope.pbip` is a Power BI project over a star schema of the 77,964 **simulated** 2024 test claims, with three pages: claim queue, fraud patterns, model quality. The simulated truth sits in its own table, and a test fails if the claim queue page uses it.
+
+Checked without Power BI: the 34 JSON files passed Microsoft's published schemas, Microsoft's Tabular Object Model loads the semantic model (CI does this), and tests check the keys and every field the visuals name. **Not checked:** that Power BI Desktop opens it, that the DAX and Power Query run, and how the pages look.
+
+To open and check it on Windows:
+
+1. Install Power BI Desktop (free, Microsoft Store). Get this repository into `C:\claimscope`.
+2. Double-click `C:\claimscope\powerbi\ClaimScope.pbip`.
+3. If your folder differs, choose **Transform data**, **Edit parameters**, set `DataFolder` to your `powerbi\data\` folder (keep the final backslash).
+4. Select **Refresh**.
+5. With no filter, compare the cards with `powerbi/expected_values.json`: Claims 77,964; High or Critical Claims 1,765; Fraud Claims (simulated) 3,052; Precision 98.8%; Recall 57.1%.
+6. Screenshot each of the three pages (`Win` + `Shift` + `S`) into `powerbi/screenshots/`.
+7. If anything fails to load, copy the error text: that is the next fix.
+
+To rebuild the data after a model change: `uv run --group torch python -m claimscope.challenger`, then `uv run python -m claimscope.powerbi`.
+
+### Load test
+
+`scripts/load/claimscope.k6.js` drives `/api/score` and `/api/investigate` with [k6](https://k6.io) against a local build only:
+
+```
+cd web && pnpm build && pnpm start
+k6 run scripts/load/claimscope.k6.js      # from the repository root, in a second terminal
+```
+
+No throughput or latency figure is claimed until a run is recorded here.
 
 ### Where the score comes from
 
@@ -249,6 +301,7 @@ dotnet run --project dotnet/src/ClaimScope.Api       # reads web/data/model.json
 - Production CSP, HSTS, frame, referrer, permissions and cross-origin headers are set in `web/next.config.ts`. The CSP allows inline scripts because Next injects its bootstrap inline and nonces would need per-request rendering. The app renders no user-supplied HTML.
 - The rate limiter is in memory per serverless instance, so its real ceiling is looser under load. A Vercel firewall rule and a gateway budget are the controls that should back it for any LLM use.
 - Pipeline downloads have a byte cap, a deadline, an https-only redirect rule and an optional hash check. The weekly sanctions refresh opens a pull request, and fails if the lists shrink by more than 10%.
+- On 28 December 2026 `pip-audit` reported one advisory in the Python pipeline, CVE-2026-92786 in lightgbm 4.7.0 (crafted model files), with no fixed version listed. Load only model files this pipeline wrote. It reported none for PyTorch.
 - An independent security review and a correctness review were run against this code. Their findings are fixed and covered by tests.
 
 ## Limits and how to read the numbers
@@ -276,6 +329,8 @@ uv run python -m claimscope.law build          # fetch, chunk, index, evaluate
 uv run python -m claimscope.simulate           # the claims book (about 1 min)
 uv run python -m claimscope.simulate audit     # leakage audit
 uv run python -m claimscope.models             # features, models, rings, cases (about 10 min)
+uv run --group torch python -m claimscope.challenger   # PyTorch comparison (about 8 min)
+uv run python -m claimscope.powerbi            # Power BI data and project
 
 cd ../web
 pnpm install
@@ -292,7 +347,7 @@ cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && pnpm eval:gate && 
 cd dotnet && dotnet test && dotnet format --verify-no-changes
 ```
 
-Current state of those checks: 626 Python tests (8 need data files that are not committed), 1,538 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README.
+Current state of those checks: 657 Python tests (8 need data files that are not committed), 1,538 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README and `LEARN.md`.
 
 ## Deploy
 
@@ -313,8 +368,8 @@ terraform apply -var image_tag=$TAG
 ## Layout
 
 ```
-pipeline/src/claimscope/   stats19, simulate, aml, law, models, fetch, manifest
-pipeline/tests/            626 tests
+pipeline/src/claimscope/   stats19, simulate, aml, law, models, challenger, powerbi, fetch, manifest
+pipeline/tests/            657 tests
 web/e2e/                   Playwright and WCAG 2.2 AA checks
 dotnet/src/                ClaimScope.Scoring (scorer), ClaimScope.Api (HTTP)
 dotnet/tests/              xUnit: parity with the golden vectors and stored cases
@@ -325,6 +380,8 @@ web/evals/                 gate floors and reviewed eval cases
 infra/aws/                 Terraform for ECS Fargate
 compose.yaml               one-command local start
 web/data/                  built artifacts (JSON), served only on the server
+powerbi/                   Power BI project, its data and the model checker
+scripts/load/              k6 load test for a local build
 web/tests/                 vitest suites, golden vectors, fixtures
 scripts/check-style.mjs    style gate
 .github/workflows/         ci.yml, refresh.yml

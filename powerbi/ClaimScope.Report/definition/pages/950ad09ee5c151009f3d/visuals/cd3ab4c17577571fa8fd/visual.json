@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "cd3ab4c17577571fa8fd",
+  "position": {
+    "x": 648,
+    "y": 392,
+    "z": 4,
+    "width": 616,
+    "height": 312,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HoldoutRecall"
+                    }
+                  },
+                  "Property": "typology"
+                }
+              },
+              "queryRef": "HoldoutRecall.typology",
+              "nativeQueryRef": "typology"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HoldoutRecall"
+                    }
+                  },
+                  "Property": "Holdout Recall"
+                }
+              },
+              "queryRef": "HoldoutRecall.Holdout Recall",
+              "nativeQueryRef": "Holdout Recall"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HoldoutRecall"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "HoldoutRecall.model",
+              "nativeQueryRef": "model"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recall on fraud types left out of training (SIMULATED)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

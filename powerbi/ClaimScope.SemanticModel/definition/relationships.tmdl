@@ -1,0 +1,45 @@
+relationship FactClaim_DimDate
+	fromColumn: FactClaim.date_key
+	toColumn: DimDate.date_key
+
+relationship FactClaim_DimClaimType
+	fromColumn: FactClaim.claim_type
+	toColumn: DimClaimType.claim_type
+
+relationship FactClaim_DimRegion
+	fromColumn: FactClaim.region
+	toColumn: DimRegion.region
+
+relationship FactClaim_DimBand
+	fromColumn: FactClaim.band
+	toColumn: DimBand.band
+
+relationship FactClaim_DimClaimant
+	fromColumn: FactClaim.claimant_id
+	toColumn: DimClaimant.claimant_id
+
+relationship FactClaim_DimRepairer
+	fromColumn: FactClaim.repairer_id
+	toColumn: DimRepairer.repairer_id
+
+relationship FactClaim_DimSolicitor
+	fromColumn: FactClaim.solicitor_id
+	toColumn: DimSolicitor.solicitor_id
+
+relationship FactClaim_DimRing
+	fromColumn: FactClaim.ring_id
+	toColumn: DimRing.ring_id
+
+relationship BridgeClaimScenario_FactClaim
+	fromColumn: BridgeClaimScenario.claim_id
+	toColumn: FactClaim.claim_id
+
+relationship BridgeClaimScenario_DimScenario
+	fromColumn: BridgeClaimScenario.scenario_code
+	toColumn: DimScenario.scenario_code
+
+relationship FactOutcome_FactClaim
+	fromCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: FactOutcome.claim_id
+	toColumn: FactClaim.claim_id
