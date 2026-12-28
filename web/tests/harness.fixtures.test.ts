@@ -10,6 +10,7 @@ import {
 import { INJECTIONS } from "../scripts/fixtures/pools";
 import { generateFixtures } from "../scripts/fixtures/generate";
 import { makeReferenceLawSearch, makeReferenceScorer, makeReferenceScreener } from "./fixtures/reference-deps";
+import { QualityReport } from "@/lib/quality/report";
 
 const DATA_DIR = fileURLToPath(new URL("./fixtures/data", import.meta.url));
 
@@ -26,6 +27,7 @@ const SCHEMAS: Readonly<Record<string, ZodType>> = {
   "sanctions_index.json": SanctionsIndex,
   "law_chunks.json": LawChunk.array(),
   "law_index.json": LawIndex,
+  "quality.json": QualityReport,
 };
 
 const DASHES = new RegExp(`[${String.fromCharCode(0x2013, 0x2014)}]`);

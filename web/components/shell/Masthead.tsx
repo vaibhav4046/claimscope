@@ -28,14 +28,14 @@ function NavFallback() {
 export function Masthead() {
   return (
     <header className="sticky top-0 z-30 border-b border-rule-strong bg-paper">
-      <div className="page-frame relative flex h-14 items-center justify-between gap-6">
-        <div className="flex h-full items-center gap-8">
+      <div className="page-frame relative flex h-14 items-center justify-between gap-3 sm:gap-6">
+        <div className="flex h-full items-center gap-3 sm:gap-8">
           <Wordmark />
           <Suspense fallback={<NavFallback />}>
             <NavLinks />
           </Suspense>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <span className="tag hidden xl:inline-flex">Simulated claims, real public data</span>
           <ThemeToggle />
         </div>
