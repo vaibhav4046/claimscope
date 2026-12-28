@@ -1,14 +1,22 @@
 # ClaimScope
 
-ClaimScope is an investigation harness for UK motor insurance claims. An agent calls typed tools (model scoring, rule scenarios, link analysis, a police-collision lookup, sanctions screening, statute search), a policy layer decides the recommendation, and a person approves or overrides it. Every report cites the evidence it was built from.
+A motor claims handler has more claims than time. Some are fraud, most are honest, and a wrong accusation hurts a real customer. ClaimScope ranks the claims worth checking first, shows the evidence for each, and leaves the decision to a person.
 
-It runs on real public data (UK road collisions, UK and US sanctions lists, UK statutes) and on a **simulated** claims book with planted fraud and adversarial test cases. Nothing here is real claimant data. All scores are benchmarks on injected patterns, not fraud rates, and the [limits](#limits-and-how-to-read-the-numbers) section says exactly what that means.
+**Every claim in it is simulated, and this project planted the fraud.** Road collisions, sanctions lists and statutes are real public data. No score here is a real fraud rate.
 
-Live site: https://claimscope-eta.vercel.app. On 28 December 2026 it was deployed from `main` at `e3e0b19`; `/`, `/triage`, `/evals`, `/review`, `/context`, `/api/health` and `/api/openapi` answered. The health check reported that no language model is available there.
+## The result in one minute
 
-## The problem and who it is for
+Measured on 77,964 simulated claims from 2024, which no model saw while it was built.
 
-A motor claims handler has more claims than time. Some are fraud, most are honest, and a wrong accusation harms a real customer. ClaimScope is for the handler or investigator who must decide which claim to open next, check it, and record why. It recommends. A person decides.
+| Question | Answer |
+| --- | --- |
+| Does the ranking work? | Checking the top 5% by model score finds 89.2% of the planted fraud. Hand-written rules find 70.4%. |
+| Does it find new kinds of fraud? | **Mostly no.** It finds 1% to 58% of a fraud pattern it was never trained on. |
+| What does caution cost? | The investigator refers 41.3% of fraud, the model score alone 56.4%. |
+| Would a neural network do better? | No. PyTorch scores 0.825 to 0.860 (PR-AUC, five seeds) against 0.902 for LightGBM. |
+| Does the language model help? | LLM_ROW |
+
+Live site: https://claimscope-eta.vercel.app. On 28 December 2026 it was deployed from `main` at `e3e0b19`, so it shows the figures of that build. `/`, `/triage`, `/evals`, `/review`, `/context`, `/api/health` and `/api/openapi` answered. Its health check says the language model is unavailable: that planner is optional, needs a paid gateway there, and every investigation runs without it.
 
 ## Try it in 60 seconds
 
@@ -16,28 +24,28 @@ A motor claims handler has more claims than time. Some are fraud, most are hones
 docker compose up --build      # then open http://localhost:3000
 ```
 
-1. The **Desk** lists the claims most worth opening, with the reason for each.
-2. Open one. Select **Run investigation**. The trace streams each tool call. The report cites evidence for every finding.
+1. The **Desk** states the three results above and lists the claims most worth opening.
+2. Open one. Select **Run investigation**. The trace streams each check. The report cites evidence for every finding.
 3. On a finding, select **Mark wrong** and say why. Record your decision.
 4. Open **Review**. Accept or reject what was sent.
-5. Run `pnpm feedback:export`. Accepted items become eval cases that the gate counts.
+5. Run `pnpm feedback:export`. Accepted items become test cases that the quality gate counts.
 
-The compose file binds to 127.0.0.1 only, so its review queue needs no token. No API key is needed: the playbook planner is deterministic.
+The compose file binds to 127.0.0.1 only, so its review queue needs no token. No API key is needed: by default the checks run in a fixed order, with no language model.
 
 ## Measured results
 
 Run `pnpm eval:gate` in `web/` to reproduce these. The full report, with 95% bootstrap intervals, is `web/data/quality.json` and the Evals page.
 
-**Decisions on 2,245 held-out test claims** (simulated claims, weighted to the 2024 test population)
+**Decisions on 2,244 held-out test claims** (simulated claims, weighted to the 2024 test population)
 
 | Measure | ClaimScope | Model band alone |
 | --- | --- | --- |
-| Recommendation is an acceptable action | 95.7% | 97.0% |
-| Referrals that were fraud | 97.5% | 99.1% |
-| Fraud that was referred | 40.9% | 55.7% |
+| Recommendation is an acceptable action | 95.5% | 97.0% |
+| Referrals that were fraud | 97.7% | 99.2% |
+| Fraud that was referred | 41.3% | 56.4% |
 | Honest claims referred | 0.0% | 0.0% |
 
-**The model alone beats the harness on three of these rows.** The harness refers a claim only when two different kinds of evidence agree, so a claim that only the score marks is queried or escalated instead. The rule stays because a referral affects a real person, and because this model was trained on patterns that the simulator planted, so its score here is far better than a real one would be. The cost of the rule is now measured, and it is the first thing to revisit with real data.
+**The model alone beats ClaimScope on the first three rows.** ClaimScope refers a claim only when two different kinds of evidence agree, so a claim that only the score marks is queried or escalated instead. The rule stays because a referral affects a real person, and because this model was trained on patterns that the simulator planted, so its score here is far better than a real one would be. The cost of the rule is measured, and it is the first thing to revisit with real data.
 
 **Statute search on 107 held-out questions** (every setting was chosen on the other 221)
 
@@ -48,9 +56,9 @@ Run `pnpm eval:gate` in `web/` to reproduce these. The full report, with 95% boo
 | nDCG at five | 55.7% | 45.4% |
 | Off-topic questions refused | 60.7% | 0.0% |
 
-**Unfaithful reports.** 300 real reports were corrupted nine ways, 2,675 corrupted copies in all. The verifier rejected 2,675 of them and 0 of the untouched reports. A check that only asks whether cited numbers and ids exist rejected 300. The verifier rebuilds each report from its evidence, so this result follows from its design; the test guards that design.
+**Unfaithful reports.** 300 real reports were corrupted nine ways, 2,700 corrupted copies in all. The verifier rejected 2,700 of them and 0 of the untouched reports. A check that only asks whether cited numbers and ids exist rejected 300. The verifier rebuilds each report from its evidence, so this result follows from its design; the test guards that design.
 
-**Latency** on the development laptop: one playbook investigation takes 3.9 ms at the median and 8.8 ms at the 95th percentile, one statute search 0.3 ms.
+**Speed** on a 4-core cloud virtual machine: one investigation without a language model takes 0.3 ms at the median and 0.5 ms at the 95th percentile.
 
 **Tried and rejected** (tune questions only): query expansion (RM3) made ranking worse. Character n-gram fusion gained 2.5 points of recall at five on 164 questions, which is within noise. A learned refusal gate refused 49 of 57 off-topic questions in cross-validation, but it did so by question length, because the off-topic questions in this set are short. The current gate shares that weakness: with the off-topic questions doubled in length it refuses 22 of 57, not 36.
 
@@ -62,9 +70,9 @@ Run `pnpm eval:gate` in `web/` to reproduce these. The full report, with 95% boo
 | Detection stack | 13 rule scenarios, IsolationForest, LightGBM, calibration, split conformal sets, ring detection over shared phone, email, bank, vehicle and address |
 | Sanctions screening | Fuzzy name matcher over the UK Sanctions List and OFAC SDN with secondary identifiers, in Python and TypeScript with bit-identical results |
 | Statute search | BM25F over 11 UK Acts and regulations, with an abstain gate and a quoted passage and source link for every hit |
-| Agent harness | 11 typed tools, a deterministic playbook planner and an optional LLM planner, step and tool budgets, guardrails, a grounded report builder and a verifier |
+| Investigator | 11 checks (tools), run in a fixed order by default or in an order a language model picks, with budgets, guardrails, a report built from the evidence and a verifier |
 | Evals | Trap-based scorecard, tool ablations, injection stability, leakage audit, feature-group ablation |
-| Web app | Investigator desk, triage queue, case file with a streamed investigation, what-if scoring, network explorer, screening workbench, statute search, review queue, evals, method and limits, road data |
+| Web app | Claims desk, triage queue, case file with a streamed investigation, what-if scoring, network explorer, screening workbench, statute search, review queue, evals, method and limits, road data |
 | API | Typed JSON routes with an OpenAPI 3.1 document, health and metrics endpoints, JSON logs and a trace id on every request |
 | Eval gate | `pnpm eval:gate` measures decisions, retrieval, abstention and report faithfulness against plain baselines and fails CI on a drop |
 | Delivery | Dockerfile, compose file, GitHub Actions and Terraform for AWS ECS Fargate |
@@ -109,52 +117,52 @@ Simulated data, labelled as such everywhere in the app:
 
 ## Results
 
-Every model figure is on the 2024 test split (77,964 simulated claims, 3.9% fraud) and is computed by `uv run python -m claimscope.models`. The build uses fixed seeds and single-threaded training so reruns are reproducible.
+Every model figure is on the 2024 test split (77,964 simulated claims, 3.9% fraud) and is computed by `uv run python -m claimscope.models`. The build uses fixed seeds and single-threaded training, so a rerun on the same machine gives the same files. [Another machine does not](#reproduce).
 
 ### Fraud model
 
 | Model | PR-AUC | ROC-AUC | Top 2%: precision / recall | Top 5%: precision / recall |
 | --- | --- | --- | --- | --- |
-| Rules (13 scenarios) | 0.709 | 0.942 | 0.854 / 0.436 | 0.547 / 0.699 |
-| IsolationForest | 0.272 | 0.826 | 0.411 / 0.210 | 0.286 / 0.365 |
-| LightGBM (deployed) | 0.902 | 0.989 | 0.996 / 0.509 | 0.696 / 0.889 |
+| Rules (13 scenarios) | 0.711 | 0.940 | 0.857 / 0.438 | 0.551 / 0.704 |
+| IsolationForest | 0.265 | 0.826 | 0.403 / 0.206 | 0.283 / 0.362 |
+| LightGBM (deployed) | 0.902 | 0.989 | 0.996 / 0.509 | 0.698 / 0.892 |
 
-The hybrid blend selected weights of 1, 0, 0, so it equals LightGBM and is not listed separately. Using the stated assumptions (GBP 150 per review, 70% recovery of the fraud value caught), the review rate chosen on the **valid** split is 7.5%, barely ahead of 5% (GBP 5.699m against GBP 5.698m on valid; `uv run python -m claimscope.models review_rate` prints the curve). At that rate the simulated 2024 test book saves GBP 11.1m after review costs. That is simulated money and only shows the shape of the cost curve.
+The hybrid blend selected weights of 1, 0, 0, so it equals LightGBM and is not listed separately. Using the stated assumptions (GBP 150 per review, 70% recovery of the fraud value caught), the review rate chosen on the **valid** split is 7.5%, ahead of 5% (GBP 5.525m against GBP 5.493m on valid; `uv run python -m claimscope.models review_rate` prints the curve). At that rate the simulated 2024 test book saves GBP 11.1m after review costs. That is simulated money and only shows the shape of the cost curve.
 
 Weaknesses, as measured:
 
-- **It does not generalise to unseen typologies.** Recall at a 5% flag budget when the typology is held out of training: ring 0.52, phantom passengers 0.58, inflated repair 0.53, identity inconsistency 0.33, location mismatch 0.08, whiplash tariff gaming 0.04, early claim 0.01. The untrained rules baseline does better on several (inflated repair 0.85, phantom passengers 0.83). A model trained on known patterns finds known patterns.
-- **Conformal coverage is 0.879 on simulated test claims** against a 0.90 target, with 12% of claims left "uncertain". That average hides the important part: **coverage is 0.506 for fraud claims** and 0.894 for honest ones. For about half of the planted fraud, the prediction set does not contain "fraud".
-- **Calibration over-predicts in the middle bins** (for example 0.46 predicted against 0.34 observed, and 0.66 against 0.56) and is close at the extremes. The reliability bins are in `metrics_model.json`.
+- **It does not generalise to unseen typologies.** Recall at a 5% flag budget when the typology is held out of training: phantom passengers 0.58, ring 0.52, inflated repair 0.52, identity inconsistency 0.30, location mismatch 0.07, whiplash tariff gaming 0.04, early claim 0.01. The untrained rules baseline does better on several (inflated repair 0.85, phantom passengers 0.83). A model trained on known patterns finds known patterns.
+- **Conformal coverage is 0.880 on simulated test claims** against a 0.90 target, with 12% of claims left "uncertain". That average hides the important part: **coverage is 0.488 for fraud claims** and 0.896 for honest ones. For about half of the planted fraud, the prediction set does not contain "fraud".
+- **Calibration over-predicts in the middle bins** (for example 0.49 predicted against 0.40 observed, and 0.69 against 0.60) and is close at the extremes. The reliability bins are in `metrics_model.json`.
 - Largest feature drift on the last test quarter (population stability index) is 0.21, for `address_prior_claims`.
 
 ### PyTorch challenger (simulated claims)
 
-A small PyTorch network (45 inputs, layers of 64 and 32, seed 20260101) was trained on the same train split, stopped and calibrated on the same valid split, and scored once on the same 77,964 simulated test claims. Its settings were fixed before the test split was scored. **It loses, so LightGBM stays in production.**
+A small PyTorch network (45 inputs, layers of 64 and 32) was trained on the same train split, stopped and calibrated on the same valid claims, and scored on the same 77,964 simulated test claims. Its settings were fixed before the test split was scored. **It loses, so LightGBM stays in production.**
 
 | Simulated test claims | LightGBM | PyTorch | PyTorch minus LightGBM |
 | --- | --- | --- | --- |
-| PR-AUC | 0.902 [0.891, 0.911] | 0.861 [0.846, 0.874] | -0.041 [-0.048, -0.035] |
-| ROC-AUC | 0.989 [0.987, 0.991] | 0.984 [0.981, 0.986] | -0.005 [-0.007, -0.004] |
-| Precision, top 2% | 0.996 [0.986, 0.999] | 0.987 [0.968, 0.996] | -0.008 [-0.020, -0.001] |
-| Recall, top 2% | 0.509 [0.478, 0.540] | 0.504 [0.476, 0.532] | -0.004 [-0.011, -0.001] |
-| Brier score (lower is better) | 0.0106 | 0.0139 | |
+| PR-AUC | 0.902 [0.892, 0.912] | 0.827 [0.810, 0.841] | -0.076 [-0.085, -0.068] |
+| ROC-AUC | 0.989 [0.987, 0.991] | 0.982 [0.979, 0.984] | -0.007 [-0.009, -0.006] |
+| Precision, top 2% | 0.996 [0.987, 0.999] | 0.981 [0.943, 0.994] | -0.015 [-0.046, -0.004] |
+| Recall, top 2% | 0.509 [0.478, 0.541] | 0.501 [0.475, 0.521] | -0.008 [-0.025, -0.002] |
+| Brier score (lower is better) | 0.0104 | 0.0177 | |
 
-Brackets are 95% intervals from 2,000 cluster bootstrap samples: whole rings, or whole claimants, are resampled, and both models are scored on each sample, so the difference is paired. The full report is `pipeline/eval/pytorch_comparison.json`.
+The table is one training seed (20260101). Brackets are 95% intervals from 2,000 cluster bootstrap samples: whole rings, or whole claimants, are resampled, and both models are scored on each sample, so the difference is paired. The full report is `pipeline/eval/pytorch_comparison.json`.
 
-The bootstrap clusters are the planted ring id, or else the claimant id, only. Other claims that depend on each other stay apart, so the intervals may be slightly narrow. The intervals also exclude training-seed variance: each model was trained once.
+**The intervals are much too narrow for PyTorch.** They do not include training luck. Over five seeds its test PR-AUC ran from 0.825 to 0.860, a wider range than its whole interval above. LightGBM is ahead of all five. The bootstrap clusters are also only the planted ring id, or else the claimant id, so other dependent claims stay apart.
 
-**Leakage check.** No `truth_*` column is a feature, the splits do not overlap in loss date, each claim is in one split, the network's input scaling is fitted on train only, and no narrative appears in both train and test. Three things still flatter the scores:
+**Leakage check.** No `truth_*` column is a feature, the splits do not overlap in loss date, each claim is in one split, the network's input scaling is fitted on train only, no narrative appears in both train and test, and **no claim reported after the test period began is used to stop, calibrate or choose anything**. That last rule is new: 431 valid claims were reported in 2024. Fits now use the other 40,304. The effect was small (LightGBM test PR-AUC 0.902226 before, 0.902236 after, same machine). Three things still flatter the scores:
 
-- 13.8% of test fraud claims share a phone, email, bank account, vehicle or address with a train fraud claim, and no honest claim does. Without those 420 claims, PR-AUC falls to 0.891 (LightGBM) and 0.848 (PyTorch). The ranking does not change.
+- 13.6% of test fraud claims share a phone, email, bank account, vehicle or address with a train fraud claim, and no honest claim does. Without those 416 claims, PR-AUC is 0.892 (LightGBM) and 0.809 (PyTorch). The ranking does not change.
 - 1 of 324 planted rings appears in two splits.
-- 431 valid-split claims were reported in 2024, after the test period starts, and labels are known at once in the simulator. A real insurer learns them months later.
+- Labels are known at once in the simulator. A real insurer learns them months later.
 
 ### Power BI report (UNVERIFIED in Power BI Desktop)
 
 `powerbi/ClaimScope.pbip` is a Power BI project over a star schema of the 77,964 **simulated** 2024 test claims, with three pages: claim queue, fraud patterns, model quality. The simulated truth sits in its own table, and a test fails if the claim queue page uses it.
 
-The queue gets its rings from the ring finder over all claims, which does not read the truth, and a test fails if the ring ids change with the truth columns. 8,231 of the test claims are in 5,630 rings, and 1,249 of those claims are fraud (15%, against 3.9% overall). `uv run python -m claimscope.powerbi` prints these counts. The `LINK-` ids here do not match the `RING-` ids of the web demo.
+The queue gets its rings from the ring finder over all claims, which does not read the truth, and a test fails if the ring ids change with the truth columns. 8,229 of the test claims are in 5,629 rings, and 1,247 of those claims are fraud (15%, against 3.9% overall). `uv run python -m claimscope.powerbi` prints these counts. The `LINK-` ids here do not match the `RING-` ids of the web demo.
 
 Checked without Power BI: the 34 JSON files passed Microsoft's published schemas, Microsoft's Tabular Object Model loads the semantic model (CI does this), and tests check the keys and every field the visuals name. **Not checked:** that Power BI Desktop opens it, that the DAX and Power Query run, and how the pages look.
 
@@ -164,7 +172,7 @@ To open and check it on Windows:
 2. Double-click `C:\claimscope\powerbi\ClaimScope.pbip`.
 3. If your folder differs, choose **Transform data**, **Edit parameters**, set `DataFolder` to your `powerbi\data\` folder (keep the final backslash).
 4. Select **Refresh**.
-5. With no filter, compare the cards with `powerbi/expected_values.json`: Claims 77,964; High or Critical Claims 1,765; Fraud Claims (simulated) 3,052; Precision 98.8%; Recall 57.1%.
+5. With no filter, compare the cards with `powerbi/expected_values.json`: Claims 77,964; High or Critical Claims 1,780; Fraud Claims (simulated) 3,052; Precision 98.7%; Recall 57.6%.
 6. Screenshot each of the three pages (`Win` + `Shift` + `S`) into `powerbi/screenshots/`.
 7. If anything fails to load, copy the error text: that is the next fix.
 
@@ -179,7 +187,7 @@ cd web && pnpm build && pnpm start
 k6 run scripts/load/claimscope.k6.js      # from the repository root, in a second terminal
 ```
 
-Measured on 28 December 2026: 10 users, 60 seconds for each route, 2,779 cases of **simulated** claims (the case book before the ring fix; the load test was not run again).
+Measured on 28 December 2026: 10 users, 60 seconds for each route, 2,779 cases of **simulated** claims (an earlier case book; the load test was not run again).
 Server and k6 shared one 4-CPU Xeon 2.1 GHz virtual machine with 15.7 GiB. No hosted model was used.
 
 | Route | Requests/s | p95 | Errors |
@@ -195,12 +203,13 @@ Retraining LightGBM without one feature group (PR-AUC, full model 0.902):
 
 | Removed group | Features | PR-AUC |
 | --- | --- | --- |
-| Amount and benchmark | 6 | 0.766 |
-| Link and graph | 16 | 0.826 |
+| Amount and benchmark | 6 | 0.767 |
+| Link and graph | 16 | 0.827 |
 | Timing | 5 | 0.827 |
-| Collision | 8 | 0.859 |
+| Collision | 8 | 0.857 |
 | Claim profile | 11 | 0.869 |
-| Narrative and text | 4 | 0.899 |
+| Narrative and text | 4 | 0.898 |
+| Scenario count | 1 | 0.901 |
 
 No single group carries the score. The high AUC comes from structure the simulator plants deliberately (shared contact details inside rings, amounts far above the benchmark, claims sitting on tariff band edges). Real fraud models score far lower. The simulator is not tuned to be hard, and a more adversarial simulator (stealth fraud with one weak cue, label noise) is the obvious next step.
 
@@ -212,7 +221,7 @@ The simulator was audited for signals a model should not be able to use. The fir
 | --- | --- |
 | Numeric part of the nine id columns | 0.49 to 0.50 |
 | Narrative text only (TF-IDF and logistic regression) | 0.785 |
-| Documents text only | 0.847 |
+| Documents text only | 0.848 |
 | Amount over benchmark, injured count, policy age (legitimate signals) | 0.64, 0.69, 0.57 |
 
 Narrative and document text remain partly separable because the planted fraud templates carry cues. Treat text results as optimistic.
@@ -234,32 +243,34 @@ Compare the name-only row with the baseline, not the headline. 457 of the 1,200 
 
 463 chunks from 11 sources. On 79 held-out answerable questions written in an investigator's wording: recall at 1, 3 and 5 are 0.43, 0.62 and 0.68, MRR 0.56. By question kind, recall at 5 is 0.58 for investigator phrasing (n=43), 0.69 for paraphrase (n=16), 0.80 for scenario text (n=10) and 1.00 for keyword queries (n=10). Retrieval is keyword-based and modest on abstract questions. Bare one-word queries such as "fraud" abstain. The gate rejects 17 of 28 out-of-scope questions, so it is not a reliable relevance filter. Search results are quoted statute text, never generated.
 
-### Agent harness
+### Investigator decisions
 
-Evaluated on a population-weighted sample of 2,245 test-split cases using the deterministic playbook planner and the real model:
+Evaluated on a population-weighted sample of 2,244 test-split cases using the fixed-order planner and the real model:
 
 | Measure | Value |
 | --- | --- |
-| Decision accuracy (acceptable set per case type) | 95.7% |
-| Referral precision | 97.5% |
-| Referral recall (population weighted) | 40.9% |
+| Decision accuracy (acceptable set per case type) | 95.5% |
+| Referral precision | 97.7% |
+| Referral recall (population weighted) | 41.3% |
 | Evidence recall (required tools run) | 100% |
 | Numeric grounding (numbers, dates and ids traceable to evidence) | 100% |
 | Valid law citations | 100% |
 
-Read the recall number first. The policy sends a claim to SIU only when at least two distinct strong signal families agree, so it favours precision. In the sample, 378 of 770 fraud cases ended as a request for information, 325 as a referral, 10 as an escalation and 57 as a pay. A person decides every case.
+Read the recall number first. The policy sends a claim to SIU only when at least two distinct strong signal families agree, so it favours precision. In the sample, 374 of 770 fraud cases ended as a request for information, 323 as a referral, 16 as an escalation and 57 as a pay. A person decides every case.
 
-Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 100 of 100 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner, which is tested with a mock model and with a fake OpenAI-compatible server, and has not yet been measured with a real model.
+Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 100 of 100 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner.
+
+LLM_SECTION
 
 ## Review loop
 
-The loop improves the harness only through cases that a person accepts.
+The loop improves the investigator only through cases that a person accepts.
 
 1. An investigator marks a finding right or wrong, or records a decision.
 2. The item joins the review queue, a JSON-lines file in `CLAIMSCOPE_FEEDBACK_DIR`.
 3. A reviewer accepts or rejects it on the Review page.
 4. `pnpm feedback:export` writes accepted items to `web/evals/feedback_cases.json`.
-5. The eval gate counts the cases that the harness now satisfies. The count must not drop.
+5. The eval gate counts the cases that the investigator now satisfies. The count must not drop.
 
 No step changes code or thresholds by itself. A server with no queue directory, such as the Vercel deployment, keeps nothing and says so.
 
@@ -289,7 +300,7 @@ Logs are one JSON object per line. Each request line carries a trace id (from `t
 | `CLAIMSCOPE_METRICS=1` | Serve `/api/metrics` |
 | `CLAIMSCOPE_TRUSTED_PROXY_HOPS` | Count the client address from the end of `x-forwarded-for`, 1 behind an AWS load balancer |
 
-## Harness design
+## Investigator design
 
 - **Tools** (typed with zod, pure over the loaded artifacts): `get_case`, `score_claim`, `run_scenarios`, `ring_report`, `verify_collision`, `plausibility`, `screen_payee`, `similar_claims`, `search_law`, `draft_referral`, `request_human_review`.
 - **Planners:** a deterministic playbook that always works, and an LLM planner (AI SDK tool calling through the Vercel AI Gateway, the Anthropic API or a local OpenAI-compatible server) that falls back to the playbook on any error. The LLM chooses investigation steps. Policy owns the decision: the verifier rejects any recommendation that differs from the policy applied to the evidence, and an LLM run that skips a mandatory tool falls back to the playbook. A report is always built by a pure function from the evidence ledger. Any model text is one capped plain line, shown as an unverified note. `pnpm eval:llm` measures a real model on a fixed, seeded sample of 100 test claims: how often the harness accepts the run, why it falls back, and what the model itself recommended.
@@ -326,7 +337,7 @@ dotnet run --project dotnet/src/ClaimScope.Api       # reads web/data/model.json
 - Rings use the whole book. A ring can contain claims reported after the case under investigation, so a handler on the day of the report would see less. The referral figures include this advantage.
 - The external benchmark in the original plan (a public vehicle-claims file) was not run: no stable source without credentials was found.
 - Statute search misses abstract questions and does not include every schedule (the Road Traffic Act, Money Laundering Regulations and Proceeds of Crime Act schedules are not ingested).
-- The harness recommends. It is not a decision system, and nothing here is legal advice.
+- ClaimScope recommends. It is not a decision system, and nothing here is legal advice.
 - The review queue is one file on one server. It has no user accounts. More than one server needs a database.
 - The eval gate measures regressions on simulated data. A pass does not show fraud detection skill on real claims.
 
@@ -348,7 +359,7 @@ uv run python -m claimscope.powerbi            # Power BI data and project
 
 cd ../web
 pnpm install
-pnpm eval                                      # harness scorecard on the real artifacts
+pnpm eval                                      # investigator scorecard on the real artifacts
 pnpm eval:gate                                 # the CI gate, add --write to refresh web/data/quality.json
 pnpm dev
 ```
@@ -360,6 +371,8 @@ cd pipeline && uv run pytest && uv run ruff check . && uv run ruff format --chec
 cd web && pnpm exec tsc --noEmit && pnpm lint && pnpm test && pnpm eval:gate && node ../scripts/check-style.mjs && pnpm build && pnpm exec playwright test
 cd dotnet && dotnet test && dotnet format --verify-no-changes
 ```
+
+**What another machine gives.** The committed model figures were built on a Linux cloud VM. The STATS19 files downloaded there matched the hashes in the manifest. The code before the late-report rule gave LightGBM PR-AUC 0.902 both there and in the earlier laptop build, but not the same digits, and PyTorch 0.827 there against 0.861 on the laptop. Expect the third decimal to move for LightGBM, more for PyTorch, and a slightly different case sample.
 
 Current state of those checks: 663 Python tests (8 need data files that are not committed), 1,539 web tests (1 skipped) and 392 .NET tests pass, `ruff`, `mypy`, `tsc` and `eslint` are clean. `scripts/check-style.mjs` fails the build on any em dash and on any Markdown file other than this README and `LEARN.md`.
 
