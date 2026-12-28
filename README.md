@@ -14,7 +14,7 @@ Measured on 77,964 simulated claims from 2024, which no model saw while it was b
 | Does it find new kinds of fraud? | **Mostly no.** It finds 1% to 58% of a fraud pattern it was never trained on. |
 | What does caution cost? | The investigator refers 41.3% of fraud, the model score alone 56.4%. |
 | Would a neural network do better? | No. PyTorch scores 0.825 to 0.860 (PR-AUC, five seeds) against 0.902 for LightGBM. |
-| Does the language model help? | LLM_ROW |
+| Does the language model help? | **Not the small one tried.** Its run was accepted on 1 of 20 claims; on the rest it skipped a required check. |
 
 Live site: https://claimscope-eta.vercel.app. On 28 December 2026 it was deployed from `main` at `e3e0b19`, so it shows the figures of that build. `/`, `/triage`, `/evals`, `/review`, `/context`, `/api/health` and `/api/openapi` answered. Its health check says the language model is unavailable: that planner is optional, needs a paid gateway there, and every investigation runs without it.
 
@@ -260,7 +260,28 @@ Read the recall number first. The policy sends a claim to SIU only when at least
 
 Two properties are by construction, not measured achievements. Numeric grounding is a tripwire for invented numbers, dates and ids; it does not check meaning. Injection stability is 100 of 100 for all arms, including 25 held-out injection strings, because the policy reads structured evidence and not narrative text (one signal compares the narrative with labelled training precedents). The injection test matters most for the optional LLM planner.
 
-LLM_SECTION
+### The language-model planner, on a real model
+
+Measured once on 20 test claims, a fixed sample weighted toward fraud and trap cases, with Qwen3 4B (4-bit) running locally on 4 CPU cores. The report is `web/evals/llm_report.json`.
+
+| Measure (20 simulated claims) | Result |
+| --- | --- |
+| Model runs the harness accepted | 1 |
+| Fell back to the fixed order because a required check was skipped | 19 |
+| Model's own recommendation was acceptable | 11 (95% interval 7 to 15) |
+| Final recommendation was acceptable (same as the fixed order alone) | 14 (10 to 18) |
+| Time per claim | 105 s median, against under 1 ms for the fixed order |
+
+The model was told to always score the claim, and often did not. The guard did its job: every final recommendation matched the fixed-order one. This says nothing about larger or hosted models, including the default Claude Haiku, which has not been measured. No prompt was tuned after seeing these results.
+
+To rerun it, start any OpenAI-compatible server with tool calling, then:
+
+```
+cd web
+CLAIMSCOPE_LLM_BASE_URL=http://127.0.0.1:8080/v1 CLAIMSCOPE_LLM_MODEL=qwen3-4b-q4_k_m pnpm eval:llm --limit 20
+```
+
+The run above used `llama-server` built from the source in `llama-cpp-python` 0.3.38 (`--jinja -c 12288`) and `Qwen3-4B-Q4_K_M.gguf` from `Qwen/Qwen3-4B-GGUF` (SHA-256 `7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5`).
 
 ## Review loop
 

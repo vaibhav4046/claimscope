@@ -60,7 +60,7 @@ Every score here comes from **simulated** claims.
 
 **Like you are five.** A new helper may choose which drawers to open. A grown-up checklist checks that the important drawers were opened. If not, the checklist does the job itself.
 
-**Like an AI engineer.** LLM_LEARN
+**Like an AI engineer.** An agent loop: the model picks tools, sees results, then recommends. The harness accepts the run only if every required tool was called and the recommendation equals the policy's. On 20 claims with a local Qwen3 4B, 19 runs skipped a required check (often scoring the claim, despite being told to), and its own answer was acceptable on 11 against 14 for the fixed order. Twenty cases give wide intervals and one small model says nothing about a large one. What it does show is why the guard exists: an instruction in a prompt is a request, a check in code is a rule.
 
 ## Ten interview questions
 
