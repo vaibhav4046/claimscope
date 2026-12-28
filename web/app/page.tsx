@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Findings } from "@/components/desk/Findings";
 import { NextClaims } from "@/components/desk/NextClaims";
 import { Trust } from "@/components/desk/Trust";
 import { WaitingReview } from "@/components/desk/WaitingReview";
@@ -8,11 +9,11 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Provenance } from "@/components/ui/Provenance";
 import { Section } from "@/components/ui/Section";
 import { ErrorPanel, Skeleton } from "@/components/ui/States";
-import { DataError, listCases } from "@/lib/data";
+import { DataError, getModelMetrics, getQuality, listCases } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Desk",
-  description: "The motor claims most worth opening next, why each was raised, and what waits for review. Claims are simulated.",
+  description: "Which motor claim to check first, the evidence why, and a person who decides. Measured on simulated claims.",
 };
 
 function hasClaims(): boolean {
@@ -24,13 +25,28 @@ function hasClaims(): boolean {
   }
 }
 
+function loadMetrics() {
+  try {
+    return getModelMetrics();
+  } catch (error) {
+    if (error instanceof DataError) return null;
+    throw error;
+  }
+}
+
 export default function DeskPage() {
+  const metrics = loadMetrics();
   return (
     <>
       <PageHeader
         title="Desk"
-        lede="The claims most worth a person's time, why each is here, and what waits for review. A high score is a reason to look, never a finding."
+        lede="A claims handler has more motor claims than time. Some are fraud, most are honest, and a wrong accusation hurts a real customer. This desk ranks which to check first, shows the evidence, and leaves the decision to a person."
       />
+      {metrics === null ? null : (
+        <Section id="found" title="What was measured" spacing="tight" caption="On simulated claims with fraud planted by this project. Not a real fraud rate." aside={<Provenance kind="simulated" />}>
+          <Findings metrics={metrics} quality={getQuality()} />
+        </Section>
+      )}
       <Section id="next" title="Open next" spacing="tight" caption="The highest fraud probabilities among the 2024 test claims." aside={<Provenance kind="simulated" />}>
         {hasClaims() ? (
           <>
