@@ -32,7 +32,8 @@ const post = (summary: string, request: z.ZodType, ok: ReturnType<typeof reply>)
 const Health = z.object({
   status: z.enum(["ok", "unavailable"]),
   checks: z.record(z.string(), z.enum(["ok", "failed"])),
-  llm: z.enum(["ready", "unavailable"]),
+  planner: z.literal("playbook").describe("The planner that always works. It needs no language model."),
+  llm: z.enum(["ready", "unavailable"]).describe("Whether the optional language-model planner can be chosen."),
   uptimeSec: z.number().int(),
 });
 

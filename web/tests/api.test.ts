@@ -21,6 +21,14 @@ describe("GET /api/health", () => {
     expect(response.headers.get("x-trace-id")).toBe(trace);
     expect(await response.json()).toMatchObject({ status: "ok", checks: { cases: "ok", model: "ok", law: "ok", sanctions: "ok" } });
   });
+
+  it("says the investigator works without a language model, so 'unavailable' is not read as a fault", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    for (const name of ["CLAIMSCOPE_LLM_BASE_URL", "AI_GATEWAY_API_KEY", "VERCEL_OIDC_TOKEN", "ANTHROPIC_API_KEY"]) vi.stubEnv(name, "");
+    const response = await health(get("/api/health"));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ status: "ok", planner: "playbook", llm: "unavailable" });
+  });
 });
 
 describe("trace ids", () => {
