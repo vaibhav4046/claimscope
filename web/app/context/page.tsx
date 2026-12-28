@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 const LEDE =
-  "ClaimScope is an investigation harness for UK motor claims: it scores claims, links them into rings, screens payees against sanctions lists and cites statute, then recommends an action for a person to decide. The claims are simulated; the collisions, sanctions lists and statutes behind them are real public data.";
+  "ClaimScope is a desk for checking UK motor claims: it scores claims, links them into rings, screens payees against sanctions lists and cites statute, then recommends an action for a person to decide. The claims are simulated; the collisions, sanctions lists and statutes behind them are real public data.";
 
 type ClaimsBook = { ok: true; dataset: ModelMetrics["dataset"] } | { ok: false };
 

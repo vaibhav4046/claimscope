@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-28T22:49:50.749Z",
+  "model": "qwen3-4b-q4_k_m",
+  "split": "test",
+  "planned": 20,
+  "summary": {
+    "cases": 1,
+    "accepted": {
+      "value": 0,
+      "low": 0,
+      "high": 0,
+      "n": 1
+    },
+    "modelAnswerAcceptable": {
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "n": 1
+    },
+    "finalAcceptable": {
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "n": 1
+    },
+    "playbookAcceptableSame": {
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "n": 1
+    },
+    "modelAgreesWithPlaybook": {
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "n": 1
+    },
+    "fallbacks": {
+      "skipped_checks": 1,
+      "failed_verification": 0,
+      "error": 0
+    },
+    "notesShown": 0,
+    "notesDropped": 0,
+    "meanToolCalls": 8,
+    "latencyMs": {
+      "p50": 93902.802717,
+      "p95": 93902.802717
+    }
+  },
+  "results": [
+    {
+      "caseId": "CLM-208064",
+      "cohort": "honest",
+      "modelAnswer": "pay",
+      "final": "pay",
+      "accepted": false,
+      "fallback": "skipped_checks",
+      "modelAnswerAcceptable": true,
+      "finalAcceptable": true,
+      "playbook": "pay",
+      "toolCalls": 8,
+      "noteShown": false,
+      "noteDropped": false,
+      "ms": 93902.802717
+    }
+  ]
+}

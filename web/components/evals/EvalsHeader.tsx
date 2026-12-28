@@ -123,7 +123,7 @@ export function EvalsHeader(props: EvalsHeaderProps) {
     <>
       <PageHeader
         title="Evals"
-        lede="How well the investigation harness and the detection models do on simulated claims, scored against the traps built into the simulator. These are benchmark numbers, not a forecast."
+        lede="How well the investigator and the detection models do on simulated claims, scored against the traps built into the simulator. These are benchmark numbers, not a forecast."
         cells={scopeCells(props)}
       />
       <HonestyStrip audit={props.models?.leakageAudit} />

@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
             Which claims deserve a person&apos;s hour, and why.
           </div>
           <div style={{ fontSize: 30, color: MUTED, maxWidth: 900, fontFamily: "Helvetica, Arial, sans-serif" }}>
-            An investigation harness for UK motor claims: a fixed policy decides, the numbers are re-checked against the evidence, a person approves.
+            A desk for checking UK motor claims (simulated): fixed rules decide, the numbers are re-checked against the evidence, a person approves.
           </div>
         </div>
         <div style={{ display: "flex", border: `2px solid ${RULE}`, fontFamily: "Helvetica, Arial, sans-serif" }}>

@@ -43,7 +43,7 @@ export function openApiDocument() {
     info: {
       title: "ClaimScope API",
       version: "1.0.0",
-      description: "Investigation harness for UK motor claims. Claims are simulated; a person approves every outcome.",
+      description: "A desk for checking UK motor claims. Claims are simulated; a person approves every outcome.",
     },
     paths: {
       "/api/health": { get: { summary: "Readiness of the data artifacts", responses: { "200": reply("Ready.", Health), "503": reply("Not ready.", Health) } } },
